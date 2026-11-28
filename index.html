@@ -1,0 +1,4207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>כתובה ומסורה</title>
+<style>
+/* ──────────────────────────────────────────────────────────────────
+   «כתובה ומסורה» — ופריט 499.
+
+   **ובלשונו:** *«תבנה תוסף שאפשר לראות בו את הדברים באופן
+   חזותי. מבוסס על **המבנה והעיצוב והאיכות המהודקת של 'מקור
+   נפתח'**».*
+
+   **ולפיכך ערכת הצבעים והגופנים כמותו** — קלף חם, וזהב,
+   ואות תורנית. **ונדרסת בערכי `colorScheme` שמן המארח.**
+   ────────────────────────────────────────────────────────────────── */
+:root {
+  /* נגזר מסמל אוצריא: כהה 144/104/40 · אמצעי 160/120/48 · בהיר 184/144/64. */
+  --gold-deep:  #906828;
+  --gold:       #A87830;
+  --gold-soft:  #B89040;
+  --gold-pale:  #F0E0B0;
+  --parch:      #FBF6EA;
+  --parch-warm: #F5EDDA;
+  --ink:        #2B2318;
+  --ink-soft:   #6B5B44;
+
+  --color-primary:    var(--gold-deep);
+  --color-on-primary: #FFFDF7;
+  --color-secondary:  var(--gold);
+  --color-background: var(--parch);
+  --color-surface:    #FFFDF7;
+  --color-on-surface: var(--ink);
+  --color-on-surface-variant: var(--ink-soft);
+  --color-surface-container-high:    var(--parch-warm);
+  --color-surface-container-highest: var(--gold-pale);
+  --color-outline:  var(--gold-soft);
+
+  --brown:     #8D6A32;
+  --brown-bar: #B89040;
+  /* ** וגווני האילן — וכ«מקור נפתח» ממש ** */
+  --nv-dot:    #FFFCF4;
+  --nv-l2:     #55452C;
+  --nv-l3:     #7C6E56;
+  --nv-num:    #9E9179;
+  --tone-bar:  #F3E9D2;
+  --tone-hov:  #EEE0BF;
+  --tone-sel:  #E9D9AE;
+  --shade:     rgba(140, 114, 71, 0.09);
+
+  /* ══ ** צבעי השינוי — ושניים, ולא יותר ** ══
+     **ובלשונו:** *«במציאת השינויים העיקריים וכן השינויים
+     הלשוניים»* — **ושני מינים, ולפיכך שני גוונים.** */
+  --ikari:      #9C3521;
+  --ikari-bg:   rgba(156, 53, 33, 0.10);
+  --lashoni:    #4A6B52;
+  --lashoni-bg: rgba(74, 107, 82, 0.10);
+
+  /* ** ז · והמקבילות בכחול, והשונות בבורדו ** — ופריט 549 */
+  --kahol:      #1F4E79;
+  --bordo:      #7B1E3A;
+  --bordo-bg:   rgba(123, 30, 58, 0.09);
+
+  /* ══ ** וגופן הממשק — ואינו גופן המובאה, ופריט 790 ** ══
+     **ובלשונו, 24 בספטמבר 2026:** *«תוכן הספרים והמקבילות
+     אכן מופיע ב'פרנק'. כוונתי היתה **לכיתוב של התוסף עצמו
+     — הכותרות והתפריטים**… צריך טקסט מעודן יותר. **אולי
+     אסיסטנט בכמה רבות עובי.**»*
+
+     **והשורש שנמדד: `NotoSerifHebrew` פתחה את השרשרת,
+     והיא גופן סריף** — **ושני הצדדים בסריף, ואין הממשק
+     נבדל מן המובאה.** **ופרנק לא היה הפגם מעולם, ופריט
+     773 מדד את הצד השני.**
+
+     **ולשון הבית מסכמת, ו-`DESIGN_GUIDE.md` שורה 87:**
+     **«גופן ממשק ≠ גופן קריאה — אל תערבב: החלת גופן
+     קריאה על כפתור בן 11 פיקסל מולידה טקסט מטושטש
+     ומרוח»** — **והמארח נותן לכך `typography.uiFontFamily`,
+     ולא נקרא מעולם.**
+
+     **ואסיסטנט הוצע ובטל, ובהוראתו:** *«גופן הממשק של
+     אוצריא עצמו בסדר, **אם פשוט יותר להשתמש בו**.»* —
+     **ופשוט יותר: שהמארח מזריקו כ-`@font-face` קודם
+     ה-boot, ואינו תלוי במה שמותקן במכונה.** */
+  --font-ui-otz: 'Rubik';
+  --font-ui: var(--font-ui-otz), 'Rubik',
+             'Segoe UI', system-ui, sans-serif;
+  /* ** ופרנק תחילה, ובהוראתו ** — «התצוגה צריכה
+     להיות בגופן פרנק». **ו«טעמי דוד» היה ראשון,
+     והוא גופן טעמים.** */
+  /* ** וגופן הקריאה שבמארח — ופריט 773 ** —
+     **ו-`applyTheme` נותנו מ-`typography.fontFamily`,
+     והוא מוזרק כ-`@font-face` קודם ה-boot.** **ואינו
+     קודם לפרנק, אלא אחריו** — **שהוראתו «התצוגה
+     צריכה להיות בגופן פרנק».** */
+  --font-otz: 'David';
+  --font-main: 'FrankRuhlCLM', 'FrankRuehl', 'Frank Ruehl CLM',
+               var(--font-otz), 'TaameyDavidCLM', serif;
+  --font-disp: 'FrankRuhlCLM', 'FrankRuehl', 'BA Franknatan',
+               'KeterYG', var(--font-otz), serif;
+  --font-size-base: 17px;
+  --line-height: 1.7;
+
+  --radius-sm:   6px;
+  --radius-md:   9px;
+  --radius-lg:   14px;
+  --radius-pill: 999px;
+  --navw: calc(var(--font-size-base) * 13);
+}
+
+/* ── ומצב כהה, ובאותו זהב ── */
+:root:not([data-theme="light"]) {
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --parch:      #1A160F;
+    --parch-warm: #221D14;
+    --ink:        #EDE3CE;
+    --ink-soft:   #B5A68A;
+    --gold-pale:  #3A3020;
+    --color-surface: #221D14;
+    --tone-bar:  #2A2318;
+    --tone-hov:  #332B1E;
+    --tone-sel:  #40351F;
+    --shade:     rgba(216, 190, 126, 0.10);
+    --ikari-bg:   rgba(226, 120, 100, 0.16);
+    --lashoni-bg: rgba(140, 190, 155, 0.14);
+    --ikari:     #E28464;
+    --lashoni:   #8FBE9B;
+    --kahol:     #8FB8DE;
+    --bordo:     #E08CA6;
+    --bordo-bg:  rgba(224, 140, 166, 0.16);
+  }
+}
+:root[data-theme="dark"] {
+  --parch:      #1A160F;
+  --parch-warm: #221D14;
+  --ink:        #EDE3CE;
+  --ink-soft:   #B5A68A;
+  --gold-pale:  #3A3020;
+  --color-surface: #221D14;
+  --tone-bar:  #2A2318;
+  --tone-hov:  #332B1E;
+  --tone-sel:  #40351F;
+  --shade:     rgba(216, 190, 126, 0.10);
+  --ikari-bg:   rgba(226, 120, 100, 0.16);
+  --lashoni-bg: rgba(140, 190, 155, 0.14);
+  --ikari:     #E28464;
+  --lashoni:   #8FBE9B;
+  --kahol:     #8FB8DE;
+  --bordo:     #E08CA6;
+  --bordo-bg:  rgba(224, 140, 166, 0.16);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+/* ══ ** ה · ופס הגלילה — ויימצא בעין ** ══
+   **ובלשונו, 16 בספטמבר:** «יש לסמן את מקום פס הגלילה
+   של החלוניות כמקובל [**כעת השטח חלק ואינך יודע היכן
+   לגלול**]».
+
+   **והשורש: ה-`track` היה `transparent`** — **והתעלה
+   לא נראתה, ואין סימן שיש לאן לגלול.** */
+* { scrollbar-width: thin;
+    scrollbar-color: var(--brown-bar) var(--shade); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb {
+  background: var(--brown-bar); border-radius: var(--radius-pill);
+  border: 3px solid var(--shade); background-clip: padding-box;
+  min-height: 34px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep); background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: var(--shade);
+  border-inline-start: 1px solid var(--color-outline);
+}
+/* ** והמקום שמור תמיד, שלא יקפוץ העמוד ** */
+.pane-body, .nav-list, .bottom { scrollbar-gutter: stable; }
+
+.shell { display: flex; flex-direction: column; height: 100vh; }
+/* ══ ** פס ההבדלים — מתחת לשני החלונות, וכהוראתו ** ══
+   **ובלשונו:** *«תערך **למטה משני החלונות** רשימה מסודרת
+   של הבדלי הנוסח הוספות וחסרונות».* */
+.bottom {
+  flex: 0 0 auto; max-height: var(--bth, 34vh);
+  overflow-y: auto;
+  background: var(--parch-warm);
+  border-top: 1px solid var(--gold-pale);
+  padding: 8px 16px 12px;
+}
+.bottom.hide { display: none; }
+.back, .src .hist-back {
+  width: 1.9em; height: 1.9em; padding: 0; flex: 0 0 1.9em;
+  display: inline-grid; place-items: center;
+  background: transparent; border: 1px solid var(--color-outline);
+  border-radius: 50%; color: var(--brown); cursor: pointer;
+}
+/* ראש החץ בלבד — ימינה, כלומר אחורה בממשק עברי. */
+.back::before, .src .hist-back::before {
+  content: ''; display: block; width: .52em; height: .52em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); margin-inline-start: -.12em;
+}
+.back:hover:not(:disabled), .src .hist-back:hover:not(:disabled) {
+  background: var(--tone-hov); color: var(--gold-deep);
+}
+.back:disabled, .src .hist-back:disabled {
+  color: var(--brown-bar); opacity: 1; cursor: default;
+}
+/* ══ והשלבים האחרונים — קצרים, ואינם משתלטים על הכותרת ══ */
+.hist { position: relative; display: inline-flex; align-items: center;
+  gap: 3px; font-family: var(--font-ui); }
+.hist button {
+  font: inherit; font-size: .76em; line-height: 1.45; cursor: pointer;
+  color: var(--ink-soft); background: none;
+  border: 1px solid var(--color-outline); border-radius: var(--radius-pill);
+  padding: 1px 7px;
+}
+.hist button:hover:not(:disabled) { background: var(--tone-hov); color: var(--gold-deep); }
+.hist button:disabled { opacity: .42; cursor: default; }
+.src .hist-back:disabled { opacity: 1; }
+.hist .hist-back { padding: 0; }
+.hist-pop {
+  position: absolute; inset-inline-start: 0; top: calc(100% + 5px);
+  z-index: 60; min-width: 15em; max-width: 24em; max-height: 50vh;
+  overflow-y: auto; padding: 4px; background: var(--color-surface);
+  border: 1px solid var(--gold); border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(80, 62, 26, .20);
+}
+.hist-pop[hidden] { display: none; }
+.hist-item { width: 100%; display: block; text-align: start; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; border: none !important;
+  border-radius: var(--radius-sm) !important; padding: 5px 8px !important; }
+.hist-item:hover:not(:disabled) { background: var(--tone-hov) !important; }
+.hist-item.on { color: var(--gold-deep); background: var(--gold-pale); }
+/* ══ ** הלחצן — ובלשונו: «לתת לחצן להגדרה: יוצגו
+   שינויים לא מהותיים בפיסוק כן/לא» ** ══
+   **ברירת המחדל כבויה** — **שהם הרוב, ואינם
+   הבדל.** */
+.pis {
+  font-family: var(--font-ui); font-size: .78em;
+  color: var(--ink-soft); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap;
+}
+.pis input { accent-color: var(--gold-deep); cursor: pointer; }
+/* ** ושורת הפיסוק, וכבויה ** */
+.diff-row.ps { color: var(--ink-soft); }
+.diff-row.ps .a, .diff-row.ps .b { color: var(--ink-soft); }
+.bottom:not(.im-pis) .diff-row.ps { display: none; }
+/* ── והכפתור שמביא את הספר שהלומד קורא ── */
+.cur {
+  font-family: var(--font-ui); font-size: .84em;
+  background: var(--gold-deep); color: var(--color-on-primary);
+  border: none; border-radius: var(--radius-pill);
+  padding: 4px 15px; cursor: pointer; white-space: nowrap;
+}
+.cur:hover { background: var(--gold); }
+.cur[disabled] { opacity: .45; cursor: default; }
+.tabs-head .cur {
+  flex: 0 0 auto; width: 1.9em; height: 1.9em; padding: 0;
+  display: grid; place-items: center; background: transparent;
+  color: var(--gold-deep); border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+}
+.tabs-head .cur:hover { background: var(--tone-hov); color: var(--gold-deep); }
+.tabs-head .cur .sefer-patuach { width: 1.12em; height: 1.12em; }
+/* ══ ** תיבת האיתור, ורשימת ההתאמות שנופלת ממנה ** ══ */
+.itur { position: relative; flex: 0 0 auto; }
+.ref {
+  width: 20em; max-width: 42vw; padding: 4px 10px;
+  font-family: var(--font-ui); font-size: .88em;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-on-surface);
+}
+.ref:focus { outline: 2px solid var(--gold-soft); outline-offset: -1px; }
+.hits {
+  position: absolute; inset-inline-start: 0; top: calc(100% + 5px);
+  width: 25em; max-width: 78vw; z-index: 40;
+  background: var(--color-surface);
+  border: 1px solid var(--gold); border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(80, 62, 26, .22);
+  max-height: 52vh; overflow-y: auto; padding: 4px;
+}
+.hits.hide { display: none; }
+.hit {
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: .9em; line-height: 1.45;
+}
+.hit:hover { background: var(--tone-hov); }
+.hit .r { font-family: var(--font-disp); font-weight: 600; }
+.hit .p { font-size: .8em; color: var(--ink-soft); }
+.hit .no { font-size: .82em; color: var(--ink-soft); }
+.hit .yes {
+  font-size: .75em; color: var(--gold-deep);
+  background: var(--gold-pale); border-radius: var(--radius-pill);
+  padding: 0 7px; margin-inline-start: 6px;
+}
+/* ── ומסך הפתיחה, ושלא יעמוד ריק ── */
+.welcome { padding: 20px 18px; max-width: 34em; }
+.welcome h2 {
+  /* ** וכותרת ממשק היא, ואינה מובאה — ופריט 790 ** */
+  font-family: var(--font-ui); font-weight: 600; font-size: 1.2em;
+  color: var(--gold-deep); margin: 0 0 8px;
+}
+.welcome ol { padding-inline-start: 1.3em; margin: 6px 0 0; }
+.welcome li { margin-bottom: 7px; line-height: 1.7; }
+.welcome .note.gofan {
+  font-size: .76em; opacity: .8;
+  border-inline-start-color: var(--color-outline);
+}
+.welcome .note {
+  margin-top: 14px; font-size: .88em; color: var(--ink-soft);
+  border-inline-start: 2px solid var(--gold-soft);
+  padding-inline-start: 10px;
+}
+.guide { max-width: 40em; }
+.guide .guide-head { color: var(--gold-deep); font-size: 1em; }
+.guide .guide-part { margin-top: 1.1em; }
+.guide .guide-part > b { color: var(--gold-deep); }
+.guide ol { margin-top: .45em; }
+.guide .aside { font-size: calc(1em - 2px); color: var(--ink-soft); }
+.guide .guide-icon { color: var(--gold); white-space: nowrap; }
+.guide .guide-book { display: inline-block; width: 1.05em; height: 1.05em;
+  vertical-align: -.17em; fill: none; stroke: currentColor; stroke-width: 1.3; }
+
+/* ══ ** הכותרת ** ══ */
+.topbar {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 64px;
+  padding: 5px 16px;
+  background: var(--tone-bar);
+  border-bottom: 1px solid var(--color-outline);
+  flex: 0 0 auto;
+}
+/* ══ ** הלוגו — ושני קבצים, ואינו חיתוך ** ══ — ופריט 564.
+
+   **והיה גליון אחד בן 2.36 מ"ב, ושני `img` חותכים בו
+   ב-`overflow` וב-`translateY`** — **וכל שינוי בגובה
+   האות הזיז את החיתוך.** **ומעתה סמל וכיתוב, כל אחד
+   בקובץ משלו, וגבולו הוא גבולו.**
+
+   **ובהוראת הבעלים:** *«שגווני הזהב יהיו תואמים ל'מקור
+   נפתח'. ואת הכיתוב… שהאותיות לא יהיו מלבניות אנכיות
+   אלא רבועות כרגיל.»* — **ושניהם ב-`גירסת ביקורת/לוגו
+   כתובה ומסורה — ובניה.py`, ונגזרים מן המקור בכל הרצה.**
+
+   **והצל כשל «מקור נפתח»**, שיהיו בני בית אחד. */
+.brand-mark {
+  flex: 0 0 auto;
+  display: block;
+  height: 54px; width: auto;
+  filter: drop-shadow(0 1px 1px rgba(144, 104, 40, 0.22));
+}
+/* ══ ** והכיתוב — ומעודן מעט ** ══ — ובהוראתו:
+   *«ואת הכיתוב בכותרת 'כתובה ומסורה' **לעדן מעט**»*.
+
+   **ושלושה שינויים, וכולם מעטים** — **הרוחב יורד
+   מ-190 ל-168**, שלא ידחוק את הצלמית · **והצל יורד
+   לשליש**, שהיה כבד כשל הצלמית שגופה מלא · **והרוויה
+   יורדת במעט**, ו-`saturate(.92)`. **והגוון עצמו אינו
+   נוגע, שהוא הותאם ל«מקור נפתח» ונמדד.** */
+.brand-wordmark {
+  flex: 0 0 auto;
+  display: block;
+  width: 172px; height: auto;
+  filter: drop-shadow(0 1px 1.5px rgba(144, 104, 40, 0.10));
+}
+.tagline {
+  font-family: var(--font-disp); font-size: 1em; font-weight: 600;
+  color: var(--brown); padding-inline-start: 2px;
+}
+.spacer { flex: 1; }
+.stat { font-family: var(--font-disp); font-size: .86em; color: var(--ink-soft); white-space: nowrap; }
+
+/* ══ ** הגוף — ושלושה טורים ** ══ */
+.body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+
+.nav {
+  width: var(--navw); flex: 0 0 auto;
+  background: var(--parch-warm);
+  border-inline-start: 1px solid var(--color-outline);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.nav-head { padding: 8px 10px 6px; }
+.search {
+  width: 100%; padding: 6px 9px;
+  font-family: var(--font-ui); font-size: .9em;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-on-surface);
+}
+.search:focus { outline: 2px solid var(--gold-soft); outline-offset: -1px; }
+/* פעולות מצב כלליות — בראש חלונית המקור ובמקביל לחזרה שבמקבילות. */
+.src .hist { display: inline-flex; align-items: center; gap: 3px; }
+.src .hist button { min-width: 0; height: 1.9em; padding: 0; background: none; }
+.src .hist #hist-menu { width: 1.15em; border: 0; color: var(--ink-soft); }
+.src .hist #hist-menu::after {
+  content: ''; display: block; margin: auto; width: 0; height: 0;
+  border-inline: .28em solid transparent; border-top: .38em solid currentColor;
+}
+.src .hist #hist-menu:hover:not(:disabled) { color: var(--gold-deep); }
+.nav-list {
+  overflow-y: auto; flex: 1; padding: .5em .4em 2em;
+  font-family: var(--font-ui); font-size: .82em;
+}
+/* ══ ** ואילן הניווט — וכ«מקור נפתח» ממש ** ══
+   **ובהוראתו:** *«גם העיצוב צריך להיות תואם ל'מקור
+   נפתח' אבל עם מידע נוסף — **סימון ברור באילו ספרים יש
+   מקבילות, וכמה**»*.
+
+   **ושלושת המאפיינים הועתקו משם כלשונם** — **החץ
+   שבעיגול ואינו זז ממקומו** · **ההדרגה בשלוש רמות** ·
+   **וטור המספרים המוסט מפס הגלילה.**
+
+   **ומה שנוסף כאן, ואינו שם** — **פס העוצמה**, שהמניין
+   לבדו אינו נראה לעין במעוף אחד. */
+.nv-row {
+  display: flex; align-items: center; gap: .25em;
+  border-radius: var(--radius-sm);
+  cursor: pointer; padding: .16em .2em;
+  min-width: 0;
+}
+.nv-row:hover { background: var(--tone-hov); }
+.nv-row.d2 { color: var(--nv-l2); }
+.nv-row.d3 { color: var(--nv-l3); }
+.nv-tw {
+  width: 1.12em; height: 1.12em; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--nv-dot);
+  color: var(--brown);
+}
+.nv-tw::before {
+  content: ''; display: block;
+  width: .33em; height: .33em;
+  /* ** ובמסגרת פיזית ולא לוגית ** — ש-`inline-end`
+     מתהפך בימין־לשמאל, והחץ היה יוצא `<`. */
+  border-right: 1.4px solid currentColor;
+  border-bottom: 1.4px solid currentColor;
+  /* ** והקיזוז נגזר מן הצלע ** — 0.354 מ-0.33em. */
+  position: relative; top: -.117em;
+  transform: rotate(45deg);
+  transition: transform .12s, top .12s;
+}
+.nv-tw.open::before { top: .117em; transform: rotate(225deg); }
+.nv-tw.leaf { opacity: 0; }
+.nv-lbl {
+  flex: 1; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.nv-n {
+  font-size: .8em; color: var(--nv-num);
+  flex-shrink: 0; margin-inline-end: .55em;
+  font-variant-numeric: tabular-nums;
+}
+/* ** ופס העוצמה — ורוחבו כשורש המניין ** —
+   **שהמניין נע בין אחת לכמה מאות, והיחס הישר היה
+   מוחק את הרוב.** */
+.nv-bar {
+  flex: 0 0 auto; height: .34em; border-radius: 999px;
+  background: var(--brown-bar); opacity: .75;
+  margin-inline-end: .3em;
+}
+.nav-item {
+  line-height: 1.45;
+}
+.nav-item.on { background: var(--tone-sel);
+  color: var(--gold-deep); font-weight: 600; }
+/* ** ושם המחבר יורד מן השורה ** — **שהחלונית צרה,
+   ו«מקור נפתח» אף הוא שורה אחת: כותר ומניין בלבד.**
+   **והמחבר נמסר בריחוף, ואינו נגרע.** */
+
+/* ── והמקור, ובימין — וכהוראתו ── */
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pane-head {
+  height: 48px; min-height: 48px; padding: 6px 14px; background: var(--tone-bar);
+  border-bottom: 1px solid var(--color-outline);
+  font-size: .86em; color: var(--ink-soft);
+  display: flex; align-items: center; gap: 10px;
+  flex: 0 0 auto;
+}
+.pane-head b {
+  color: var(--color-on-surface); font-size: 1.05em;
+  font-weight: 600;  /* ** ופריט 790 ** */
+}
+.par-title { color: var(--color-on-surface); font-size: 1.05em; font-weight: 600; }
+#par-sub { font-weight: 400; }
+.par-history { position: relative; display: inline-flex; align-items: center; }
+.par-history button { min-width: 0; height: 1.9em; padding: 0; background: none; }
+.par-history #par-hist-menu { width: 1.15em; border: 0; color: var(--ink-soft); }
+.par-history #par-hist-menu::after {
+  content: ''; display: block; margin: auto; width: 0; height: 0;
+  border-inline: .28em solid transparent; border-top: .38em solid currentColor;
+}
+.par-history #par-hist-menu:hover:not(:disabled) { color: var(--gold-deep); }
+.otz-index { font-family: var(--font-ui); font-size: .76em;
+  font-weight: 400; color: var(--nv-num); }
+.pane-body { overflow-y: auto; flex: 1; padding: 10px 14px 24px; }
+
+/* ══ דיוק ההקבלה — שלוש דרגות נראות, ולא ציון סתום ══ */
+.par-controls {
+  flex: 0 0 auto; padding: 5px 10px 6px;
+  background: var(--color-surface); border-bottom: 1px solid var(--color-outline);
+  font-family: var(--font-ui);
+}
+.precision-row { display: flex; align-items: center; gap: 7px; min-height: 22px; }
+.precision-label { font-size: .72em; color: var(--ink-soft); white-space: nowrap; }
+.precision-label b { color: var(--color-on-surface); font-weight: 600; }
+.precision-count { margin-inline-start: auto; font-size: .7em; color: var(--ink-soft); white-space: nowrap; }
+.precision-range { width: min(150px, 42%); margin: 0 3px; accent-color: var(--gold-deep); cursor: pointer; }
+.precision-stops { display: flex; justify-content: space-between; width: min(150px, 42%); margin-inline-start: 88px; padding-inline: 2px; font-size: .62em; line-height: 1.1; color: var(--ink-soft); }
+.precision-stops span.active { color: var(--gold-deep); font-weight: 600; }
+.par-actions { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
+.hide-wrong { display: inline-flex; align-items: center; gap: 5px; font-size: .76em; color: var(--ink-soft); cursor: pointer; }
+.hide-wrong input { accent-color: var(--gold-deep); }
+.print-range {
+  margin-inline-start: auto; padding: 3px 9px; cursor: pointer;
+  border: 1px solid var(--color-outline); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--gold-deep);
+  font: 500 .76em var(--font-ui);
+}
+.print-range:hover { background: var(--tone-hov); }
+
+/* ══ טווח ההדפסה — איתור בלבד, בלי שליפת גוף ספר ══ */
+.print-dialog {
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center;
+  padding: 18px; background: rgba(43, 35, 24, .32);
+}
+.print-dialog[hidden], #print-sheet[hidden] { display: none; }
+.print-card {
+  width: min(32rem, 100%); padding: 18px; border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg); background: var(--color-surface);
+  box-shadow: 0 12px 36px rgba(43, 35, 24, .22);
+}
+.print-card h2 { margin: 0 0 4px; font: 600 1.05em var(--font-ui); }
+.print-card p { margin: 0 0 12px; color: var(--ink-soft); font: .82em var(--font-ui); }
+.print-field { display: block; margin: 9px 0; color: var(--ink-soft); font: .78em var(--font-ui); }
+.print-field input { width: 100%; margin-top: 3px; padding: 6px 8px; border: 1px solid var(--color-outline); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-on-surface); font: .95em var(--font-ui); }
+.print-status { min-height: 1.6em; margin: 7px 0 0; color: var(--bordo); font: .78em var(--font-ui); }
+.print-buttons { display: flex; gap: 7px; justify-content: flex-start; margin-top: 11px; }
+.print-buttons button { padding: 5px 12px; border: 1px solid var(--color-outline); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-on-surface); cursor: pointer; font: 500 .82em var(--font-ui); }
+.print-buttons button.primary { background: var(--gold-deep); color: var(--color-on-primary); border-color: var(--gold-deep); }
+#print-sheet { direction: rtl; background: white; color: #15120d; padding: 20px; }
+#print-sheet h1 { margin: 0 0 5px; font-size: 1.3em; }
+#print-sheet .print-meta { margin-bottom: 14px; font-size: .85em; color: #594b37; }
+#print-sheet table { width: 100%; border-collapse: collapse; font-size: .88em; }
+#print-sheet th, #print-sheet td { vertical-align: top; text-align: right; border: 1px solid #9c8d72; padding: 6px 8px; }
+#print-sheet th { background: #f3e9d2; }
+#print-sheet ul { margin: 0; padding-inline-start: 1.1em; }
+.print-options { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 9px 0; font: .78em var(--font-ui); }
+.print-options input { accent-color: var(--gold-deep); }
+@media print {
+  body > * { display: none !important; }
+  #print-sheet { display: block !important; }
+  @page { margin: 14mm; }
+}
+
+.src  { flex: 0 0 var(--srcw, 46%); }
+.par  { flex: 1 1 0; }
+
+/* ══ ** ה · והמפריד הנגרר ** ══
+   **ובלשונו:** «וגם לתת אפשרות **לשנות את רוחב
+   החלוניות, לגרור את הגבול בין הימנית־שמאלית**, וכן
+   של החלונית המציגה את ההבדלים».
+
+   **ורוחבו קטן, ושטח התפיסה גדול ממנו** — שגבול בן
+   פיקסל אינו נתפס באצבע. */
+.split {
+  flex: 0 0 2px; background: var(--gold-pale);
+  cursor: col-resize; position: relative;
+  transition: background .12s;
+}
+.split.h { flex: none; height: 2px; cursor: row-resize; }
+.split:hover, .split.gorer { background: var(--gold-deep); }
+/* ** ושטח התפיסה, ואינו נראה ** */
+.split::after {
+  content: ""; position: absolute; inset: -5px;
+}
+.split.h::after { inset: -5px 0; }
+/* ** והאחיזה, ולסמן שהוא נגרר ** */
+.split::before {
+  content: ""; position: absolute;
+  inset-inline: 1px; top: 50%; height: 34px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--brown-bar); opacity: .55;
+}
+.split.h::before {
+  inset: 1px 0; inset-inline-start: 50%; width: 46px;
+  height: auto; transform: translateX(-50%);
+}
+.split.hide { display: none; }
+
+/* ══ ** א · וחיווי המיקוד ** ══ */
+.mokad {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-ui); font-size: .78em;
+  background: var(--gold-soft, var(--shade));
+  border: 1px solid var(--gold-deep);
+  color: var(--color-on-surface);
+  border-radius: var(--radius-pill); padding: 1px 4px 1px 9px;
+  white-space: nowrap;
+}
+.mokad.hide { display: none; }
+.mokad button {
+  border: none; background: none; cursor: pointer;
+  color: var(--ink-soft); font-size: 1.15em; line-height: 1;
+  padding: 0 2px;
+}
+.mokad button:hover { color: var(--gold-deep); }
+
+/* ** ב · ושורה שנפתחה כרצף ** */
+.line.rezef .t {
+  border-inline-start: 2px solid var(--gold-deep);
+  padding-inline-start: 6px;
+}
+
+/* ══ ** ג · והכותרת שבמקור ** ══ */
+.kot-sep {
+  font-family: var(--font-ui); font-size: .8em;
+  color: var(--ink-soft); padding: 9px 2px 3px;
+  border-bottom: 1px solid var(--color-outline);
+  margin-bottom: 3px; position: sticky; top: -10px;
+  background: var(--color-surface); z-index: 2;
+}
+.kot-sep b { color: var(--gold-deep); font-size: 1.06em; }
+.kot-sep .av { opacity: .72; }
+
+.line {
+  font-family: var(--font-main);
+  padding: 7px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; position: relative;
+  border-inline-end: 3px solid transparent;
+}
+.line:hover { background: var(--shade); }
+.line.on {
+  background: var(--tone-sel);
+  border-inline-end-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+/* המקבילה הפתוחה מסומנת גם בצלע המקור, בלי להוסיף שורה או להזיז טקסט. */
+.line.parallel-now {
+  background: var(--gold-pale);
+  border-inline-end-color: var(--gold-deep);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.line.parallel-now::before {
+  content: ''; position: absolute; inset-inline-start: 4px; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: var(--gold-deep); box-shadow: 0 0 0 3px var(--tone-bar);
+}
+.line .n {
+  float: inline-end; font-family: var(--font-ui);
+  font-size: .72em; color: var(--color-on-primary);
+  background: var(--gold); border-radius: var(--radius-pill);
+  padding: 0 7px; margin-inline-start: 8px; line-height: 1.7;
+}
+
+/* ── ומראי המקומות, ובשמאל ── */
+.marei { display: flex; flex-direction: column; gap: 5px; }
+/* ** וגוף המקבילה בפרנק, וככל נוסח שנקרא ** —
+   **ובהוראתו: «לשנות הגופן לפרנק, יותר מעודן, כמו
+   'מקור נפתח'»**.
+
+   **והשורש שנמדד:** **`.line` שבטור המקור נשא את
+   `--font-main`, ו-`.marea` שבטור המקבילות לא נשא
+   כלום** — **וירש את גופן הממשק מן ה-`body`.**
+   **ושני טורים של נוסח, ובשני גופנים.** */
+.marea {
+  font-family: var(--font-main);
+  position: relative;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 7px 11px; cursor: pointer;
+}
+.marea:hover { border-color: var(--gold); }
+/* ** ורצף שלא נתמזג — ומתקפל, ופריט 756 ** */
+.marea.mekupal { display: none; }
+.marea.galui { display: block; }
+.tag.rtz { cursor: pointer; }
+/* ** והתקלה שנראית — ופריט 768 ** */
+.tkala-h {
+  background: var(--gold-pale); border: 1px solid var(--gold);
+  border-radius: 4px; padding: 6px 10px; margin: 0 0 8px;
+  font-family: var(--font-ui); font-size: .82em;
+  color: var(--bordo); direction: rtl;
+}
+.tkala { color: var(--bordo); font-size: .86em; }
+.hasser { opacity: .55; }
+.marea.on { background: var(--gold-pale); border-color: var(--gold); }
+.marea .top {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: nowrap;
+  min-width: 0;
+}
+.marea .sefer {
+  font-family: var(--font-disp); font-size: 1.05em; font-weight: 600;
+  min-width: 0;
+}
+.marea .tziun { font-family: var(--font-ui); font-size: .82em;
+  font-weight: 400; color: var(--ink-soft); }
+.marea .m-author { font-family: var(--font-ui); font-size: .76em;
+  font-weight: 400; color: var(--nv-num); min-width: 0; }
+.marea .meta {
+  font-family: var(--font-ui); font-size: .72em; font-weight: 400;
+  color: var(--nv-num); margin-top: 2px; display: flex;
+  align-items: center; gap: 4px; flex-wrap: wrap;
+}
+.par-open { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--color-outline); border-radius: 50%; color: var(--gold-deep); background: var(--color-surface); cursor: pointer; }
+.marea > .par-open { position: absolute; left: 8px; bottom: 8px; }
+.par-open:hover { background: var(--tone-hov); }
+.par-open .sefer-patuach { width: 14px; height: 14px; }
+/* ══ חיווי המקבילה — שמירה קטנה בצידה, ולא תגית סיווג ══ */
+.judg { display: inline-flex; align-items: center; gap: 2px;
+  margin-inline-start: auto; font-family: var(--font-ui); direction: rtl; }
+.judg button {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: .68em;
+  line-height: 1.55; padding: 0 5px; cursor: pointer;
+  color: var(--ink-soft); background: none; border: 1px solid var(--color-outline);
+  border-radius: var(--radius-pill);
+}
+.judg button:hover { background: var(--tone-hov); color: var(--gold-deep); }
+.judg button.on { background: var(--gold-pale); color: var(--gold-deep);
+  border-color: var(--gold); }
+.judg button.bad.on { background: var(--bordo-bg); color: var(--bordo);
+  border-color: var(--bordo); }
+.judg.contested::after { content: 'מחלוקת'; font-size: .67em; color: var(--bordo);
+  margin-inline-start: 3px; white-space: nowrap; }
+.vote-state { display: inline-flex; align-items: center; white-space: nowrap;
+  font-family: var(--font-ui); font-size: .68em; line-height: 1.55;
+  padding: 0 5px; border: 1px solid var(--color-outline);
+  border-radius: var(--radius-pill); color: var(--ink-soft);
+  margin-inline-start: auto; }
+.marea .vote-state { flex: 0 0 auto; }
+.marea .meta .tag, .marea .meta .mas { flex: 0 0 auto; }
+.vote-state.yes { color: var(--gold-deep); border-color: var(--gold); background: var(--gold-pale); }
+.vote-state.no, .vote-state.contested { color: var(--bordo); border-color: var(--bordo); background: var(--bordo-bg); }
+.tag {
+  display: inline-block; font-size: .72em; padding: 0 7px;
+  border-radius: var(--radius-pill); line-height: 1.75;
+  background: var(--shade); color: var(--ink-soft);
+}
+.tag.gamur { background: var(--gold-pale); color: var(--gold-deep); }
+.tag.kesher { background: var(--lashoni-bg); color: var(--lashoni); }
+.tag.hadash { background: var(--ikari-bg); color: var(--ikari); }
+/* ** וחילוף הצלעות — ופריט 685 ** */
+.tag.hilluf, .tag.guf {
+  background: var(--gold-pale); color: var(--gold-deep);
+  cursor: help;
+}
+/* ══ ** ותעודה היסטורית — ופריט 797 ** ══
+   **ובלשונו:** *«בית שני בסוף, ורצוי שיהיה מובחן
+   מאחרים, כי הוא **תעודה היסטורית בעלמא, ולא ספרי
+   קודש ולא ממסירת התורה**.»*
+
+   **ובלא צבע משלו, ובמסגרת קלה בלבד** — **שאינו
+   מעלה ואינו פגם, אלא מין אחר.** **ושם הספר עצמו
+   מושתק במעט, ואינו נגרע.** */
+.tag.teuda {
+  background: none; color: var(--ink-soft);
+  border: 1px dashed var(--color-outline);
+  line-height: 1.55; cursor: help;
+}
+.marea.teuda .sefer { color: var(--ink-soft); }
+/* ** מקום משוער — 1321: מקום שבספרייה העדכנית לא עוגן בשני עדים (הכרעת הבעלים, 1321-05) ** */
+.line.mesh .n { border-bottom: 1px dashed var(--gold-soft); }
+.tag.mesh {
+  background: none; color: var(--gold-deep);
+  border: 1px dashed var(--gold-soft);
+  line-height: 1.55; cursor: help;
+}
+
+.dor-sep {
+  font-size: .76em; color: var(--ink-soft);
+  margin: 10px 0 3px; padding-inline-start: 4px;
+  border-inline-start: 2px solid var(--gold-soft);
+}
+
+/* ══ ** ושלוש החטיבות, וכותרת לכל אחת ** ══ — ופריט 665.
+   **והמשולש אחד, ומוסב בעיצוב** — **שתו שכיוונו
+   נכתב בקוד מתהפך בקריאה, והסיבוב אינו מתהפך.** */
+.hat-sep {
+  display: flex; align-items: center; gap: 7px;
+  margin: 14px 0 5px; padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--shade); cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+}
+.hat-sep.rosh { margin-top: 2px; }
+.hat-sep:hover { background: var(--gold-pale); }
+.hat-sep:focus-visible { outline: 2px solid var(--gold); }
+.hat-sep b {
+  font-family: var(--font-disp); font-size: .94em;
+  color: var(--gold-deep);
+}
+.hat-sep .tw {
+  font-size: .68em; color: var(--ink-soft);
+  transition: transform .12s;
+}
+.hat-sep.segur .tw { transform: rotate(90deg); }
+.hat-sep .mn {
+  margin-inline-start: auto; font-size: .78em;
+  color: var(--ink-soft);
+}
+
+/* ══ ** שני הנוסחים זה מול זה ** ══ */
+.nusach {
+  font-family: var(--font-main);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+}
+.nusach.has-open { position: relative; padding-inline-end: 2.8em; }
+/* ══ ** ושורת הלומד שבתוך הרצף ** ══
+   — ופריט 680, **ובלשונו: «לתועלת ולא
+   לגריעות, שלא יקטע הרצף עצמו»**.
+
+   **ואינו מסגרת ואינו מפריד** — **ולא
+   `display` ולא רירווח ולא שבירת שורה** —
+   **אלא רקע רך שהרצף זורם דרכו.**
+
+   **וצבע הלשון אינו נוגע** — **שהוא
+   נושא את ההבדלים, ואין מערבבין
+   ביניהם.** */
+/* ** וקו תחתיו ולא רקע ** — **שהרקע נושא את
+   ההבדלים** — `.nusach .shoneh` ובבורדו, **והוא מאוחר
+   ומדויק ממנו, והיה בולע את הסימון בדיוק
+   בתיבות שנשתנו.**
+
+   **והצל הפנימי אינו מתחרה בצבע ואינו מוסיף
+   גובה** — **והרצף זורם כשהיה.** */
+.shurati {
+  box-shadow: inset 0 -0.14em 0 var(--gold-soft);
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.kta-on {
+  background: var(--gold-pale); border-radius: var(--radius-sm);
+  padding: 1px 3px;
+}
+mark.ik {
+  background: var(--ikari-bg); color: var(--ikari);
+  border-radius: 3px; padding: 0 2px;
+}
+mark.ls {
+  background: var(--lashoni-bg); color: var(--lashoni);
+  border-radius: 3px; padding: 0 2px;
+}
+
+/* ── ורשימת ההבדלים, ומתחת לשני החלונות — וכהוראתו ── */
+.diffs h3 {
+  /* ** וכותרת ממשק היא — ופריט 790 ** */
+  font-family: var(--font-ui); font-weight: 400;
+  font-size: .80em; margin: 0 0 5px;
+  color: var(--ink-soft);
+}
+.diff-row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 3px 8px; border-radius: var(--radius-sm);
+  font-size: .9em;
+}
+.diff-row:nth-child(odd) { background: var(--shade); }
+.diff-row .k {
+  flex: 0 0 5.4em; font-family: var(--font-ui);
+  font-size: .78em; color: var(--ink-soft);
+}
+.diff-row .a, .diff-row .b {
+  flex: 1 1 50%; font-family: var(--font-main); min-width: 0;
+  overflow-wrap: anywhere;
+}
+.diff-row .a { color: var(--ikari); }
+/* ** ושורת הכותרות — ושלושתן בחום כהה, ובמידה אחת ** */
+/* ** והכותרת במשקל 700, ובהכרעתו — ופריט 766 ** —
+   **ובלשונו:** «צ"ל 'סוג ההבדל' **ומודגש** כמו 'המקור
+   שלפניך' 'המקבילה', על מנת שיובן שהוא מכלל הכותרות».
+   **והיה 600, ולא נראה לו מודגש.**
+
+   **וחריגה מדעת מלשון הבית של אוצריא** —
+   **`DESIGN_GUIDE.md` ושורה 408 קובעת
+   `.text-label { font-size: .78em; font-weight: 600 }`** —
+   **ומי שיסרוק בעתיד מול ה-SDK ימצא «חריגה», ואל
+   ישיבנה: הכרעה היא.**
+
+   **ומה שנאמר תחילה — «ל-600 אין פנים בגופן שבמארח»** —
+   **בטל, וחלון התוסף חזר בו:** **`DESIGN_GUIDE` ושורה 89
+   מצהיר שכל משפחה נשלחת עם ה-face הבולד האמיתי שלה או
+   כגופן משתנה** — **ו-600 אמיתי, ובמידה .78em הפרשו
+   דק והעין קוראתו «אינו מודגש».** */
+.diff-h { font-weight: 700; }
+.diff-h .k,
+.diff-h .a,
+.diff-h .b {
+  color: var(--brown);
+  font-family: var(--font-ui);
+  font-size: .78em;
+}
+.diff-row.ls .a, .diff-row.ls .b { color: var(--lashoni); }
+
+.empty {
+  color: var(--ink-soft); font-size: .92em;
+  padding: 26px 10px; text-align: center; line-height: 1.8;
+}
+.err {
+  color: var(--ikari); font-size: .88em; padding: 10px 14px;
+}
+/* ══ ** ב · ואילן הספרים, ובימין ** ══ — ופריט 549 */
+.nav {
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--color-outline);
+}
+.kat { font-weight: 600; }
+.kat-body {
+  padding-inline-start: .75em;
+  border-inline-start: 1px solid var(--color-outline);
+  margin-inline-start: .5em;
+}
+.suga {
+  font-family: var(--font-ui); font-size: .72em;
+  color: var(--ink-soft); padding: 6px 9px 1px;
+  letter-spacing: .02em;
+}
+
+.kat-body[hidden] { display: none; }
+
+/* ** ובוחר הלשוניות ** */
+.tabs-box {
+  flex: 0 0 auto; padding: 8px 10px 10px;
+  border-top: 1px solid var(--color-outline);
+}
+.tabs-head { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+.tabs-l { display: block; flex: 1; font-family: var(--font-ui);
+  font-size: .74em; color: var(--ink-soft); }
+.tabs-row { display: flex; gap: 5px; }
+.tabs {
+  flex: 1 1 auto; min-width: 0; padding: 5px 7px;
+  font-family: var(--font-ui); font-size: .84em;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-on-surface);
+}
+.tabs-r {
+  flex: 0 0 auto; width: 28px; cursor: pointer;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--ink-soft);
+}
+.tabs-r:hover { background: var(--tone-hov); }
+
+/* ══ ** ד · והסמן על גבול החלונית ** ══ — ופריט 549.
+   **ובלשונו:** *«כשעומדים עליהם הסמן צריך להשתנות לחץ
+   דו־צדדי כמו בגרירת חלונות בוינדוס»*.
+   **ושטח התפיסה נראה, ואינו פיקסל.** */
+.split { flex: 0 0 2px; z-index: 6; }
+.split.h { height: 2px; }
+.split::after {
+  inset: -5px; cursor: col-resize;
+}
+.split.h::after { inset: -5px 0; cursor: row-resize; }
+.split::before { height: 30px; opacity: .48; }
+.split:hover::before, .split.gorer::before { opacity: 1; }
+
+/* ══ ** ז · והמקבילות בכחול, והשונות בבורדו ** ══
+   — ופריט 549, **ובלשונו:** *«להציג את המילים המקבילות
+   בכחול, ואת השונות בבורדו»*. */
+.nusach.mark { line-height: 2; }
+.nusach .tov { color: var(--kahol); }
+.nusach .shoneh {
+  color: var(--bordo); font-weight: 600;
+  background: var(--bordo-bg); border-radius: 3px;
+  padding: 0 2px;
+}
+/* ** והפיסוק אינו נצבע, ופריט 774 ** — **אלא אם סימן
+   «פיסוק», ואז הוא כשאר השינויים.** */
+.nusach:not(.im-pis) .shoneh.ps {
+  color: var(--kahol); font-weight: inherit;
+  background: none; padding: 0;
+}
+.nusach .heksher { color: var(--ink-soft); }
+.nusach .katze {
+  color: var(--ink-soft); font-family: var(--font-ui);
+  font-size: .8em; opacity: .7;
+}
+.nusach-h {
+  font-family: var(--font-ui); font-size: .76em;
+  color: var(--ink-soft); margin: 0 0 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.nusach-h .spacer { flex: 1; }
+.nusach-h b { font-weight: 400; }
+.ptach {
+  font-family: var(--font-ui); font-size: .95em;
+  cursor: pointer; padding: 2px 8px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--gold-deep);
+}
+.ptach:hover { background: var(--tone-hov); }
+.ptach.in-nusach {
+  position: absolute; left: .55em; bottom: .55em;
+  width: 1.75em; height: 1.75em; padding: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--color-surface); color: var(--gold-soft);
+}
+.ptach.in-nusach:hover { color: var(--gold-deep); background: var(--tone-hov); }
+.ptach.in-nusach .sefer-patuach { width: 1.05em; height: 1.05em; }
+/* ══ ** וחותם מסורת הש"ס — ופריט 873 ** ══
+     **וסמל קטן וברור, ואינו תגית** — **שהתגית מסווגת,
+     והסמל מעיד.** **ולפיכך בלא מסגרת ובלא רקע, ובצבע
+     הזהב שהוא צבע ההדגשה שבדף.** */
+.mas {
+  display: inline-flex; align-items: center;
+  color: var(--gold, #8a6d1f); flex: 0 0 auto;
+}
+.sefer-patuach { width: 14px; height: 14px; display: block; }
+.mikra {
+  display: inline-flex; align-items: center; gap: .35em;
+  font-size: .92em; color: var(--ink-soft); white-space: nowrap;
+}
+.mikra .sefer-patuach { width: 13px; height: 13px; }
+@media (max-width: 430px) { .mikra > span + span { display: none; } }
+/* ** ו-`hidden` גובר על `display` — ופריט 957. כלל `.mikra` שלמעלה קבע
+   `display: inline-flex`, וגבר על מאפיין `hidden`, ולפיכך המקרא נראה
+   מעל כל רשימה, אף כשלא היה בה סמל אחד. ** */
+.mikra[hidden] { display: none; }
+/* ** והכפתור שנכשל — ופריט 866 ** */
+.ptach.nikhshal {
+  background: none;
+  border-color: var(--color-error, #b3261e);
+  color: var(--color-error, #b3261e);
+  font-weight: 600;
+}
+
+/* ══ ** ומדרג העובי שבממשק — ופריט 790 ** ══
+   **ובלשונו: «אולי אסיסטנט בכמה רבות עובי».**
+
+   **ונמדד: שמונה הכרזות `font-weight` בכל הדף, ושש מהן
+   בתוכן ולא בממשק** — **והממשק כולו בעובי אחד,
+   וההיררכיה נשענת על המידה לבדה, והעין אינה מוצאת את
+   הראש.**
+
+   | 400 | וללשון רגילה ולתווית משנית |
+   | 500 | ולמה שנלחצים עליו ונכתב בו |
+   | 600 | ולכותרת ולתווית חטיבה |
+   | 700 | ולשורת הכותרות שבפס ההבדלים, ובהכרעת 766 |
+
+   **ואינן נוגעות בלשון הספר** — **שכל אלו נושאי
+   `--font-ui`, והמובאה נושאת `--font-main`.** */
+.cur, .back, .ptach, .mokad, .tabs, .tabs-r, .search, .ref {
+  font-weight: 500;
+}
+.suga, .tabs-l, .nusach-h, .diff-row .k, .kot-sep b {
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<div class="shell" id="shell">
+  <header class="topbar">
+    <img class="brand-mark" src="assets/ketuva-mark.png" alt="" aria-hidden="true" decoding="async" />
+    <img class="brand-wordmark" src="assets/ketuva-wordmark.png" alt="כתובה ומסורה" decoding="async" />
+    <!-- ** הכותרת המשנית — במקום התגית, כלשון הבעלים (29.10; שאלה 1321-04) ** -->
+    <div class="tagline">הקבלת והשוואת מקורות בתנ"ך, בדברי חז"ל, ובספרי רבותינו מעתיקי השמועה</div>
+    <div class="spacer"></div>
+    <div class="stat" id="stat"></div>
+  </header>
+
+  <div class="body" id="body-row">
+    <!-- ══ ** ב · ואילן הספרים, ובימין ** ══ — ופריט 549.
+         **ובהוראת הבעלים:** *«צריך להיות במקומה — בצד ימין
+         של החלון הכללי — אילן ספרים בתפריט [בדיוק כמו
+         ב'מקור נפתח'], ועל ידי זה אפשרות לבחור ספר וכותרת.
+         מתחתיו באותה עמודה תפריט נפתח נוסף, של כל החלונות
+         הפתוחים באוצריא»*. -->
+    <nav class="nav">
+      <div class="nav-head">
+        <input class="search" id="q" type="search"
+               placeholder="חפש ספר…" />
+      </div>
+      <div class="nav-list" id="nav-list"></div>
+      <!-- ** ובוחר הלשוניות הפתוחות באוצריא ** -->
+      <div class="tabs-box">
+        <div class="tabs-head">
+          <button class="cur" id="cur" type="button"
+                  title="הספרים שלפניך" aria-label="הספרים שלפניך">
+            <svg class="sefer-patuach" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4C6.7 2.5 5.1 2.2 3.2 2.2c-.4 0-.7.3-.7.7v9c0 .4.3.7.7.7 1.8 0 3.3.3 4.5 1.1c.2.1.4.1.6 0 1.2-.8 2.7-1.1 4.5-1.1.4 0 .7-.3.7-.7v-9c0-.4-.3-.7-.7-.7-1.9 0-3.5.3-4.8 1.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 3.4v10.4" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <label class="tabs-l" for="tabs">הספרים הפתוחים באוצריא</label>
+        </div>
+        <div class="tabs-row">
+          <select class="tabs" id="tabs">
+            <option value="">אין ספרים פתוחים</option>
+          </select>
+          <button class="tabs-r" id="tabs-r" type="button"
+                  title="רענן את רשימת הספרים">⟲</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ══ ** המקור ** ══ -->
+    <section class="pane src">
+      <div class="pane-head">
+        <div class="hist" id="hist">
+          <button type="button" class="hist-back" id="hist-back"
+                  title="חזור לשלב הקודם" aria-label="חזור לשלב הקודם" disabled></button>
+          <button type="button" id="hist-menu" aria-expanded="false"
+                  title="שלבים אחרונים" aria-label="שלבים אחרונים"></button>
+          <div class="hist-pop" id="hist-pop" hidden></div>
+        </div>
+        <b id="src-name">המקור</b>
+        <span id="src-sub"></span>
+        <!-- ** א · וחיווי המיקוד, ובלחיצה יוסר ** -->
+        <span class="mokad hide" id="mokad"></span>
+        <!-- ** ותיבת האיתור, ובלשונו: «בהמשך הכותרת
+             הימנית 'המקור' תבוא תיבת מילוי ובה אפשר
+             לכתוב ציון ומראה מקום… להשתמש בכל מה
+             שמוגדר באוצריא עצמה ב'איתור'» ** -->
+        <div class="itur">
+          <input class="ref" id="ref" type="search"
+                 autocomplete="off" placeholder="שמות כ · יומא ג · רמב&quot;ם שבת כד ה" />
+          <div class="hits hide" id="hits"></div>
+        </div>
+        <span class="spacer"></span>
+      </div>
+      <div class="pane-body" id="src-body">
+        <div class="welcome guide">
+          <h2>מאין מתחילים</h2>
+          <div class="guide-head"><b>להעלאת המקור שעבורו אתה מבקש למצוא מקבילות</b> — שלוש דרכים לפניך:</div>
+          <ol type="א">
+            <li><b>ע״י בחירת ספר הנמצא באוצריא</b>, באמצעות ניווט באילן הספרייה שמימין.</li>
+            <li><b>או בבחירה ישירה מתוך רשימת הספרים הפתוחים לפניך</b> במסך ״עיון״
+              <span class="aside">(רשימת הספרים תופיע בתפריט שמתחת לאילן הספרייה, לאחר לחיצה על עדכון <span class="guide-icon">⟲</span>. לחיצה על סמל הספר הפתוח
+              <svg class="guide-book" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4C6.7 2.5 5.1 2.2 3.2 2.2c-.4 0-.7.3-.7.7v9c0 .4.3.7.7.7 1.8 0 3.3.3 4.5 1.1c.2.1.4.1.6 0 1.2-.8 2.7-1.1 4.5-1.1.4 0 .7-.3.7-.7v-9c0-.4-.3-.7-.7-.7-1.9 0-3.5.3-4.8 1.2z"/><path d="M8 3.4v10.4"/></svg>
+              תעלה את הספר שבחלונית הנוכחית הפתוחה בלימודך, במקום המדויק שבו אתה אוחז).</span></li>
+            <li><b>או בבחירה ממוקדת ע״י ציון מראה מקום בחלונית האיתור</b>
+              <span class="aside">(אפשרות זו פעילה רק לגבי ספרים הכלולים בספריית אוצריא הרשמית).</span></li>
+          </ol>
+          <div class="guide-part"><b>למציאת מקבילות בשאר ספרי אוצריא</b> —
+            גלול את הספר הנפתח לפניך למקום המבוקש והקש על השורה המדויקת.</div>
+          <div class="note">במידה שנמצאו מקבילות לפסקה זו, תופיע רשימה של מראי מקומות מקבילים, דומים או מדויקים <span class="aside">(מצוינת דרגת ההקבלה ואיכותה)</span>.<br />
+            בהקשה על אחת השורות ייפתח הספר במקומו ב״אוצריא״ <span class="aside">(באפשרותך לציין האם שיקול הדעת לראותה כמקבילה ראויה היה נכון)</span>.<br />
+            מראי המקומות של כל המקורות המקבילים מסודרים לפי תקופותיהם וזמנם. <b>בבחירת מקבילה</b> — נוסחה יעמוד מול נוסחך, והבדליהם מתחת לשניהם.<br />
+            בחלונית למטה תופיע רשימה של ההבדלים המשמעותיים בין המקור ומקבילותיו, ויצוין על כל אחד מהם סוג ההבדל <span class="aside">(אמיתי או לשוני)</span>.</div>
+          <!-- ** וגופן הממשק שנמצא — ופריט 790 ** -->
+          <div class="note gofan" id="gofan-note" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ** והמפריד — ובגרירה ישתנה הרוחב ** -->
+    <div class="split" id="split-v" role="separator"
+         aria-orientation="vertical"
+         title="גרור לשינוי הרוחב · הקש פעמיים להשבה"></div>
+
+    <!-- ══ ** המקבילות, ובשמאל ** ══ -->
+    <section class="pane par">
+      <div class="pane-head">
+        <!-- ** ג · והחץ בימין, ופונה ימינה ** — ופריט 549,
+             **ובלשונו:** *«הוא צריך להיות בצד ימין, עם חץ
+             ימינה, דהיינו אחורה [ללומד העברי!]»*. -->
+        <button class="back" id="back" type="button" disabled
+                title="חזור למראי המקומות" aria-label="חזור למראי המקומות"></button>
+        <div class="par-history">
+          <button type="button" id="par-hist-menu" aria-expanded="false"
+                  title="היסטוריית המקבילות" aria-label="היסטוריית המקבילות" disabled></button>
+          <div class="hist-pop" id="par-hist-pop" hidden></div>
+        </div>
+        <span class="par-title">המקבילות</span>
+        <span id="par-sub"></span>
+        <!-- ** והמקרא — ופריט 873, ובלשונו: «ובכותרת
+             העמוד יופיע הסבר» ** -->
+        <!-- ** והכיתוב הוסר — ופריט 957. ובלשונו: «אל תסיר את הסמל אלא
+             את הכיתוב»: הסמל נגזר מסוג הקישור mesorat hashas של ספריא,
+             ואינו מסורת הש"ס הנדפסת. ** -->
+        <span class="mikra" id="mikra-mas" hidden>
+          <span class="mas"></span>
+        </span>
+        <span class="spacer"></span>
+        <label class="pis" id="pis-l" hidden>
+          <input type="checkbox" id="pis" /> פיסוק</label>
+      </div>
+      <div class="par-controls" aria-label="סינון המקבילות">
+        <div class="precision-row">
+          <span class="precision-label">דיוק: <b id="precision-label">רחבה</b></span>
+          <span class="precision-count" id="precision-count">0 מתוך 0</span>
+        </div>
+        <input class="precision-range" id="precision-range" type="range"
+               min="0" max="2" step="1" value="0"
+               aria-label="דרגת דיוק ההקבלה" />
+        <div class="precision-stops" aria-hidden="true">
+          <span data-precision-stop="0">רחבה</span>
+          <span data-precision-stop="1">קרובה</span>
+          <span data-precision-stop="2">מדוקדקת</span>
+        </div>
+        <div class="par-actions">
+          <label class="hide-wrong"><input type="checkbox" id="hide-wrong" />
+            הסתר מקבילות שסומנו שגויות</label>
+          <button class="print-range" id="print-range" type="button">הדפסת מקבילות</button>
+          <!-- ** 1321 · המתג של סימון השורות בספרים (דלוק כברירת מחדל — שאלה 1321-01) ** -->
+          <label class="hide-wrong" title="סימן עדין בשוליים, בספרים שבאוצריא, לצד כל שורה שיש לה הצעת מקבילות">
+            <input type="checkbox" id="simun" checked />
+            סמן בספרים שורות שיש להן מקבילות</label>
+        </div>
+      </div>
+      <div class="pane-body" id="par-body">
+        <div class="empty">בחר שורה מן המקור,<br />
+          ויוצגו כאן מראי המקומות של כל המקבילות —
+          מסודרים לפי זמנם.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══ ** רשימת ההבדלים, מתחת לשני החלונות ** ══ -->
+  <div class="split h hide" id="split-h" role="separator"
+       aria-orientation="horizontal"
+       title="גרור לשינוי הגובה · הקש פעמיים להשבה"></div>
+  <div class="bottom hide" id="bottom"></div>
+</div>
+
+<!-- ההדפסה מקבלת גבולות מאיתור אוצריא; אין היא קוראת את גוף הספר. -->
+<div class="print-dialog" id="print-dialog" hidden role="dialog" aria-modal="true"
+     aria-labelledby="print-title">
+  <div class="print-card">
+    <h2 id="print-title">הדפסת מקבילות</h2>
+    <p>אפשר להדפיס את המקבילות המוצגות למקור שנבחר, או טווח מקורות.</p>
+    <div class="print-options">
+      <label><input type="radio" name="print-scope" value="current" checked /> המקור שנבחר</label>
+      <label><input type="radio" name="print-scope" value="range" /> טווח מקורות</label>
+    </div>
+    <div class="print-options">
+      <label><input type="radio" name="print-citation" value="closed" checked /> מראי מקום סגורים</label>
+      <label><input type="radio" name="print-citation" value="open" /> מראי מקום פתוחים</label>
+    </div>
+    <div id="print-range-fields">
+      <label class="print-field">תחילת הטווח
+        <input id="print-start" type="text" autocomplete="off" placeholder="מראה מקום ראשון" /></label>
+      <label class="print-field">סוף הטווח
+        <input id="print-end" type="text" autocomplete="off" placeholder="מראה מקום אחרון" /></label>
+    </div>
+    <div class="print-status" id="print-status" role="status"></div>
+    <div class="print-buttons">
+      <button id="print-cancel" type="button">ביטול</button>
+      <button class="primary" id="print-go" type="button">הפק טבלה</button>
+    </div>
+  </div>
+</div>
+<section id="print-sheet" hidden aria-hidden="true"></section>
+
+<!-- ══ ** הנתונים בתגית, ולא ב-`fetch` ** ══
+     **נמדד באוצריא: «Failed to fetch»** — ש-`fetch`
+     על קובץ מקומי נחסם ב-WebView.
+     **ו«מקור נפתח» נושא את אותו גיבוי ממש.** -->
+<script src="data/entries.js"></script>
+<!-- ** 1321 · העיגון לספרייה העדכנית: מקום במסד 31 ← מקום במסד העדכני, ומה משוער ** -->
+<script src="data/ogen.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var S = {
+    idx: null,      /* מפתח הספרים */
+    book: null,     /* הספר שנבחר */
+    bookNow: null,  /* ושלא תידרס טעינה נושנת */
+    rows: null,     /* ולכל שורה — מראי המקומות */
+    nus: null,      /* וההבדלים */
+    line: null,     /* השורה שנבחרה */
+    pick: null,     /* והמקבילה שנפתחה — ומפתחה */
+    toc: {},        /* ותוכן העניינים, ונשאב ונשמר */
+    tkala: '',      /* והשגיאה הראשונה מן המארח — ופריט 768 */
+    gofan: '',      /* והגופנים שנטענו בפועל — ופריט 773 */
+    gofan_ui: '',   /* וגופן הממשק שנבחר — ופריט 790 */
+    mokad: null,    /* והמיקוד — {m, n, shem} */
+    diff: null,     /* וההשוואה האחרונה */
+    hat: {},        /* ומה שכווץ — לפי חטיבה, ופריט 665 */
+    txt: {},        /* ומטמון לשון השורה */
+    q: '',
+    hist: [],       /* תחנות הלימוד — ספר, שורה, ומקבילה */
+    histAt: -1,
+    histRestoring: false,
+    parHist: [],    /* היסטוריה מקומית לחלונית המקבילות */
+    parHistAt: -1,
+    votes: { v: {}, contested: {} },
+    precision: 0,
+    hideWrong: false
+  };
+
+  /* ══ ** ערכת הנושא, וכמדריך העיצוב ** ══ */
+  function setVar(n, v) {
+    if (v) document.documentElement.style.setProperty(n, v);
+  }
+  function applyTheme(t) {
+    if (!t) return;
+    var cs = t.colorScheme;
+    if (cs) {
+      setVar('--color-primary', cs.primary);
+      setVar('--color-on-primary', cs.onPrimary);
+      setVar('--color-surface', cs.surface);
+      setVar('--color-on-surface', cs.onSurface);
+      setVar('--color-on-surface-variant', cs.onSurfaceVariant);
+      setVar('--color-outline', cs.outline);
+    }
+    if (t.brightness) {
+      document.documentElement.setAttribute(
+        'data-theme', t.brightness === 'dark' ? 'dark' : 'light');
+    }
+    var ty = t.typography;
+    if (ty) {
+      if (ty.fontSize) setVar('--font-size-base', ty.fontSize + 'px');
+      if (ty.lineHeight) setVar('--line-height', ty.lineHeight);
+      /* ** וגופן הקריאה שבחר, ואחר פרנק — ופריט 773 ** */
+      if (ty.fontFamily) {
+        setVar('--font-otz', "'" + String(ty.fontFamily) + "'");
+      }
+      /* ** וגופן הממשק שבמארח — ופריט 790 ** */
+      if (ty.uiFontFamily) {
+        setVar('--font-ui-otz', "'" + String(ty.uiFontFamily) + "'");
+      }
+    }
+    mukhan().then(function () {
+      bdok_gofan();
+      bdok_mimshak();   /* ** ופריט 790 ** */
+    });
+  }
+
+  /* ** ואין מודדים גופן קודם שנטען — ופריט 790 ** —
+     **וה-`@font-face` שהמארח מזריק נטען בעת שהדף עולה,
+     ומדידה שקדמה לו אומרת «ואינו» על מה שיש.** */
+  function mukhan() {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        return document.fonts.ready.catch(function () { });
+      }
+    } catch (e) { /* ואין */ }
+    return Promise.resolve();
+  }
+
+  /* ══ ** והגופן נמדד, ואינו מוצהר — ופריט 773 ** ══
+     **ובלשונו, 24 בספטמבר 2026:** *«ועל הדרך — **עדיין
+     לא תוקן הגופן לפרנק**.»*
+
+     **ו-`--font-main` נוקב בפרנק ראשון מזה זמן** —
+     **ואיני יודע אם המארח אמנם מזריקו.** **וכלל 8:
+     מה שאין בו סימן אין בו תיקון.**
+
+     **ו-`document.fonts.check` אומר בפועל מה נטען** —
+     **ומודיע, ואינו מנחש.** */
+  var GOFNIM = ['FrankRuhlCLM', 'FrankRuehl', 'Frank Ruehl CLM',
+                'TaameyDavidCLM', 'KeterYG', 'David',
+                'NotoSerifHebrew'];
+
+  /* ** והמדידה ברוחב, ולא ב-`document.fonts.check` ** —
+     **ונמדד בדפדפן: `check` החזירה «וכן» לכל שבעת
+     השמות, ואף לאלה שאינם** — **שהיא אומרת «אפשר
+     לצייר», והציור בנפילה.** **וכלל 13: בודק שאינו
+     יכול להיכשל אינו בודק.**
+
+     **והמבחן שמכריע: רוחב אותו טקסט במשפחה ובנפילה
+     אל `monospace`** — **ואם שוה, המשפחה אינה.** */
+  function rohav_gofan(fam) {
+    try {
+      var c = document.createElement('canvas').getContext('2d');
+      var s = 'אבגדהוזחטיכלמנסעפצקרשת';
+      c.font = '48px monospace';
+      var b = c.measureText(s).width;
+      c.font = '48px "' + fam + '", monospace';
+      return Math.abs(c.measureText(s).width - b) > 0.5;
+    } catch (e) { return false; }
+  }
+
+  function bdok_gofan() {
+    var yesh = [];
+    for (var i = 0; i < GOFNIM.length; i++) {
+      if (rohav_gofan(GOFNIM[i])) { yesh.push(GOFNIM[i]); }
+    }
+    S.gofan = yesh.join(' · ') || 'ואין אחד';
+    if (yesh.indexOf('FrankRuhlCLM') < 0 &&
+        yesh.indexOf('FrankRuehl') < 0 &&
+        yesh.indexOf('Frank Ruehl CLM') < 0) {
+      S.tkala = S.tkala ||
+        ('ואין פרנק בסביבה · והנטענים: ' + S.gofan);
+    }
+  }
+
+  /* ══ ** וגופן הממשק נמדד, ואינו נבחר — ופריט 790 ** ══
+     **ובהוראתו:** *«גופן הממשק של אוצריא עצמו בסדר, אם
+     פשוט יותר להשתמש בו.»* — **ולפיכך אין שואלים את
+     המארח מה מותקן, ואין בוררים.** **והשרשרת נוקבת בשלו,
+     והמדידה אומרת אם הגיע.**
+
+     **ומה שהיה כאן — `fonts.listInstalled` ובורר בין
+     אסיסטנט להיבו — הוסר, ולא נמסר מעולם.** */
+  function bdok_mimshak() {
+    var v = '';
+    try {
+      v = getComputedStyle(document.documentElement)
+            .getPropertyValue('--font-ui-otz')
+            .replace(/["']/g, '').trim();
+    } catch (e) { /* ואין */ }
+    if (!v) { return; }
+    var ba = rohav_gofan(v);
+    S.gofan_ui = v + (ba ? ' · ונצבע' : ' · ואינו נצבע');
+    if (ba) { return; }
+    var el = document.getElementById('gofan-note');
+    if (el) {
+      el.textContent = 'וגופן הממשק «' + v + '» אינו נצבע · ובנפילה: ' +
+        (rohav_gofan('Rubik') ? 'Rubik' : 'וגופן המערכת');
+      el.hidden = false;
+    }
+  }
+
+  /* ══ ** והשגיאה נשמרת, ואינה נבלעת — ופריט 768 ** ══
+     **ובלשונו, 24 בספטמבר 2026:** *«עכשיו הוא **לא מביא
+     כלל את המקבילה**, ואינו מסמן את ההבדלים.»*
+
+     **ונמדד בתצלומיו: שורות תהילים כולן «שורה N» ובלא
+     לשון** — **ולעומתן «סידור אשכנז» נשאב.** **ולפיכך
+     `reader.getSectionTextMap` נכשלת בספר אחד ולא
+     בחברו.**
+
+     **ואיני יודע למה** — **ש-`call` בלעה את השגיאה
+     כולה, והחזירה `{success:false}` חשוף.** **וכלל 8:
+     מה שאין בו סימן אין בו תיקון.**
+
+     **ומעתה השגיאה נשמרת ומוצגת** — **שיקרא אותה
+     בעינו ויאמר לי, ואתקן במדויק.** */
+  /* ══ ** ומגביל הקצב — ופריט 771 ** ══
+     **ובתצלומו, 24 בספטמבר 2026:**
+
+         ולשון הספר לא נשאבה מאוצריא ·
+         getSectionTextMap · error.rate_limited: Rate limit exceeded
+
+     **וזה הטעם, ולא צורת הקריאה ולא השם ולא המספר.**
+
+     **ומוצהר ב-`API_REFERENCE` ושורה 99:** *«דלי אסימונים
+     בקיבולת 50 שמתמלא אסימון כל 10ms — **100 קריאות/שנייה
+     בקצב מתמשך, אך פרץ גדול מ-50 נכשל מיד** (`retryable:
+     true`)»*.
+
+     **ו-`fillText` שולחת שתים עשרה בבת אחת ומיד עוד
+     שתים עשרה** — **ובתהילים ארבע מאות עשרים ושבע
+     שורות.** **והדלי מתרוקן, והשאר נופלות.**
+
+     **ולפיכך שניים: רווח קבוע בין קריאה לקריאה, ושלושה
+     נסיונות חוזרים למי שנדחתה בקצב.** **ואינו מאט את
+     הנשאב פעם אחת, שהתשובות נשמרות ב-`TXT`.**
+
+     **ומדוע נראה כאילו הנפילה «החזיקה» עד אתמול** —
+     **שהיא קריאה שנייה, ובאה אחר שהדלי כבר התמלא
+     מעט.** **ולא היא תיקנה, אלא ההשהיה שבה.** */
+  var RPC_REVACH = 12;      /* ** ומילוי אסימון כל 10ms ** */
+  var RPC_NISYON = 3;
+  var RPC_HAMTANA = [120, 260, 520];
+  var RPC_TOR = { t: 0 };
+
+  function mamtin(ms) {
+    return new Promise(function (r) { setTimeout(r, ms); });
+  }
+
+  function tor() {
+    var now = Date.now();
+    var at = Math.max(now, RPC_TOR.t + RPC_REVACH);
+    RPC_TOR.t = at;
+    return at > now ? mamtin(at - now) : Promise.resolve();
+  }
+
+  function hu_ketzev(s) {
+    return String(s || '').indexOf('rate_limited') >= 0;
+  }
+
+  /* ** סמל הספר הפתוח — ופריט 873 ** */
+  var SEFER_PATUACH = '<svg class="sefer-patuach" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4C6.7 2.5 5.1 2.2 3.2 2.2c-.4 0-.7.3-.7.7v9c0 .4.3.7.7.7 1.8 0 3.3.3 4.5 1.1c.2.1.4.1.6 0 1.2-.8 2.7-1.1 4.5-1.1.4 0 .7-.3.7-.7v-9c0-.4-.3-.7-.7-.7-1.9 0-3.5.3-4.8 1.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 3.4v10.4" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+  function call(m, a, nis) {
+    if (typeof Otzaria === 'undefined' || !Otzaria.call) {
+      return Promise.resolve({ success: false, err: 'ואין מארח' });
+    }
+    nis = nis || 0;
+    function shuv(tm) {
+      return mamtin(RPC_HAMTANA[nis]).then(function () {
+        return call(m, a, nis + 1);
+      });
+    }
+    return tor().then(function () {
+      return Otzaria.call(m, a || {});
+    }).then(function (r) {
+      if (r && !r.success && !r.err) {
+        r.err = nagid(r.error || r.message || r);
+      }
+      if (r && !r.success && hu_ketzev(r.err) && nis < RPC_NISYON) {
+        return shuv();
+      }
+      return r;
+    }).catch(function (e) {
+      var cd = nagid(e);
+      if (hu_ketzev(cd) && nis < RPC_NISYON) { return shuv(); }
+      return { success: false, err: cd };
+    });
+  }
+
+  /* ** והשגיאה בלשון קצרה — ובכל צורה שתחזור ** */
+  function nagid(e) {
+    if (e == null) return 'ואין טעם';
+    if (typeof e === 'string') return e.slice(0, 120);
+    var v = e.code || e.name || e.type || '';
+    var m = e.message || e.msg || e.detail || '';
+    if (v || m) return String(v + (v && m ? ': ' : '') + m).slice(0, 120);
+    try { return JSON.stringify(e).slice(0, 120); } catch (x) { return '—'; }
+  }
+
+  /* ══ ** לשון נקייה — ובלא וי"ו פותחת ** ══
+     **ובלשונו:** *«הנוסחים בחלון התוסף — אינם צריכים
+     להיות פותחים ב-ו' החיבור»*. **וזו שגיאת פריט 476
+     במקומה השני.**
+
+     **והנתונים אינם משתנים** — שהם משותפים לגליונות —
+     **אלא מנוקים בשעת התצוגה.** */
+  function naki(t) {
+    if (!t) return '';
+    return String(t).replace(/(^|\u00b7\s*)\u05d5(?=\u05d0-\u05ea)/g,
+                             '$1')
+                    .replace(/^\u05d5/, '')
+                    .replace(/\u00b7\s*\u05d5/g, '\u00b7 ');
+  }
+
+  /* ** ושדות הספר — ומ-`sfarim`, ואינם נכפלים ** */
+  function sef(m) {
+    return (S.idx && S.idx.sfarim[m.b]) || {};
+  }
+
+  /* ══ תחנות הלימוד — ונשמרות בזכרון הדף בלבד ══ */
+  function histState() {
+    return { b: S.book, l: S.line, p: S.pick,
+      m: S.mokad && S.mokad.ix != null ? { ix: S.mokad.ix } : null };
+  }
+  function histSame(a, b) {
+    return !!a && !!b && a.b === b.b && a.l === b.l && a.p === b.p &&
+      (a.m && a.m.ix != null ? a.m.ix : null) ===
+      (b.m && b.m.ix != null ? b.m.ix : null);
+  }
+  function histLabel(x) {
+    var r = S.idx && S.idx.sfarim[x.b], nm = r ? r.sefer : 'ספר';
+    if (x.p != null) {
+      var vv = (S.byBook[x.b] || {})[x.l] || [], mm = vv[x.p];
+      return nm + ' · ' + (mm && mm.tziun ? mm.tziun : 'מקבילה');
+    }
+    if (x.l != null) {
+      var ix = (S.lidx || {})[x.l];
+      return nm + ' · שורה ' + (ix == null ? '' : (ix + 1));
+    }
+    return nm;
+  }
+  function drawHistory() {
+    var back = document.getElementById('hist-back');
+    var pop = document.getElementById('hist-pop');
+    if (!back || !pop) return;
+    back.disabled = S.histAt <= 0;
+    var h = [];
+    for (var i = S.hist.length - 1; i >= 0; i--) {
+      h.push('<button type="button" class="hist-item' +
+        (i === S.histAt ? ' on' : '') + '" data-hi="' + i + '"' +
+        (i === S.histAt ? ' disabled' : '') + '>' +
+        esc(histLabel(S.hist[i])) + '</button>');
+    }
+    pop.innerHTML = h.join('') ||
+      '<div class="empty">אין שלבים קודמים.</div>';
+  }
+  function rememberStep() {
+    if (S.histRestoring || !S.book) return;
+    var x = histState(), cur = S.hist[S.histAt];
+    if (histSame(cur, x)) return;
+    S.hist = S.hist.slice(0, S.histAt + 1);
+    S.hist.push(x);
+    if (S.hist.length > 20) S.hist.shift();
+    S.histAt = S.hist.length - 1;
+    drawHistory();
+  }
+  function goHistory(i) {
+    var x = S.hist[i];
+    if (!x || i === S.histAt) return;
+    S.histAt = i; S.histRestoring = true;
+    loadBook(x.b, x.m, true);
+    if (x.l != null && S.rows && S.rows[x.l]) {
+      pickLine(x.l, true);
+      if (x.p != null && S.rows[x.l][x.p]) openPar(String(x.p), true);
+    }
+    S.histRestoring = false;
+    document.getElementById('hist-pop').hidden = true;
+    document.getElementById('hist-menu').setAttribute('aria-expanded', 'false');
+    drawHistory();
+  }
+  function previousStep() {
+    if (S.histAt > 0) { goHistory(S.histAt - 1); return true; }
+    return false;
+  }
+
+  /* ההיסטוריה כאן חלה על תוכן חלונית המקבילות של המקור שנבחר. */
+  function drawParHistory() {
+    var back = document.getElementById('back');
+    var menu = document.getElementById('par-hist-menu');
+    var pop = document.getElementById('par-hist-pop');
+    if (!back || !menu || !pop) return;
+    back.disabled = S.parHistAt <= 0;
+    menu.disabled = S.parHist.length < 2;
+    var h = [];
+    for (var i = S.parHist.length - 1; i >= 0; i--) {
+      var mp = S.parHist[i], m = mp == null ? null : (S.rows[S.line] || [])[mp];
+      h.push('<button type="button" class="hist-item' +
+        (i === S.parHistAt ? ' on' : '') + '" data-phi="' + i + '"' +
+        (i === S.parHistAt ? ' disabled' : '') + '>' +
+        esc(mp == null ? 'רשימת מראי המקומות' : (m && m.tziun || 'מקבילה')) + '</button>');
+    }
+    pop.innerHTML = h.join('') || '<div class="empty">אין שלבים קודמים.</div>';
+  }
+  function rememberParStep(mp) {
+    if (S.parHistAt >= 0 && S.parHist[S.parHistAt] === mp) return;
+    S.parHist = S.parHist.slice(0, S.parHistAt + 1);
+    S.parHist.push(mp);
+    if (S.parHist.length > 20) S.parHist.shift();
+    S.parHistAt = S.parHist.length - 1;
+    drawParHistory();
+  }
+  function goParHistory(i) {
+    if (i < 0 || i >= S.parHist.length || i === S.parHistAt) return;
+    var mp = S.parHist[i];
+    S.parHistAt = i;
+    document.getElementById('par-hist-pop').hidden = true;
+    document.getElementById('par-hist-menu').setAttribute('aria-expanded', 'false');
+    if (mp == null) {
+      S.pick = null;
+      markSourceParallel(null);
+      document.getElementById('bottom').className = 'bottom hide';
+      document.getElementById('split-h').className = 'split h hide';
+      var el = document.getElementById('t' + S.line);
+      if (el) el.parentNode.classList.remove('rezef');
+      drawMarei();
+    } else {
+      openPar(String(mp), true);
+    }
+    drawParHistory();
+  }
+
+  /* ══ חוות דעת על המקבילה — מקומית, והדחייה נשלחת ══ */
+  var VOTES_KEY = 'ketuva.votes.v1';
+  var PRECISION_KEY = 'ketuva.precision.v1';
+  var HIDE_WRONG_KEY = 'ketuva.hide-wrong.v1';
+  var PRECISIONS = [
+    { label: 'רחבה', test: function () { return true; } },
+    { label: 'קרובה', test: function (m) { return !!m.g; } },
+    { label: 'מדוקדקת', test: function (m) {
+      return !!m.g && (!!m.m || !!m.l);
+    } }
+  ];
+  function matchKeyFor(book, line, m) {
+    return [book, line, m.b, m.ix, m.tziun, m.n || 1, m.o || 0]
+      .join('|');
+  }
+  function matchKey(m) {
+    return matchKeyFor(S.book, S.line, m);
+  }
+  function voteOf(m) { return S.votes.v[matchKey(m)] || null; }
+  function voteMarkFor(book, line, m) {
+    var k = matchKeyFor(book, line, m);
+    return { v: S.votes.v[k] || null, contested: !!S.votes.contested[k] };
+  }
+  function voteMark(m) {
+    return voteMarkFor(S.book, S.line, m);
+  }
+  function matchFits(m) {
+    return PRECISIONS[S.precision].test(m);
+  }
+  function hiddenWrong(book, line, m) {
+    var vm = voteMarkFor(book, line, m);
+    return S.hideWrong && vm.v && vm.v.v === 'no' && !vm.contested;
+  }
+  function visibleMatchesFor(book, line, v) {
+    return (v || []).filter(function (m) {
+      return matchFits(m) && !hiddenWrong(book, line, m);
+    });
+  }
+  function visibleMatches(v) {
+    return visibleMatchesFor(S.book, S.line, v);
+  }
+  /* ** הסוגר היתר שהיה כאן — ופריט 1009 ** — סגר את עטיפת הקוד
+     מוקדם, ו-0.13.48 לא נטען כלל ולא זיהה שום מקור. */
+  function voteBadge(m) {
+    var vm = voteMark(m);
+    if (vm.contested) return '<span class="vote-state contested" title="סומנה נכונה ולאחר מכן שגויה">מחלוקת</span>';
+    if (!vm.v) return '';
+    return '<span class="vote-state ' + (vm.v.v === 'yes' ? 'yes' : 'no') + '">' +
+      (vm.v.v === 'yes' ? '✓ נכון' : 'שגוי') + '</span>';
+  }
+  function voteControls(m, i) {
+    var vm = voteMark(m);
+    return '<span class="judg' + (vm.contested ? ' contested' : '') +
+      '" role="group" aria-label="חוות דעת על המקבילה">' +
+      '<button type="button" class="' + (vm.v && vm.v.v === 'yes' ? 'on' : '') +
+      '" data-vote="yes" data-i="' + i + '" title="המקבילה נכונה">נכון</button>' +
+      '<button type="button" class="bad' + (vm.v && vm.v.v === 'no' ? ' on' : '') +
+      '" data-vote="no" data-i="' + i + '" title="המקבילה שגויה">שגוי</button>' +
+      '</span>';
+  }
+  function saveVotes() {
+    var saved = false;
+    try { localStorage.setItem(VOTES_KEY, JSON.stringify(S.votes)); saved = true; }
+    catch (e) { /* ואין אחסון דפדפן */ }
+    return call('storage.set', { key: VOTES_KEY, value: S.votes })
+      .then(function (r) { return !!(r && r.success) || saved; })
+      .catch(function () { return saved; });
+  }
+  function loadVotes() {
+    try {
+      var s = localStorage.getItem(VOTES_KEY);
+      if (s) S.votes = JSON.parse(s);
+    } catch (e) { S.votes = { v: {}, contested: {} }; }
+    if (!S.votes || !S.votes.v || !S.votes.contested) {
+      S.votes = { v: {}, contested: {} };
+    }
+    call('storage.get', { key: VOTES_KEY }).then(function (r) {
+      if (r && r.success && r.data && r.data.v && r.data.contested) {
+        S.votes = r.data;
+        try { localStorage.setItem(VOTES_KEY, JSON.stringify(S.votes)); } catch (e) { }
+        if (S.line != null) drawMarei();
+      }
+    });
+  }
+  function reportWrong(m, disputed) {
+    var a = S.idx.sfarim[S.book] || {}, b = sef(m);
+    var line = (S.lidx && S.lidx[S.line] != null) ? S.lidx[S.line] + 1 : '—';
+    var details = 'כתובה ומסורה — מקבילה שסומנה שגויה\n' +
+      'המקור: ' + (a.sefer || '—') + ' · שורה ' + line + '\n' +
+      'המקבילה: ' + (b.sefer || '—') + ' · ' + (m.tziun || '—') +
+      (disputed ? '\nהמקבילה כבר סומנה בעבר כנכונה.' : '');
+    /* הדיאלוג של אוצריא הוא אישור המשתמש, ואינו נעקף. */
+    call('feedback.report', { details: details, reportType: 'content' });
+  }
+  function castVote(i, value) {
+    var vv = S.rows[S.line] || [], m = vv[i];
+    if (!m || (value !== 'yes' && value !== 'no')) return;
+    var k = matchKey(m), old = S.votes.v[k], disputed =
+      value === 'no' && old && old.v === 'yes';
+    var wasOpen = S.pick != null && String(S.pick) === String(i);
+    S.votes.v[k] = { v: value, at: Date.now() };
+    if (disputed) S.votes.contested[k] = { at: Date.now(), from: 'yes' };
+    saveVotes();
+    if (wasOpen) openPar(String(i), true);
+    else drawMarei();
+    if (value === 'no') reportWrong(m, disputed);
+  }
+
+  /* ══ ** השם המפורש ** ══ — ופריט 545.
+
+     **ובלשון הבעלים:** *«משום מה נשתרבב שוב
+     כתיבת שם המפורש ככתבו. **וצריך להיות תמיד
+     'ידוד'**»*.
+
+     **והתוסף שואב את גוף הספר מאוצריא בשעת
+     ההצגה**, **ובמסד הנוסח ככתבו** — **וגדר 4א
+     אוסר לגעת בגוף הספרים.**
+
+     **ולפיכך ההמרה בשעת ההצגה בלבד, ואינה
+     נכתבת לשום מקום** — **לא אל המסד, ולא אל
+     נתונינו, ולא אל מפתח ההשוואה.**
+
+     **ושני גדרים:**
+
+     **א · ו«יי» אינו מוחלף** — שהוא כינוי מקובל
+     ואינו השם ככתבו.
+
+     **ב · ואין מחילים על מפתח החיפוש** — **שמי
+     שמחפש את השם צריך למצוא, ולהפך.**
+
+     **ו-`esc` הוא שער התצוגה היחיד** — ועשרים
+     וחמישה שימושים, **ואינו משמש להשוואה מעולם.** */
+  var SHEM = /י[֑-ׇ]*ה[֑-ׇ]*ו[֑-ׇ]*ה(?![א-ת])/g;
+
+  function shemKasher(t) {
+    return t ? String(t).replace(SHEM, 'ידוד') : t;
+  }
+
+  function esc(s) {
+    return shemKasher(String(s == null ? '' : s))
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  /* ══ ** א. הרשימה שבקצה ** ══ */
+  /* ══ ** ב · ואילן הספרים — ומדף, וסוגה, וספר ** ══
+     — ופריט 549.
+
+     **ובהוראת הבעלים:** *«אילן ספרים בתפריט [בדיוק כמו
+     ב'מקור נפתח'], ועל ידי זה אפשרות לבחור ספר וכותרת»*.
+
+     **והמדף בא מן האטלס, ופריט 550** — `madaf` —
+     **ו-1,152 מ-1,152 נושאים אותו, ובחמישה עשר מדפים.**
+
+     **ושלוש דרגות נמדדו ונדחו** — **שבעה מדפים מחמישה
+     עשר נושאים סוגה אחת בלבד**, **ודרגה שלישית בהם היא
+     הקשה יתרה ואינה מבחינה בדבר.** **ולפיכך המדף הוא
+     האילן, והסוגה מפרידה בתוכו רק כשיש בו יותר מאחת.** */
+  function drawNav() {
+    var el = document.getElementById('nav-list');
+    if (!S.idx) { el.innerHTML = ''; return; }
+    var SF = S.idx.sfarim, ks = Object.keys(SF), q = S.q;
+    if (q) {
+      ks = ks.filter(function (k) {
+        var r = SF[k];
+        return (r.sefer || '').indexOf(q) >= 0 ||
+               (r.mechaber || '').indexOf(q) >= 0;
+      });
+    }
+    /* ** והצומת לכל ענף, ובסדר הספרייה ** */
+    var nd = {}, seder = S.idx.seder || [];
+    function node(path) {
+      if (!nd[path]) {
+        nd[path] = { p: path, sf: [], n: 0, kids: [] };
+      }
+      return nd[path];
+    }
+    for (var s = 0; s < seder.length; s++) { node(seder[s]); }
+    var shoresh = [];
+    for (var s2 = 0; s2 < seder.length; s2++) {
+      var pp = seder[s2], cut = pp.lastIndexOf('/');
+      if (cut < 0) { shoresh.push(nd[pp]); }
+      else {
+        var av = nd[pp.slice(0, cut)];
+        if (av) { av.kids.push(nd[pp]); } else { shoresh.push(nd[pp]); }
+      }
+    }
+    for (var i2 = 0; i2 < ks.length; i2++) {
+      var k = ks[i2], r = SF[k];
+      var a = r.anaf || [];
+      var key = a.length ? a.join('/') : 'אין מדף';
+      var t = nd[key] || node(key);
+      if (!nd[key].p) { nd[key].p = key; }
+      if (t.kids.length === 0 || true) { t.sf.push(k); }
+      /* ** והמניין עולה בכל אבותיו ** */
+      for (var d = a.length; d >= 1; d--) {
+        var an = nd[a.slice(0, d).join('/')];
+        if (an) { an.n += r.makbilot; }
+      }
+      if (!a.length) { t.n += r.makbilot; if (shoresh.indexOf(t) < 0) shoresh.push(t); }
+    }
+    /* ** ושם הצומת — והמקטע האחרון בלבד ** */
+    function shem(p2) {
+      var c2 = p2.lastIndexOf('/');
+      return c2 < 0 ? p2 : p2.slice(c2 + 1);
+    }
+    function sfarimBe(t) {
+      var c3 = t.sf.length;
+      for (var z = 0; z < t.kids.length; z++) { c3 += sfarimBe(t.kids[z]); }
+      return c3;
+    }
+    var h = [];
+    function tzayer(t, omek) {
+      var nsf = sfarimBe(t);
+      if (!nsf) { return; }
+      var patuach = !!q || bifnim(t);
+      var dk = omek >= 2 ? ' d3' : (omek === 1 ? ' d2' : '');
+      h.push('<div class="kat nv-row' + dk + (patuach ? ' open' : '') +
+        '" data-k="' + esc(t.p) + '">' +
+        '<span class="nv-tw' + (patuach ? ' open' : '') + '"></span>' +
+        '<span class="nv-lbl">' + esc(shem(t.p)) + '</span>' +
+        '<span class="nv-n">' +
+        (nsf === 1 ? 'ספר אחד' : nsf + ' ספרים') +
+        ' · ' + t.n.toLocaleString('he') + '</span></div>');
+      h.push('<div class="kat-body" data-kb="' + esc(t.p) + '"' +
+             (patuach ? '' : ' hidden') + '>');
+      for (var z2 = 0; z2 < t.kids.length; z2++) { tzayer(t.kids[z2], omek + 1); }
+      for (var j2 = 0; j2 < t.sf.length && j2 < 400; j2++) {
+        var kk = t.sf[j2], rr = SF[kk];
+        var mk = rr.makbilot || 0;
+        /* ** ורוחב הפס כשורש המניין, ועד 3.4 תווים ** */
+        var rov = Math.min(3.4, Math.sqrt(mk) / 7).toFixed(2);
+        var db = omek + 1 >= 2 ? ' d3' : ' d2';
+        h.push('<div class="nav-item nv-row' + db +
+          (S.book === kk ? ' on' : '') + '" data-b="' + kk +
+          '" title="' + esc(rr.sefer) +
+          (rr.mechaber ? ' — ' + esc(rr.mechaber) : '') + '">' +
+          '<span class="nv-tw leaf"></span>' +
+          '<span class="nv-lbl">' + esc(rr.sefer) + '</span>' +
+          '<span class="nv-bar" style="width:' + rov + 'em"></span>' +
+          '<span class="nv-n">' + mk.toLocaleString('he') +
+          '</span></div>');
+      }
+      h.push('</div>');
+    }
+    function bifnim(t) {
+      if (!S.book) { return false; }
+      if (t.sf.indexOf(S.book) >= 0) { return true; }
+      for (var z3 = 0; z3 < t.kids.length; z3++) {
+        if (bifnim(t.kids[z3])) { return true; }
+      }
+      return false;
+    }
+    for (var s3 = 0; s3 < shoresh.length; s3++) { tzayer(shoresh[s3], 0); }
+    if (!h.length) h.push('<div class="empty">אין.</div>');
+    el.innerHTML = h.join('');
+  }
+
+  /* ══ ** ב · ובוחר הלשוניות שבאוצריא ** ══ — ופריט 549.
+
+     **ובלשונו:** *«תפריט נפתח נוסף, של כל החלונות הפתוחים
+     באוצריא, ואפשרות לבחור, וייבחר המקור שפתוח באותו
+     חלון, במיקום שבו הלומד אוחז בתוך הספר»*.
+
+     **ואינו מנחש איזו לשונית לפניו** — **שכשהתוסף עצמו
+     פעיל אין «ספר פעיל» כלל**, **ולפיכך כולן, והלומד
+     בוחר.** */
+  var TABS = [];
+
+  function milaTabs() {
+    var sel = document.getElementById('tabs');
+    if (!sel) return;
+    call('reader.getCurrentState').then(function (r) {
+      var v = (r && r.success && r.data && r.data.openTabs) || [];
+      TABS = v;
+      /* ** והלשון — ובהוראתו ** — *«צריך להיות 'אין
+         ספרים פתוחים' / 'בחר ספר'»*. **ו«לשונית» היא
+         לשון התוכנה, והלומד פותח ספר ולא לשונית.**
+         **וגם הוי"ו יורדת, ופריט 542.** */
+      if (!v.length) {
+        sel.innerHTML = '<option value="">' +
+          'אין ספרים פתוחים</option>';
+        return;
+      }
+      var h = ['<option value="">בחר ספר</option>'];
+      for (var i = 0; i < v.length; i++) {
+        var t = v[i];
+        /* ** והמיקום שבו הלומד אוחז קודם לשם הספר ** —
+           **ובהוראתו: «הבחירה של 'ספר' תהיה ממוקדת על
+           המיקום הפתוח בחלונית באוצריא»** —
+           **ו-`currentRef` הוא מראה המקום שלפניו.** */
+        var nm = String(t.currentRef || t.title || t.book ||
+                        t.bookId || t.id ||
+                        ('ספר ' + (i + 1)));
+        var yesh = !!(S.idx && S.idx.sfarim[String(t.id)]);
+        h.push('<option value="' + i + '">' + esc(nm) +
+          (yesh ? '' : ' · אין מקבילות') +
+          '</option>');
+      }
+      sel.innerHTML = h.join('');
+    });
+  }
+
+  function baharTab(i) {
+    var t = TABS[i];
+    if (!t) return;
+    var b = String(t.id);
+    if (!S.idx.sfarim[b]) {
+      note('אין מקבילות בספר הזה.');
+      return;
+    }
+    var ix = (t.index == null) ? null : parseInt(t.index, 10);
+    if (ix == null || isNaN(ix)) { loadBook(b); return; }
+    loadBook(b, { ix: ix });
+  }
+
+  /* ══ ** ב. המקור, ושורותיו ** ══
+     **קובץ אחד לכול, וכמבנה «מקור נפתח»** — **ונמדד,
+     וכלל 5: בתחילה יצאו 1,376 קבצים, ובחבילה הראשונה
+     חמישה בלבד.** **וחבילה בת אלף קבצים אינה מבנה
+     מוכח.** */
+  /* ══ ** א · ג — והכותרות, ונשאבות מאוצריא ** ══
+
+     **ובלשונו, 16 בספטמבר:**
+
+     **א ·** «**מיקוד העמדת המקבילות לפי מראה מקום
+     מדוייק.** למשל כשאני כותב שבת דף כג א — שלא יביא
+     את הרשימה של כל ההקבלות על שבת אלא רק על הדף
+     המסויים».
+
+     **ג ·** «במידה והלומד מציין מראה מקום כללי… אכן
+     יוצגו כל המקבילות… אבל **יש להציג את הספר מחולק
+     לכותרותיו**».
+
+     **ושתיהן על תוכן העניינים** — **ו-`library.getBookToc`
+     נושא `library.content.read` שכבר בידינו**, ומחזיר
+     `[{ text, index, level }]`.
+
+     **ואינו נארז בחבילה** — **וכהוראתו: «קישורים יציבים
+     ולא העתק המקורות, והתוסף ישאב מאוצריא»** — **ונמדד:
+     220,375 ערכי תוכן הם 5.6 מ"ב, והחבילה כולה 2.** */
+  function loadToc(b) {
+    if (S.toc[b]) return Promise.resolve(S.toc[b]);
+    var sefer = S.idx.sfarim[b] && S.idx.sfarim[b].sefer;
+    if (!sefer) return Promise.resolve(null);
+    return call('library.getBookToc', { bookId: sefer })
+      .then(function (r) {
+        var v = (r && r.success && r.data) || [];
+        /* ** ומה שאינו מערך — ואינו מפיל ** —
+           **ונתפס בבדיקה: תשובה שאינה מערך זורקת
+           `v.filter is not a function`, והספר אינו נפתח כלל** —
+           **והדחייה אינה נתפסת, שהיא בתוך הבטחה.** */
+        if (!Array.isArray(v)) { v = []; }
+        v = v.filter(function (x) {
+          return x && x.text && x.index != null;
+        }).sort(function (x, y) { return x.index - y.index; });
+        S.toc[b] = v;
+        return v;
+      });
+  }
+
+  /* ** ומקומה של שורה בתוכן — והאחרונה שלפניה ** */
+  function secOf(toc, ix) {
+    var lo = 0, hi = toc.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (toc[mid].index <= ix) { k = mid; lo = mid + 1; }
+      else { hi = mid - 1; }
+    }
+    return k;
+  }
+
+  /* ** וגבול המקטע — עד הכותרת שדרגתה כדרגתו ** */
+  function secEnd(toc, k) {
+    for (var i = k + 1; i < toc.length; i++) {
+      if ((toc[i].level || 0) <= (toc[k].level || 0)) {
+        return toc[i].index;
+      }
+    }
+    return Infinity;
+  }
+
+  function loadBook(b, mokad, quietHistory) {
+    S.book = b; S.line = null; S.pick = null;
+    markSourceParallel(null);
+    S.mokad = mokad || null;
+    document.getElementById('bottom').className = 'bottom hide';
+    document.getElementById('split-h').className = 'split h hide';
+    document.getElementById('back').disabled = true;
+    drawNav();
+    var r = S.idx.sfarim[b];
+    document.getElementById('src-name').textContent = r.sefer;
+    document.getElementById('src-sub').textContent =
+      (r.mechaber ? r.mechaber + ' · ' : '') + naki(r.suga);
+    document.getElementById('par-sub').textContent = '';
+    document.getElementById('par-body').innerHTML =
+      '<div class="empty">בחר שורה מן המקור.</div>';
+    S.bookNow = b;
+    S.rows = S.byBook[b] || {};
+    drawSrc();
+    if (!quietHistory) rememberStep();
+  }
+
+  function drawSrc() {
+    var ks = Object.keys(S.rows).sort(function (a, b) {
+      return (S.lidx[a] || 0) - (S.lidx[b] || 0);
+    });
+    loadToc(S.book).then(function (toc) {
+      if (S.bookNow !== S.book) return;
+      tzayerSrc(ks, toc || []);
+    });
+  }
+
+  function tzayerSrc(ks, toc) {
+    /* ** א · והמיקוד — ורק המקטע שנקב בו ** */
+    var chip = '';
+    if (S.mokad && toc.length) {
+      var k = secOf(toc, S.mokad.ix);
+      if (k >= 0) {
+        var m0 = toc[k].index, m9 = secEnd(toc, k);
+        ks = ks.filter(function (l) {
+          var ix = S.lidx[l];
+          return ix != null && ix >= m0 && ix < m9;
+        });
+        chip = toc[k].text;
+      }
+    }
+    var el = document.getElementById('mokad');
+    if (chip) {
+      el.innerHTML = '<span>' + esc(chip) + '</span>' +
+        '<button type="button" title="הצג את הספר כולו">' +
+        '\u00d7</button>';
+      el.className = 'mokad';
+    } else {
+      el.className = 'mokad hide';
+    }
+    /* ** ג · והספר מחולק לכותרותיו ** */
+    var h = [], ti = 0, ahron = null;
+    for (var i = 0; i < ks.length; i++) {
+      var l = ks[i], ix = S.lidx[l], n = S.rows[l].length;
+      if (toc.length && !chip) {
+        var kk = secOf(toc, ix == null ? -1 : ix);
+        if (kk >= 0 && kk !== ahron) {
+          ahron = kk;
+          h.push(kotSep(toc, kk));
+        }
+      }
+      var mesh = S.meshMakor && S.meshMakor[l];
+      h.push('<div class="line' + (mesh ? ' mesh' : '') + '" data-l="' + l + '"' +
+        (mesh ? ' title="מקום משוער: הספר השתנה בספרייה, ומקום השורה לא אומת בשני עדים"' : '') + '>' +
+        '<span class="n">' + n + '</span>' +
+        '<span class="t" id="t' + l + '">\u2026</span></div>');
+    }
+    document.getElementById('src-body').innerHTML =
+      h.join('') ||
+      '<div class="empty">' +
+      (S.mokad ? 'אין מקבילות במקטע הזה.<br />' +
+                 'הסר את המיקוד לראות את הספר כולו.'
+               : 'אין מקבילות בספר זה.') + '</div>';
+    fillText(ks);
+    /* ** א · והקפיצה כאן, ולא מחוץ — שהציור נדחה ** */
+    if (S.mokad && S.mokad.ix != null) { jumpTo(S.mokad.ix); }
+  }
+
+  /* ** והכותרת, ושרשרת אבותיה עמה ** */
+  function kotSep(toc, k) {
+    var av = [], lv = toc[k].level || 0;
+    for (var i = k - 1; i >= 0 && lv > 0; i--) {
+      if ((toc[i].level || 0) < lv) {
+        lv = toc[i].level || 0;
+        av.unshift(toc[i].text);
+      }
+    }
+    return '<div class="kot-sep">' +
+      (av.length ? '<span class="av">' +
+        esc(av.join(' \u00b7 ')) + '</span> ' : '') +
+      '<b>' + esc(toc[k].text) + '</b></div>';
+  }
+
+  /* ** ולשון השורות — ונשאבת מאוצריא, ובמנות ** */
+  /* ** והודעת התקלה — ואחת לטעינה, ובראש תיבת המקור ** */
+  function hodaat_tkala() {
+    var b = document.getElementById('src-body') ||
+            document.getElementById('src');
+    if (!b || b.querySelector('.tkala-h')) return;
+    var d = document.createElement('div');
+    d.className = 'tkala-h';
+    d.textContent = 'ולשון הספר לא נשאבה מאוצריא · ' + S.tkala;
+    b.insertBefore(d, b.firstChild);
+  }
+
+  function fillText(ks) {
+    var sefer = S.idx.sfarim[S.book].sefer;
+    var i = 0;
+    function ba() {
+      if (i >= ks.length || S.book !== S.bookNow) return;
+      var hel = ks.slice(i, i + 12);
+      i += 12;
+      Promise.all(hel.map(function (l) {
+        return shoev(sefer, S.lidx[l]).then(function (t) {
+          var el = document.getElementById('t' + l);
+          if (el) {
+            el.textContent = t ? shemKasher(t.slice(0, 300)) :
+              ('שורה ' + (S.lidx[l] + 1));
+            if (!t) { el.classList.add('hasser'); }
+          }
+          /* ** והתקלה נראית, ופריט 768 ** */
+          if (!t && S.tkala) { hodaat_tkala(); }
+        });
+      })).then(ba);
+    }
+    ba();
+  }
+  /* ══ ** ג. מראי המקומות, וממוינים לפי זמן ** ══ */
+  function pickLine(l, quietHistory) {
+    S.line = l; S.pick = null;
+    S.parHist = [null]; S.parHistAt = 0;
+    drawParHistory();
+    markSourceParallel(null);
+    document.getElementById('bottom').className = 'bottom hide';
+    document.getElementById('split-h').className = 'split h hide';
+    document.getElementById('back').disabled = true;
+    var ls = document.querySelectorAll('.line');
+    for (var i = 0; i < ls.length; i++) {
+      ls[i].classList.toggle('on', ls[i].dataset.l === l);
+    }
+    drawMarei();
+    if (!quietHistory) rememberStep();
+  }
+
+  /* ══ ** ושלוש החטיבות, וכל אחת מתכווצת ** ══
+     — ופריט 665, **ובהכרעתו:** *«נכון **לחלק את
+     המקבילות לשלוש רמות** [ולא שתים כפי
+     שדיברנו]: **בענין, במובאה, בלשון**…
+     וכאשר תהיינה מוגדרות שלושת החטיבות —
+     **יוצגו כשלוש רמות בתוצאות. לכל אחת
+     כותרת שאפשר לכווץ או להרחיב את
+     רשימתה**»*.
+
+     **והנתון בא מן השדה `sug` שבמראה המקום** —
+     **ו-15,772 מראי מקום כבר נשאו «במובאה»
+     בחבילה הבנויה, והמצג לא ידע מהם** —
+     **וכלל 23.** **ו«בלשון» אפס עד שיוכרעו
+     סיווגיו, וחטיבה ריקה אינה מוצגת.**
+
+     **וכולן פתוחות בברירת המחדל** — **שאין
+     גורעים מעינו מדעתנו, והכיווץ בידו.**
+     **ומה שכיווץ נשמר, שלא ישוב ויכווץ.** */
+  var HAT = [
+    ['בענין', 'ומבנה הנדון דומה, אף שאין הלשון מדוייקת'],
+    ['במובאה', 'ושניהם מצטטים מקור קדום, ובחילופי נוסח'],
+    ['בלשון', 'ומטבע לשון שאינה שכיחה ושגורה']
+  ];
+
+  /* ** ושם החטיבה נקבע בפרישה, ומקור אחד לו ** */
+  function hatShel(m) { return m.sug || 'בענין'; }
+  function hatPatuach(k) { return S.hat[k] !== false; }
+  function togHat(k) {
+    S.hat[k] = !hatPatuach(k);
+    try {
+      localStorage.setItem('km.hat', JSON.stringify(S.hat));
+    } catch (e) { }
+    drawMarei();
+  }
+
+  function drawMarei() {
+    var v = S.rows[S.line] || [];
+    var visible = visibleMatches(v);
+    var total = v.length;
+    document.getElementById('par-sub').textContent =
+      visible.length === 1 ? 'מקבילה אחת' :
+      visible.length + ' מקבילות';
+    drawPrecisionUi(visible.length, total);
+    /* ** והמקרא — ונגלה רק כשיש בו צורך, ופריט 873 **
+       **וכלל 23ב: הסמל נארז וצריך מי שקוראו** — **ומקרא
+       שעומד תמיד מלמד על מה שאינו בדף.** */
+    (function () {
+      var _lg = document.getElementById('mikra-mas');
+      if (!_lg) { return; }
+      var _yesh = false, _q;
+      for (_q = 0; _q < visible.length; _q++) {
+        if (visible[_q].masoret) { _yesh = true; break; }
+      }
+      var _sm = _lg.querySelector('.mas');
+      if (_sm && !_sm.innerHTML) { _sm.innerHTML = SEFER_PATUACH; }
+      /* ** והמקרא אינו מוצג עוד — ופריט 957. הסמל שליד המקבילה
+         נשאר, ובלא כיתוב. ** */
+      _lg.hidden = true;
+    }());
+    /* ** ולחטיבותיהן, ובמפתחן המקורי ** */
+    var lefi = {}, i, k;
+    for (i = 0; i < v.length; i++) {
+      if (!matchFits(v[i]) || hiddenWrong(S.book, S.line, v[i])) continue;
+      k = hatShel(v[i]);
+      (lefi[k] = lefi[k] || []).push(i);
+    }
+    var h = [], rishon = true;
+    for (var j = 0; j < HAT.length; j++) {
+      k = HAT[j][0];
+      var bne = lefi[k];
+      if (!bne || !bne.length) continue;
+      var pat = hatPatuach(k);
+      h.push('<div class="hat-sep' + (pat ? '' : ' segur') +
+        (rishon ? ' rosh' : '') + '" data-h="' + k +
+        '" role="button" tabindex="0" aria-expanded="' +
+        (pat ? 'true' : 'false') + '" title="' + HAT[j][1] +
+        '"><span class="tw">\u25be</span><b>' + k +
+        '</b><span class="mn">' + bne.length + '</span></div>');
+      rishon = false;
+      if (!pat) continue;
+      drawHativa(v, bne, h);
+    }
+    document.getElementById('par-body').innerHTML =
+      h.join('') || '<div class="empty">אין.</div>';
+  }
+
+  function drawPrecisionUi(visible, total) {
+    var p = PRECISIONS[S.precision];
+    var range = document.getElementById('precision-range');
+    if (range) range.value = String(S.precision);
+    document.getElementById('precision-label').textContent = p.label;
+    document.getElementById('precision-count').textContent =
+      visible + ' מתוך ' + total;
+    var stops = document.querySelectorAll('[data-precision-stop]');
+    for (var i = 0; i < stops.length; i++) {
+      stops[i].classList.toggle('active',
+        Number(stops[i].dataset.precisionStop) === S.precision);
+    }
+  }
+
+  /* ══ ** והרצף שלא נתמזג — ומתקפל, ופריט 756 ** ══
+     **ובלשונו, 24 בספטמבר 2026:** *«ובאות **כרשימה
+     ארוכה שחוזרת על עצמה**. זו בעייה שורשית.»*
+
+     **ונמדד בפלט: 1,046 מקרים שספר אחד חוזר שמונה
+     פעמים ומעלה בשורה אחת, ו-12,496 רשומות** —
+     **ורק 220 מהן מסומנות ברצף.**
+
+     **והשורש: מגלה הרצף שב-497 דורש ששני הצדדים
+     יתקדמו בדיוק באחד** — **ושורה אחת שמקבילה לשמונה
+     מקטעים רצופים אינה רצף בעיניו**, **ונמסרת
+     כשמונה שורות נפרדות.**
+
+     **ואינו נפתר במטען, ש`n` ו-`o` מניחים ששני
+     הצדדים מתקדמים יחד** — **ונפתר במצג, שיש לו
+     `b` ו-`ix` לכל רשומה, והוא מקפלן מאליו.**
+
+     **ושלוש ומעלה מתקפלות, ונפתחות בהקשה.** */
+  var KIPUL_MIN = 3;
+
+  function kvutzot(v, bne) {
+    /* ** ומחזירה [[i, i, …], …] — ומקטעים רצופים ** */
+    var out = [], cur = null, q, i, m;
+    for (q = 0; q < bne.length; q++) {
+      i = bne[q]; m = v[i];
+      if (cur && cur.b === m.b && cur.dor === sef(m).dor &&
+          typeof m.ix === 'number' && m.ix === cur.ix + 1) {
+        cur.v.push(i); cur.ix = m.ix;
+        continue;
+      }
+      cur = { b: m.b, dor: sef(m).dor, ix: m.ix, v: [i] };
+      out.push(cur);
+    }
+    return out;
+  }
+
+  function drawHativa(v, bne, h) {
+    var dor = null;
+    var kv = kvutzot(v, bne), kvi = 0, kvn = 0;
+    for (var q = 0; q < bne.length; q++) {
+      var i = bne[q], m = v[i];
+      /* ** ומקומה של זו בקבוצתה ** */
+      if (kvi < kv.length && kv[kvi].v.indexOf(i) < 0) { kvi++; }
+      var grp = kv[kvi] || { v: [i] };
+      var gn = grp.v.length, gk = grp.v.indexOf(i);
+      var mekupal = (gn >= KIPUL_MIN && gk > 0);
+      if (sef(m).dor !== dor) {
+        dor = sef(m).dor;
+        h.push('<div class="dor-sep">' +
+               esc(naki(dor) || 'אין דור') + '</div>');
+      }
+      var tg = [];
+      if (m.min === 'מקבילה גמורה') {
+        tg.push('<span class="tag gamur">גמורה</span>');
+      }
+      if (m.mahut && m.mahut !== 'מקבילה') {
+        tg.push('<span class="tag">' + esc(naki(m.mahut)) +
+                '</span>');
+      }
+      if (m.kesher) {
+        tg.push('<span class="tag kesher">' +
+                esc(naki(m.kesher)) + '</span>');
+      }
+      /* ** וחילוף הצלעות, ופריט 685 ** — **ובלשונם:
+         «שתי צלעות שסדרן מתהפך».** **והתיבות שהתחלפו
+         בכותרת התגית, ואינן מאריכות את השורה.** */
+      if (m.hilluf) {
+        tg.push('<span class="tag hilluf"' +
+                (m.hilluf.trim() ? ' title="' +
+                 /* ** ובלא `naki` ** — **שהוא גורע וי"ו
+                    פותחת, ופריטים 476 · 542** — **והתיבות
+                    שהתחלפו לשון הספר הן, וגדר 7.** */
+                 esc(m.hilluf) + '"' : '') +
+                '>חילוף הצלעות</span>');
+      }
+      /* ** וחילוף הגוף, ופריט 690 ** — **ואינו חילוף
+         צלעות אלא הסבת הגוף עצמו**, «ועננו ← וענני».
+         **והתיבות שהתחלפו בכותרת התגית.** */
+      if (m.guf) {
+        tg.push('<span class="tag guf"' +
+                (m.guf.trim() ? ' title="' +
+                 /* ** ובלא `naki`, וגדר 7 ** */
+                 esc(m.guf) + '"' : '') +
+                '>חילוף הגוף</span>');
+      }
+      /* ══ ** ותעודה היסטורית — ופריט 797 ** ══
+         **ובלשונו:** *«בית שני בסוף, ורצוי שיהיה
+         **מובחן מאחרים**, כי הוא **תעודה היסטורית
+         בעלמא, ולא ספרי קודש ולא ממסירת התורה**.»*
+
+         **ותגית, ולא הסתרה** — **שהוא נמסר ללומד
+         ואינו נגרע, אלא שידע מה לפניו.** */
+      /* ** וחותם מסורת הש"ס, וסמל בצידה — ופריט 873 **
+         **ובלשונו: «ראוי שיהיה סמל קטן וברור בצידה של
+         הקבלה כזו».** **ולפני התגיות, שהוא עדות ואינו
+         סיווג.** */
+      if (m.masoret) {
+        /* ** ובלא כותרת — ופריט 957: הסמל נגזר מסוג הקישור
+           mesorat hashas של ספריא (מקבילות שנמצאו באלגוריתם),
+           ואינו «מסורת הש"ס» הנדפסת, ואינו «חותם עדות». ** */
+        tg.push('<span class="mas">' + SEFER_PATUACH + '</span>');
+      }
+      if (m.teuda) {
+        tg.push('<span class="tag teuda" title="ואינו מספרי ' +
+                'הקודש ואינו ממסירת התורה">תעודה היסטורית' +
+                '</span>');
+      }
+      /* ** 1321 · מקום משוער: המקום בספרייה העדכנית לא עוגן בשני עדים ** */
+      if (m.mesh) {
+        tg.push('<span class="tag mesh" title="הספר השתנה בספרייה, ומקום השורה ' +
+                'בו לא אומת בשני עדים; ייתכן שהמקבילה שורה לפניו או אחריו">' +
+                'מקום משוער</span>');
+      }
+      if (gn >= KIPUL_MIN && gk === 0) {
+        tg.push('<span class="tag rtz" data-k="' +
+                grp.v.join(',') + '" role="button" tabindex="0" ' +
+                'title="ומקטעים רצופים, ובהקשה ייפתחו">' +
+                gn + ' מקטעים רצופים</span>');
+      }
+      /* ברשימת המראי־מקומות נמסר המצב בלבד; ההכרעה עצמה
+         ניתנת רק לאחר שהנוסח המקביל פתוח מול הלומד. */
+      var badge = voteBadge(m);
+      h.push('<div class="marea' + (mekupal ? ' mekupal' : '') +
+        (m.teuda ? ' teuda' : '') +
+        '" data-m="' + i +
+        '" data-i="' + i + '">' +
+        '<div class="top"><span class="sefer">' +
+        esc(sef(m).sefer) + '</span>' +
+        '<span class="tziun">' + tziunBracketDisplay(m.tziun) + '</span>' +
+        (sef(m).mechaber ? '<span class="m-author"> · ' +
+          esc(sef(m).mechaber) +
+          (sef(m).shanim ? ' (' + esc(sef(m).shanim) + ')' : '') +
+          '</span>' : '') + badge + '</div>' +
+        '<div class="meta">' +
+        tg.join('') +
+        esc(naki(sef(m).suga)) +
+        ' · שינוי עיקרי ' + m.ikari +
+        ' · לשוני ' + m.lashoni +
+        /* ** ומדד הכיסוי, ופריט 680 ** — **ובהכרעתו:
+           «תמסור את מדד הכיסוי בכל רשומה».**
+           **ומאה אינה נאמרת, שהיא הרוב ואינה
+           מוסיפה.** */
+        /* ** ו«כיסוי השורה», ופריט 687 ** — **והמכנה
+           מעתה שורת הלומד עצמה, ושתי פניו של זוג
+           אחד נושאות שני מספרים** — **ו«כיסוי» סתם
+           נקרא כאילו הוא על המקבילה.** */
+        (m.kisui < 100 ? ' · כיסוי השורה ' + m.kisui + '%' : '') +
+        '</div>' +
+        '<button type="button" class="par-open" data-open-match="' + i + '" title="פתח באוצריא" aria-label="פתח באוצריא: ' + esc(sef(m).sefer || 'מקבילה') + '">' + SEFER_PATUACH + '</button>' +
+        '</div>');
+    }
+  }
+
+  /* ══ ** ד. המקבילה שנבחרה — ובחלון שמשמאל ** ══
+     **ובלשונו:** *«וכאשר יבחר את המקבילה/ות שברצונו
+     להציג — **יוצגו בחלון מקביל משמאל לחלון המקור
+     הראשי**»*. **ורשימת ההבדלים למטה משני החלונות.** */
+  /* ** ומה שאין לו עוגן — וראשו בלבד, ופריט 744 ** —
+     **שהמצג נפל עד כה אל `esc(t[1])`, והוא המקטע כולו.** */
+  var ROSH_TEVOT = 60;
+
+  function rosho(s) {
+    var v = String(s || '').split(/ +/).filter(Boolean);
+    return v.length <= ROSH_TEVOT ? v.join(' ')
+      : v.slice(0, ROSH_TEVOT).join(' ') + ' …';
+  }
+
+  /* מספר הפסקה של אוצריא אינו חלק ממראה המקום התקני. */
+  function tziunDisplay(t) {
+    var s = String(t || '');
+    var m = s.match(/^(.*?,\s*)([^,()\s]+)(\)\s*)$/);
+    if (!m) return esc(s);
+    return esc(m[1]) + '<span class="otz-index">' + esc(m[2]) +
+      '</span>' + esc(m[3]);
+  }
+  function tziunBracketDisplay(t) {
+    var s = String(t || '').trim();
+    if (s && s.charAt(0) !== '(') s = '(' + s + ')';
+    return tziunDisplay(s);
+  }
+
+  function openMatchInOtzaria(mp, button) {
+    var m = (S.rows[S.line] || [])[mp];
+    if (!m) return;
+    var oldTitle = button.getAttribute('title') || 'פתח באוצריא';
+    function failed(message) {
+      button.setAttribute('title', message);
+      button.setAttribute('aria-label', message);
+      button.classList.add('nikhshal');
+      setTimeout(function () {
+        button.setAttribute('title', oldTitle);
+        button.setAttribute('aria-label', oldTitle);
+        button.classList.remove('nikhshal');
+      }, 4000);
+    }
+    call('reader.openBook', { bookId: sef(m).sefer, index: m.ix || 0 })
+      .then(function (r) {
+        if (r && r.success && (r.data === undefined || r.data !== false)) return true;
+        return call('reader.openBookAtRef', { bookId: sef(m).sefer, ref: m.tziun || '' })
+          .then(function (fallback) { return !!(fallback && fallback.success && fallback.data !== false); });
+      })
+      .then(function (ok) { if (!ok) failed('לא נפתח — ואין הזהות תואמת'); })
+      .catch(function () { failed('לא נפתח — ואין מארח'); });
+  }
+
+  function openPar(mp, quietHistory) {
+    var v = S.rows[S.line] || [], m = null;
+    for (var i = 0; i < v.length; i++) {
+      if (String(i) === mp) { m = v[i]; break; }
+    }
+    if (!m) return;
+    S.pick = mp;
+    if (!quietHistory) rememberParStep(mp);
+    if (!quietHistory) rememberStep();
+    drawParHistory();
+    document.getElementById('par-sub').textContent = '';
+    document.getElementById('par-body').innerHTML =
+      '<div class="empty">שואב מאוצריא…</div>';
+    var shel = S.idx.sfarim[S.book].sefer;
+    /* ** ומן הרצף כולו, ומראשו ** */
+    var rn = m.n || 1, ro = m.o || 0;
+    var i_me = (S.lidx[S.line] == null ? -1 :
+                S.lidx[S.line]) - ro;
+    var i_it = m.ix - ro;
+    Promise.all([shoevRezef(shel, i_me, rn, ro),
+                 shoevRezef(sef(m).sefer, i_it, rn, ro)])
+      .then(function (tt) {
+        var t = [tt[0].t, tt[1].t];
+        var _mk = { w0: tt[1].w0, w9: tt[1].w9 };
+        if (S.pick !== mp) return;
+        if (!t[1]) {
+          markSourceParallel(null);
+          document.getElementById('par-body').innerHTML =
+            '<div class="empty">לא נשאב מאוצריא.<br />' +
+            'פתח ' + esc(sef(m).sefer + ' ' + m.tziun) +
+            ' באוצריא.' +
+            (S.tkala ? '<br /><span class="tkala">והתקלה: ' +
+             esc(S.tkala) + '</span>' : '') + '</div>';
+          return;
+        }
+        /* ══ ** ה+ז+ו · והמקטע, והצבע, והפתיחה ** ══
+           — ופריט 549. **וההשוואה נעשית פעם אחת, ומשמשת
+           גם לציור וגם לרשימת ההבדלים.** */
+        var _HS = hashveh(t[0] || '', t[1], tt[0].tn, tt[1].tn);
+        /* ** וההיסט — שהחלון גזר, וסימון השורה עמו ** */
+        if (_HS.ofb) {
+          _mk = { w0: _mk.w0 < 0 ? -1 : _mk.w0 - _HS.ofb,
+                  w9: _mk.w9 < 0 ? -1 : _mk.w9 - _HS.ofb };
+        }
+        var _guf = tzuraNusach(_HS, 'b', _mk);
+        document.getElementById('par-body').innerHTML =
+          '<div class="nusach-h"><b>' + esc(sef(m).sefer) +
+          ' ' + tziunBracketDisplay(m.tziun) + '</b>' +
+          '<span class="spacer"></span>' +
+          voteControls(m, i) + '</div>' +
+          '<div class="nusach mark has-open' +
+          (document.getElementById('pis').checked ? ' im-pis' : '') +
+          '" id="nusach-b">' +
+          (_guf || esc(rosho(t[1]))) +
+          '<button class="ptach in-nusach" type="button" id="ptach" ' +
+          'title="פתח באוצריא" aria-label="פתח באוצריא">' +
+          SEFER_PATUACH + '</button></div>';
+        /* ══ ** ו · ובהקשה ייפתח באוצריא ** ══ — ופריטים
+             549 · 866.
+
+             **ובלשונו, 28 בספטמבר 2026:** *«הקישור לסדר
+             הדורות אינו פעיל, וכן השאר»*.
+
+             **והשורש: הקריאה נשלחה ותשובתה לא נבדקה.**
+             **ו-`reader.openBook` מחזירה `data === false`
+             כשהספר לא נמצא או שהזהות אינה תואמת** —
+             **ו-`success` אומרת שהקריאה עברה בלבד.**
+             *(ונלמד מחלון התוסף, שמדדוֹ אצלו.)*
+
+             **ומעתה שלושה מסלולים:**
+
+             | # | המסלול |
+             | ---: | ---: |
+             | **א** | **`openBook`, ובכותר ובמפתח** |
+             | **ב** | **`openBookAtRef`, ובכותר ובציון** |
+             | **ג** | **ומודיע בכפתור, ואינו שותק** |
+          */
+        function _hatzliach(r) {
+          return !!(r && r.success) &&
+                 (r.data === undefined || r.data !== false);
+        }
+        function _ptach() {
+          var _sh = sef(m).sefer;
+          var _bt = document.getElementById('ptach');
+          var _kd = _bt ? _bt.innerHTML : '';
+          var _tl = _bt ? _bt.getAttribute('title') : '';
+          function _hodaa(t) {
+            if (!_bt) { return; }
+            _bt.setAttribute('title', t);
+            _bt.setAttribute('aria-label', t);
+            _bt.classList.add('nikhshal');
+            setTimeout(function () {
+              _bt.innerHTML = _kd;
+              _bt.setAttribute('title', _tl);
+              _bt.setAttribute('aria-label', _tl);
+              _bt.classList.remove('nikhshal');
+            }, 4000);
+          }
+          call('reader.openBook',
+               { bookId: _sh, index: m.ix || 0 })
+            .then(function (r) {
+              if (_hatzliach(r)) { return true; }
+              return call('reader.openBookAtRef',
+                          { bookId: _sh, ref: m.tziun || '' })
+                .then(_hatzliach);
+            })
+            .then(function (ok) {
+              if (!ok) { _hodaa('לא נפתח — ואין הזהות תואמת'); }
+            })
+            .catch(function () {
+              _hodaa('לא נפתח — ואין מארח');
+            });
+        }
+        var _pb = document.getElementById('ptach');
+        if (_pb) _pb.addEventListener('click', function (ev) {
+          ev.stopPropagation(); _ptach();
+        });
+        /* גוף המובאה נשאר לבחירה ולהעתקה; פתיחה באוצריא נעשית בסמל בלבד. */
+        var el = document.getElementById('t' + S.line);
+        if (el && t[0]) {
+          el.textContent = shemKasher(t[0]);
+          el.parentNode.classList.toggle('rezef', rn > 1);
+        }
+        markSourceParallel(S.line);
+        drawDiffs(m, _HS);
+      });
+  }
+
+  /* וכשנפתחת מקבילה — אותה שורת מקור מסומנת גם בצלע הימנית.
+     הסימון צף מעל הציור בלבד, ואינו משנה את רוחב השורה או את נוסחה. */
+  function markSourceParallel(line) {
+    var all = document.querySelectorAll('.line.parallel-now');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.remove('parallel-now');
+      all[i].removeAttribute('aria-current');
+    }
+    if (line == null) return;
+    var text = document.getElementById('t' + line);
+    var row = text && text.parentNode;
+    if (row && row.classList) {
+      row.classList.add('parallel-now');
+      row.setAttribute('aria-current', 'true');
+    }
+  }
+  function drawDiffs(m, r) {
+    S.diff = { m: m, r: r };
+    var sh = r.shinui || [], ik = [], ls = [], ps = [];
+    for (var i = 0; i < sh.length; i++) {
+      if (sh[i].m === 'פיסוק') { ps.push(sh[i]); }
+      else if (sh[i].m === 'עיקרי') { ik.push(sh[i]); }
+      else { ls.push(sh[i]); }
+    }
+    document.getElementById('pis-l').hidden = !ps.length;
+    var h = '<div class="diffs"><h3>הבדלי הנוסח — ' +
+      ik.length + ' עיקריים, ' + ls.length + ' לשוניים' +
+      (ps.length ? ', ו-' + ps.length + ' בפיסוק' : '') +
+      ' · תואמות ' + (r.toam || 0) +
+      (r.hutz ? ' · ו-' + r.hutz + ' מחוץ למקטע' : '') + '</h3>' +
+      /* ** ושורת הכותרות — ושלושתן שוות ** — ובהוראתו:
+         *«במקום 'המין' צ"ל 'סוג ההבדל' ומודגש כמו 'המקור
+         שלפניך' 'המקבילה', על מנת שיובן שהוא מכלל הכותרות
+         ומגדיר את הטור שבא תחתיו. ושלשתם בצבע אחד — חום
+         כהה»*.
+
+         **והיו שלושה גוונים ושתי מידות** — **ש-`.k` נושא
+         גופן ממשק קטן ואפור, ו-`.a` נושא את אדום העיקרי** —
+         **ומחלקת `.diff-h` מבטלת את שניהם בכותרת בלבד.** */
+      '<div class="diff-row diff-h">' +
+      '<span class="k">סוג ההבדל</span>' +
+      '<span class="a">המקור שלפניך</span>' +
+      '<span class="b">המקבילה</span></div>';
+    for (var j = 0; j < sh.length && j < 80; j++) {
+      var s = sh[j];
+      var kl = s.m === 'עיקרי' ? '' :
+               (s.m === 'פיסוק' ? ' ps' : ' ls');
+      h += '<div class="diff-row' + kl + '">' +
+        '<span class="k">' + esc(s.m) + '</span>' +
+        '<span class="a">' + esc(s.a || '—') + '</span>' +
+        '<span class="b">' + esc(s.b || '—') + '</span></div>';
+    }
+    if (r.gadol) {
+      h += '<div class="empty">המקטע ארוך מכדי ' +
+           'להשוותו כאן.</div>';
+    } else if (!sh.length) {
+      h += '<div class="empty">אין הבדל — הנוסחים ' +
+           'שווים.</div>';
+    }
+    var b = document.getElementById('bottom');
+    document.getElementById('split-h').className = 'split h';
+    b.innerHTML = h + '</div>';
+    b.className = 'bottom' +
+      (document.getElementById('pis').checked ? ' im-pis' : '');
+  }
+
+  /* ** ולשאלתו: «איך ידע איזה ספר לפניי מבין כל
+     הלשוניות?» — ואינו מנחש: `openTabs` מחזיר את כולן,
+     והלומד בוחר.** *(API_REFERENCE §getCurrentState.)*
+     **וכשהתוסף עצמו הוא הלשונית הפעילה אין «ספר פעיל»
+     כלל — וזה השורש שהכפתור לא הביא כלום.** */
+  function goCurrent() {
+    var btn = document.getElementById('cur');
+    btn.disabled = true;
+    call('reader.getCurrentState').then(function (r) {
+      btn.disabled = false;
+      var tabs = (r && r.success && r.data &&
+                  r.data.openTabs) || [];
+      if (!tabs.length) {
+        showHits([], 'אין ספר פתוח באוצריא. ' +
+                 'פתח ספר, או נקוב במראה מקום בתיבה.');
+        return;
+      }
+      var h = [];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i], b = String(t.id || '');
+        h.push({ id: t.id, index: t.index,
+                 reference: t.currentRef || t.book || t.bookId,
+                 bookPath: 'ספר ' + (i + 1),
+                 yesh: !!S.idx.sfarim[b] });
+      }
+      showHits(h, '');
+    });
+  }
+
+  function note(t) {
+    document.getElementById('src-body').innerHTML =
+      '<div class="welcome"><h2>אין</h2><div class="note">' +
+      t + '</div></div>';
+  }
+
+  /* ** ולקפוץ אל השורה הקרובה למקומו ** */
+  /* ══ ** א · והמיקוד לפי מראה מקום מדויק ** ══ — ופריט 549.
+
+     **ובלשונו:** *«כרגע מזהה רק לפי ספר, אבל צריך להיות
+     שכאשר ממשיכים ומצמצמים את מראה המקום — למשל ישעיה
+     [פרק, פסוק] — אלא לפי מראה מקום»*.
+
+     **ושני שורשים, והשני שקט:** **הקפיצה חיפשה את
+     «הקרובה» אף כשהיתה שורה מדויקת** · **ונקראה מיד אחר
+     `loadBook`, והציור נדחה עד ששב תוכן העניינים** —
+     **ולפיכך `.line` טרם היתה בדף, והקפיצה נפלה בשקט.**
+
+     **ומעתה הציור קורא לה בסופו.** */
+  function jumpTo(ix) {
+    var mdyk = null, best = null, bd = 1e9;
+    for (var l in S.rows) {
+      var v = S.lidx[l];
+      if (v === ix) { mdyk = l; break; }
+      var d = Math.abs((v == null ? -1e9 : v) - ix);
+      if (d < bd) { bd = d; best = l; }
+    }
+    var t = mdyk || best;
+    if (!t) return;
+    var el = document.querySelector('.line[data-l="' + t + '"]');
+    if (el) {
+      el.scrollIntoView({ block: 'center' });
+      pickLine(t);
+    }
+  }
+
+  /* ══ ** התוכן נשאב מאוצריא, ואינו נארז ** ══
+     **ובלשונו:** *«לא צריך להכניס במסד התוסף עצמו את
+     כל העתק המקורות **אלא קישורים יציבים והתוסף ישאב
+     את התוכן מאוצריא**»*.
+
+     **ושלוש דרכים, ובסדר** — **ומי שנופלת, הבאה
+     אחריה.** */
+  var TXT = {};
+  /* ** והלשון המנוקדת, לצד הלשון שבלא ניקוד — ופריט 970ד (1009) **
+     באותו מניין תיבות: רק הטעמים יורדים, והתנועות נשארות. */
+  var TXTN = {};
+
+  /* ══ ** ב · והרצף — ולא שורה בודדת ** ══
+
+     **ובלשונו, 16 בספטמבר:** «**הרחבת ההקבלה** —
+     למשל שמות כ' מביא הקבלה של הדברה השניה, **ולא
+     של כל עשר הדברות**».
+
+     **וכלי 497 מסמן מעתה את הרצף** — `n` אורכו,
+     ו-`o` מקומה של שורה זו בתוכו — **ומכאן יודע
+     התוסף לשוב `o` שורות לאחור ולשאוב `n`.**
+
+     **ונמדד: 6.5% מן ההקבלות נמשכות על פני שורות
+     רצופות**, ובהן `משנה פסחים ה, ה` עד `ה, ט`.
+     **והוצגה מהן אחת בלבד.** */
+  /* ══ ** ו · והשורה שבתוך הרצף ** ══ — ופריט 680.
+
+     **ובלשונו:** *«תסמן השורה בתוך הרצף, **לתועלת
+     ולא לגריעות, שלא יקטע הרצף עצמו**»*.
+
+     **ולפיכך אינו מפריד ואינו חוצה** — **אלא מחזיר את
+     טווח התיבות של השורה שהוקשה, וצובע את רקען.**
+     **והרצף זורם דרכו כלשונו.**
+
+     **והמניין באותו סינון ממש שב-`hashveh`** —
+     **שהתיבה שנופלת שם אינה נמנית כאן.** **ומכאן
+     שמפתח התיבה שווה למקומה ב-`flat` שבציור.** */
+  /* ══ ** והמקף — וכל תיבה שבצירוף לעצמה, ופריט 970ב ** ══
+     **ונמצא בבדיקה שביקש:** הנוסח פורק ברווח בלבד, ו«את־פרין»
+     היתה תיבה אחת, **ונמדד בה החלק הראשון בלבד** — ולפיכך
+     «פרין» מול «פריהן» נקרא «כתיב», **«כל־הגוי» מול «כל העם»
+     נקרא «כתיב»**, ומובאה שוות־לשון בלא מקף נראתה שונה.
+     **ובצנרת (`makbil.zug_millim`) הצירוף מפורק לחלקיו, ומעתה
+     אף כאן.** **והמקף נשאר דבוק לחלק הראשון, והמצג מחזירו
+     למקומו בלא רווח.** */
+  var MAKAF = '־';
+  function tevot(s) {
+    var v = String(s || '').split(/ +/), out = [];
+    for (var i = 0; i < v.length; i++) {
+      if (!v[i]) continue;
+      if (v[i].indexOf(MAKAF) < 0) { out.push(v[i]); continue; }
+      var p = v[i].split(MAKAF);
+      for (var k = 0; k < p.length; k++) {
+        if (!p[k]) {
+          if (out.length && k) { out[out.length - 1] += MAKAF; }
+          continue;
+        }
+        out.push(p[k] + (k < p.length - 1 ? MAKAF : ''));
+      }
+    }
+    return out;
+  }
+  function chaber(v) {
+    var s = '';
+    for (var i = 0; i < v.length; i++) {
+      s += v[i];
+      if (i < v.length - 1 && v[i].slice(-1) !== MAKAF) { s += ' '; }
+    }
+    return s;
+  }
+  function revach(v) {
+    return (v.length && v[v.length - 1].slice(-1) === MAKAF) ? '' : ' ';
+  }
+
+  function sfirat(s) {
+    var v = tevot(s), k = 0;   /* ופריט 970ב */
+    for (var i = 0; i < v.length; i++) {
+      if (v[i] && loMispar(v[i])) { k++; }
+    }
+    return k;
+  }
+
+  function shoevRezef(sefer, ix0, n, simun) {
+    /* ** ו-`tn` — הלשון המנוקדת, באותו סדר — ופריט 970ד ** */
+    if (!(n > 1)) {
+      return shoev(sefer, ix0).then(function (t) {
+        return { t: t, tn: TXTN[sefer + '|' + ix0] || '',
+                 w0: -1, w9: -1 };
+      });
+    }
+    var v = [];
+    for (var k = 0; k < n; k++) { v.push(ix0 + k); }
+    return Promise.all(v.map(function (x) {
+      return shoev(sefer, x);
+    })).then(function (t) {
+      var yesh = [], yeshN = [], w0 = -1, w9 = -1, sof = 0;
+      for (var q = 0; q < t.length; q++) {
+        if (!t[q]) { continue; }
+        if (q === simun) { w0 = sof; }
+        sof += sfirat(t[q]);
+        if (q === simun) { w9 = sof - 1; }
+        yesh.push(t[q]);
+        yeshN.push(TXTN[sefer + '|' + v[q]] || '');
+      }
+      return { t: yesh.join(' '), tn: yeshN.join(' '),
+               w0: w0, w9: w9 };
+    });
+  }
+
+  function shoev(sefer, ix) {
+    var key = sefer + '|' + ix;
+    if (TXT[key] !== undefined) {
+      return Promise.resolve(TXT[key]);
+    }
+    if (ix == null || ix < 0) return Promise.resolve('');
+    /* ══ ** והנפילה הוסרה — ופריט 765 ** ══
+       **ובלשונו:** *«עדיין יש מקבילות שהצלע הימנית שלהן
+       **מציגה מתחילת הספר ואינה ממוקדת** במקום שבו
+       המקבילה עצמה… מלבד תהלים זה היה בעוד ספרים.»*
+
+       **והשורש, ומחלון התוסף:** **הנפילה קראה
+       `library.getBookContent` ומסרה `section: String(ix)`** —
+       **ו-`section` שבמארח הוא מראה מקום ואינו מספר
+       מקטע** *(`API_REFERENCE` ושורה 757: «אופציונלי,
+       קפיצה לקטע מסוים»)* — **ו«1523» אינו נקבע.**
+       **ו-`offset` לא נשלח, וברירתו אפס** — **והמארח
+       החזיר שלושת אלפים תווים מראש הספר, והוצגו
+       כאילו הם המקבילה.**
+
+       **ואין נופלים אל תשובה שאינה הנשאל** — **ומוטב
+       «לא נשאב מאוצריא» מלשון ספר אחר.** **וכלל 11:
+       תיקון צורה שמסתיר את הפגם גרוע ממנו, וכאן
+       הנפילה עצמה היתה המסתירה.**
+
+       **ו-`limit` הועלה מאחד לחמש מאות, וכדוגמת
+       ה-SDK** — **שהוא עמוד הטוקנים, ואחד בו חשוד. */
+    /* ** ושתי השכבות — ופריט 768 ** — **שהתוצאה
+       מוצהרת `sourceText?` ו-`renderedText?`, ושתיהן
+       אופציונליות** *(`otzaria_plugin.d.ts` ושורה
+       1002)* — **ומי שמבקש `source` בלבד ואינה, אין
+       לו דבר.** */
+    return call('reader.getSectionTextMap', {
+      bookId: sefer, sectionIndex: ix, layer: 'both',
+      limit: 500
+    }).then(function (r) {
+      /* ** והתקלה נרשמת כאן, ובשם הנשאל ** */
+      if ((!r || !r.success) && !S.tkala) {
+        S.tkala = 'getSectionTextMap · ' +
+                  nagid((r && (r.err || r.error)) || 'ואין טעם');
+      }
+      TXTN[key] = menukad(gulmi(r));   /* ופריט 970ד */
+      return katzir(r);
+    }).then(function (t) {
+      TXT[key] = t || '';
+      return TXT[key];
+    });
+  }
+
+  /* ** ולקצור את הלשון מכל צורה שהמארח מחזיר ** */
+  function gulmi(r) {
+    if (!r || !r.success) return '';
+    var d = r.data;
+    if (typeof d === 'string') return d;
+    if (!d) return '';
+    var t = d.sourceText || d.renderedText ||
+            d.source || d.text || d.rendered || d.content || '';
+    if (!t && d.sections && d.sections.length) {
+      t = d.sections[0].text || d.sections[0].source || '';
+    }
+    return t || '';
+  }
+  function katzir(r) {
+    return nakeh(gulmi(r));
+  }
+
+  /* ══ ** והלשון המנוקדת — ופריט 970ד (1009) ** ══
+     **כ-`nakeh` ממש, אלא שהתנועות נשארות:** התגים, הישויות, הטעמים
+     והתווים הסמויים יורדים. **ולפיכך מניין התיבות שווה** — ונמדד:
+     2,760 מ-2,760 שורות מקבילות המקרא. */
+  function menukad(t) {
+    if (!t) return '';
+    return String(t)
+      .replace(/<\/?[a-zA-Z!][^<>]*>/g, ' ')
+      .replace(/&[a-z]+;|&#[0-9]+;|&#[xX][0-9a-fA-F]+;/gi, ' ')
+      .replace(/[֑-ֽֿׅ֯ׄ]/g, '')
+      .replace(/[‎‏​⁢⁣]/g, '')
+      .replace(/ {2,}/g, ' ').trim();
+  }
+
+  /* ** והנימול — וכ-`makbil.nakeh`, ובקטן ** */
+  function nakeh(t) {
+    if (!t) return '';
+    return String(t)
+      /* ** ואין תקרה לתג, 24 בספטמבר 2026, ופריט 742 ** —
+         **ונמדד: 550,674 תגים בספרייה ארוכים מארבעים, ובהם
+         489,358 `<i data-commentator="…">` — וכולם נראים
+         ללומד.** **ובירושלמי 5,410, ובארבעים וארבע
+         מסכתות.** **והתקרה הוסרה בפייתון ב-22 בספטמבר,
+         והדף נשאר בארבעים** — **וכלל 23ב: תיקון שאינו
+         מגיע אל מי שקורא בפועל, לא נעשה.** */
+      .replace(/<\/?[a-zA-Z!][^<>]*>/g, ' ')
+      .replace(/&[a-z]+;|&#[0-9]+;|&#[xX][0-9a-fA-F]+;/gi, ' ')
+      /* ** והמקף והפסק וסוף פסוק אינם ניקוד ** */
+      .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, '')
+      .replace(/[\u200e\u200f\u200b\u2062\u2063]/g, '')
+      /* ** והשם המפורש, וכהוראתו ** */
+      .replace(/\u05d9\u05d4\u05d5\u05d4(?![\u05d0-\u05ea])/g, '\u05d9\u05d3\u05d5\u05d3')
+      .replace(/ {2,}/g, ' ').trim();
+  }
+
+  /* ══ ** ההבדלים — ונחשבים בזמן ריצה ** ══
+     **מעלה נוספת** — **שהם נחשבים על הנוסח העדכני
+     שבאוצריא, ולא על צילום שנארז.** */
+  function gar(w) {
+    return w.replace(/(?!^)[\u05d5\u05d9]+(?!$)/g, '') || w;
+  }
+
+  function mila(t) {
+    return t.replace(/[^\u05d0-\u05ea ]/g, ' ')
+            .replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g,
+              function (c) {
+                return {'\u05da': '\u05db', '\u05dd': '\u05de',
+                        '\u05df': '\u05e0', '\u05e3': '\u05e4',
+                        '\u05e5': '\u05e6'}[c];
+              })
+            .split(/ +/).filter(Boolean);
+  }
+
+  /* ** והשוואה — ורצף משותף ארוך, ובלא ספרייה ** */
+  /* ** ומספר הפסוק אינו לשון, ואינו שינוי ** —
+     **ובלשונו:** «אין טעם למנות את מספרי הפסוקים כשינוי
+     בכלל, ובוודאי לא 'עיקרי' — **מספור הפסוקים הוא ביחס
+     לחלוקת הפרקים המקובלת, ואינו ממקור קדוש, ואין לו שום
+     משמעות בהקבלת המקורות**».
+
+     **ומסוגר ונקוד בלבד** — **ו`א` חשופה היא מילה, ולא
+     מספר.** *(ונמדד, וכלל 5: התבנית החשופה תפסה 51%
+     מן השורות — וכל מילה בת ארבע אותיות בכללן.)* */
+  var MISPAR = /^(?:[(\[{][א-ת]{1,4}[)\]}]|[(\[{][0-9]{1,3}[)\]}]|[א-ת]{1,4}\.|[0-9]{1,3}\.)$/;
+
+  function loMispar(w) { return !MISPAR.test(w); }
+
+  /* ══ ** ד · והמקטע נגזר מן העוגן, ולא השורה ** ══
+     **ובלשונו, 16 בספטמבר:** «לפעמים כשהקטע בחלונית
+     השמאלית ארוך וכולל — **המערכת אינה מצליחה להתמקד
+     בשינויים המפורטים. רק מציגה את המילה הראשונה**».
+
+     **והשורש: ההשוואה היתה על השורה כולה** — **וכשאין
+     ההקבלה אלא חלק ממנה, כל השאר נעשה גוש שינוי אחד**,
+     ואין בו פירוט.
+
+     **וכלי 494 גוזר כך מזה זמן בצד הפייתון** — «המקטע
+     נגזר מן העוגן הראשון עד האחרון» — **והתוסף לא גזר,
+     ושני הצדדים נפרדו.** **ומעתה שווים.** */
+  var OGEN = 3;   /* ** ורצף תואם שהוא עוגן ** */
+
+  /* ══ ** וחלון העוגנים — ופריט 744 ** ══
+     **ובלשונו, 24 בספטמבר 2026:** *«עדיין **מובאות רחבות
+     שאינן ממוקדות**. כמו הבעיה שהיתה בתהלים, כך בספרים
+     רבים, והסימן — **שאחרי השורות של המיקומים המדוייקים
+     מגיעות מובאות ארוכות מאוד, ולא ממוקדות**.»*
+
+     **והשורש, ונמדד:** **ב-33% מן המקבילות הנמסרות
+     ההקבלה עצמה פחות מעשירית המקטע** · **וב-49% פחות
+     מחמישיתו** · **וב-53.6% המקטע בן שישים מילה ומעלה
+     וההקבלה בו פחות מחציו.**
+
+     **ו-`tzuraNusach` יודעת למקד** — **וגוזרת מן העוגן
+     הראשון עד האחרון ומציגה «…» משני צדדיו.** **אלא
+     שהיא נשענת על `ops`, ו-`hashveh` החזירה `ops` ריק
+     כשהלוח גדול מ-900,000 תאים** — **ואז נופל המצג אל
+     `esc(t[1])`, והוא המקטע כולו, בלא סימון ובלא
+     מיקוד.** **והוא «המובאה הארוכה שאינה ממוקדת».**
+
+     **ומעתה: מאתרים תחילה את חלון העוגנים בשלשות
+     ובמעבר אחד, וגוזרים את שני הצדדים אליו** —
+     **והלוח קטן, והמיקוד עומד אף במקטע ארוך.** */
+  var HALON_SVIV = 40;    /* ** ותיבות סביב העוגן ** */
+  var HALON_TAA = 420;    /* ** ותקרה לצד, ולאחר הגזירה ** */
+
+  function shalosh(g, i) {
+    return g[i] + '\u0001' + g[i + 1] + '\u0001' + g[i + 2];
+  }
+
+  /* ** והאלכסון השכיח, ולא הראשון והאחרון ** —
+     **ונמדד בסברה: שלשה אחת מקרית בראש הפיסקה ואחת
+     בסופה פורשות חלון על כל הפיסקה** — **והגזירה
+     חוזרת לכלום.**
+
+     **ולפיכך כל התאמה נופלת באלכסון `j - i`, והשכיח
+     שבהם הוא ההקבלה** — **ורק התאמותיו תוחמות את
+     החלון.** **ושתי שלשות שנפלו באותו אלכסון עדיפות
+     על עשר שנתפזרו.** */
+  function halon(ga, gb) {
+    /* ** ומחזירה [a0, a9, b0, b9] — ובלא לוח ** */
+    var mp = {}, i, k;
+    for (i = 0; i + 2 < gb.length; i++) {
+      k = shalosh(gb, i);
+      (mp[k] = mp[k] || []).push(i);
+    }
+    var hit = [], alach = {};
+    for (i = 0; i + 2 < ga.length; i++) {
+      var v = mp[shalosh(ga, i)];
+      if (v === undefined) continue;
+      /* ** ושלשה שחוזרת יותר מארבע פעמים אינה עוגן ** */
+      if (v.length > 4) continue;
+      for (var q = 0; q < v.length; q++) {
+        var dg = v[q] - i;
+        hit.push([i, v[q], dg]);
+        alach[dg] = (alach[dg] || 0) + 1;
+      }
+    }
+    if (!hit.length) return null;
+    /* ** והאלכסון השכיח, ובחלון של שלושה לכל צד ** */
+    var best = null, bn = -1, d;
+    for (d in alach) {
+      var n3 = (alach[d] || 0) + (alach[+d - 1] || 0) +
+               (alach[+d + 1] || 0);
+      if (n3 > bn) { bn = n3; best = +d; }
+    }
+    var a0 = -1, a9 = -1, b0 = -1, b9 = -1;
+    for (i = 0; i < hit.length; i++) {
+      if (Math.abs(hit[i][2] - best) > 1) continue;
+      if (a0 < 0 || hit[i][0] < a0) { a0 = hit[i][0]; }
+      if (hit[i][0] + 2 > a9) { a9 = hit[i][0] + 2; }
+      if (b0 < 0 || hit[i][1] < b0) { b0 = hit[i][1]; }
+      if (hit[i][1] + 2 > b9) { b9 = hit[i][1] + 2; }
+    }
+    if (a0 < 0) return null;
+    return [a0, a9, b0, b9];
+  }
+
+  function gzor(v, i0, i9) {
+    return v.slice(i0, i9 + 1);
+  }
+
+  /* ══ ** והחילוף שבקצה — ופריט 970 ** ══
+     **ובלשונו, על ירמיהו כט, ה מול כט, כח:** *«יש הבדל בין
+     הפסוקים כמו שהערת 'פרין' 'פריהן', והיה אמור להציגו גם
+     בספרים אחרים.»*
+
+     **והשורש:** המקטע נגזר מן העוגן הראשון עד האחרון, ומה
+     שמחוצה לו נמנה «מחוץ למקטע» ואינו מוצג. **ולפיכך חילוף
+     בתיבה האחרונה נבלע**, והדף אמר «אין הבדל».
+
+     **ומעתה:** שוליים שבקצה, עד סוף הנוסח, **שיש בהם שינוי,
+     ובכל צד תיבה אחת עד `SHULAYIM`** — נכללים במקטע. **ותוספת
+     של צד אחד אינה חילוף, ונשארת בחוץ.** **ונמדד: 440 מ-2,508
+     מקבילות פסוק במקרא, ו-388 שזה כל הבדלן.** */
+  var SHULAYIM = 3;
+  function katze(ops, s, e) {
+    var na = 0, nb = 0, ch = false;
+    for (var k = s; k < e; k++) {
+      if (ops[k].t === 'eq') { na++; nb++; }
+      else { na += ops[k].a.length; nb += ops[k].b.length; ch = true; }
+    }
+    return ch && na >= 1 && nb >= 1 && na <= SHULAYIM && nb <= SHULAYIM;
+  }
+
+  /* ══ ** מלא וחסר שמסתיר שינוי — ופריט 970ד (1009) ** ══
+     **ובלשון הבעלים, כ"ה בתשרי ה'תשפ"ז:** *«ודאי צריך לבנות גדר
+     ל'ויאמר / ואמר' ול'בימים / במים', שמוצגים היום 'כתיב'. ויותר
+     מורכב מזה — 'אוכל' ו'אכל' — שלפעמים הוא רק שינוי כתיב כגון
+     'אֹכל', ולפעמים שינוי עיקרי כמו 'אָכַל'.»* · *«ומוטב שלא ייעלם
+     מעיני הלומד הבדל משמעותי».*
+
+     **והשורש:** `gar` מוחק כל ו' וי' שבאמצע התיבה, כדי לסבול מלא
+     וחסר — **ונבלע עמו שינוי של ממש.**
+
+     **והכלל — כששני הצדדים מנוקדים:** חתימת התנועות של שתי התיבות,
+     **אחר קיפול אמות הקריאה** («וֹ» לחולם שלפניה · «וּ» לקובוץ ·
+     י' בלא ניקוד אחר חיריק או צירי נבלעת). **שווה — כתיב. נבדלת —
+     עיקרי.** מחלקות התנועה גסות (a · e · i · o · u), והשווא ושום־תנועה
+     אחד. **והקמץ שקול לפתח ולחולם** — שהקמץ הקטן אינו מסומן ברוב
+     הלשון.
+
+     **ונמדד על 2,760 מקבילות המקרא, בלשון שבמסד 31:** מ-814 זוגות
+     «כתיב», **144 שהתנועה בהם נבדלת** · 656 כתיב באמת · ו-10 שצד אחד
+     אינו מנוקד. **והגדר הפשוט — ו'/י' אחר קידומת — היה תופס 37
+     בלבד, ומהפך 70 כתיב אמיתי ל«עיקרי»** — ולפיכך לא נבנה.
+
+     **וכשצד אחד אינו מנוקד — אין ראיה, וההכרעה בשם המין השלישי
+     ממתינה לבעלים.** עד אז נשאר «כתיב». */
+  var TNUA = { 'ֱ': 'e', 'ֲ': 'a', 'ֳ': 'o', 'ִ': 'i',
+               'ֵ': 'e', 'ֶ': 'e', 'ַ': 'a', 'ָ': 'A',
+               'ֹ': 'o', 'ֺ': 'o', 'ֻ': 'u', 'ׇ': 'o' };
+  var SOFIT_N = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ',
+                  'ף': 'פ', 'ץ': 'צ' };
+  function otiyotN(w) {
+    var out = [];
+    for (var i = 0; i < w.length; i++) {
+      var c = w.charAt(i);
+      if (c >= 'א' && c <= 'ת') {
+        out.push([SOFIT_N[c] || c, '']);
+      } else if (out.length && /[ְ-ׇּׁׂ]/.test(c)) {
+        out[out.length - 1][1] += c;
+      }
+    }
+    return out;
+  }
+  function tnua(sim) {
+    for (var i = 0; i < sim.length; i++) {
+      if (TNUA[sim.charAt(i)]) { return TNUA[sim.charAt(i)]; }
+    }
+    return '';
+  }
+  function chatima(w) {
+    var o = otiyotN(w), out = [];
+    for (var n = 0; n < o.length; n++) {
+      var ot = o[n][0], sim = o[n][1];
+      var last = out.length ? out[out.length - 1] : null;
+      if (last && ot === 'ו' && sim === 'ֹ' &&
+          (last[1] === '' || last[1] === 'o')) {
+        last[1] = 'o'; continue;
+      }
+      if (last && ot === 'ו' && sim === 'ּ' &&
+          (last[1] === '' || last[1] === 'u')) {
+        last[1] = 'u'; continue;
+      }
+      if (last && ot === 'י' && sim === '' &&
+          (last[1] === 'i' || last[1] === 'e')) {
+        continue;
+      }
+      if (n === 0 && ot === 'ו' && sim === 'ּ') {
+        out.push(['ו', 'u']); continue;
+      }
+      out.push([ot + (ot === 'ש' && sim.indexOf('ׂ') >= 0 ? 'ש' : ''),
+                tnua(sim)]);
+    }
+    return out;
+  }
+  function tnuaShava(x, y) {
+    if (x === y) { return true; }
+    return (x === 'A' && (y === 'a' || y === 'o')) ||
+           (y === 'A' && (x === 'a' || x === 'o'));
+  }
+  /* ** האם התנועות נבדלות — ורק כששתי התיבות מנוקדות, ואותיותיהן
+     הן אותיות התיבה שבלא ניקוד (שלא ייבדק מנוקד שאינו שלה) ** */
+  function tnuotNivdalot(x, y, nx, ny) {
+    if (!nx || !ny) { return false; }
+    var ox = otiyotN(nx), oy = otiyotN(ny), k;
+    var lx = '', ly = '', mx = false, my = false;
+    for (k = 0; k < ox.length; k++) { lx += ox[k][0]; mx = mx || !!ox[k][1]; }
+    for (k = 0; k < oy.length; k++) { ly += oy[k][0]; my = my || !!oy[k][1]; }
+    if (!mx || !my) { return false; }
+    if (lx !== mila(x).join('') || ly !== mila(y).join('')) { return false; }
+    var a = chatima(nx), b = chatima(ny);
+    if (a.length !== b.length) { return true; }
+    for (k = 0; k < a.length; k++) {
+      if (a[k][0] !== b[k][0] || !tnuaShava(a[k][1], b[k][1])) {
+        return true;
+      }
+    }
+    return false;
+  }
+  /* ** והתיבות המנוקדות, באותו סינון של `hashveh` — או null אם
+     המניין אינו שווה, ואז אין ראיה ** */
+  function tevotN(tn, n) {
+    if (!tn) { return null; }
+    var v = tevot(tn).filter(function (x) {
+      return loMispar(x.replace(/[ְ-ׇּׁׂ]/g, ''));
+    });
+    return v.length === n ? v : null;
+  }
+
+  function hashveh(t1, t2, n1, n2) {
+    /* ** ובצירוף — כל חלק לעצמו, ופריט 970ב ** */
+    var A = tevot(t1).filter(loMispar);
+    var B = tevot(t2).filter(loMispar);
+    var NA = tevotN(n1, A.length), NB = tevotN(n2, B.length);   /* 970ד */
+    var a = A.map(function (x) { return gar(mila(x)[0] || x); });
+    var b = B.map(function (x) { return gar(mila(x)[0] || x); });
+    if (!a.length || !b.length) {
+      return { toam: 0, shinui: [], ops: [] };
+    }
+    /* ** וגזירה אל חלון העוגנים, וקודם ללוח ** */
+    var ofa = 0, ofb = 0, gazur = false;
+    if (a.length * b.length > 240000) {
+      var hl = halon(a, b);
+      if (!hl) {
+        return { toam: 0, shinui: [], gadol: true, ops: [],
+                 ofa: 0, ofb: 0 };
+      }
+      var s0 = Math.max(0, hl[0] - HALON_SVIV);
+      var s9 = Math.min(a.length - 1, hl[1] + HALON_SVIV);
+      var q0 = Math.max(0, hl[2] - HALON_SVIV);
+      var q9 = Math.min(b.length - 1, hl[3] + HALON_SVIV);
+      /* ** ואם עוד גדול — ותקרה לכל צד, ומראש החלון ** */
+      if (s9 - s0 + 1 > HALON_TAA) { s9 = s0 + HALON_TAA - 1; }
+      if (q9 - q0 + 1 > HALON_TAA) { q9 = q0 + HALON_TAA - 1; }
+      ofa = s0; ofb = q0; gazur = true;
+      A = gzor(A, s0, s9); a = gzor(a, s0, s9);
+      B = gzor(B, q0, q9); b = gzor(b, q0, q9);
+      if (NA) { NA = gzor(NA, s0, s9); }   /* 970ד */
+      if (NB) { NB = gzor(NB, q0, q9); }
+    }
+    var m = a.length, n = b.length;
+    if (!m || !n) return { toam: 0, shinui: [], ops: [] };
+    if (m * n > 900000) {
+      return { toam: 0, shinui: [], gadol: true, ops: [],
+               ofa: ofa, ofb: ofb };
+    }
+    var d = [], i, j;
+    for (i = 0; i <= m; i++) d.push(new Int32Array(n + 1));
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        d[i][j] = a[i - 1] === b[j - 1]
+          ? d[i - 1][j - 1] + 1
+          : Math.max(d[i - 1][j], d[i][j - 1]);
+      }
+    }
+    /* ** והמסלול נאסף תחילה, ואינו נמסר תוך כדי ** —
+       **שאין יודעים היכן העוגן עד שהושלם.** */
+    var ops = [], ga = [], gb = [];
+    i = m; j = n;
+    while (i > 0 && j > 0) {
+      if (a[i - 1] === b[j - 1]) {
+        if (ga.length || gb.length) {
+          ops.push({ t: 'ch', a: ga.reverse(), b: gb.reverse() });
+          ga = []; gb = [];
+        }
+        ops.push({ t: 'eq', i: i - 1, j: j - 1 });
+        i--; j--;
+      } else if (d[i - 1][j] >= d[i][j - 1]) {
+        ga.push(A[--i]);
+      } else {
+        gb.push(B[--j]);
+      }
+    }
+    while (i > 0) ga.push(A[--i]);
+    while (j > 0) gb.push(B[--j]);
+    if (ga.length || gb.length) {
+      ops.push({ t: 'ch', a: ga.reverse(), b: gb.reverse() });
+    }
+    ops.reverse();
+
+    /* ** ושני העוגנים — הראשון והאחרון ** */
+    var r0 = -1, r9 = -1, run = 0;
+    for (i = 0; i < ops.length; i++) {
+      if (ops[i].t === 'eq') {
+        run++;
+        if (run >= OGEN && r0 < 0) { r0 = i - run + 1; }
+      } else { run = 0; }
+    }
+    run = 0;
+    for (i = ops.length - 1; i >= 0; i--) {
+      if (ops[i].t === 'eq') {
+        run++;
+        if (run >= OGEN) { r9 = i + run - 1; break; }
+      } else { run = 0; }
+    }
+    if (r0 < 0) { r0 = 0; r9 = ops.length - 1; }
+    /* ** והשוליים שבקצה — ופריט 970 ** — ורק בנוסח שלא נגזר,
+       שאם נגזר, סוף החלון אינו סוף הנוסח. */
+    if (!gazur && r9 < ops.length - 1 && katze(ops, r9 + 1, ops.length)) {
+      r9 = ops.length - 1;
+    }
+    if (!gazur && r0 > 0 && katze(ops, 0, r0)) {
+      r0 = 0;
+    }
+
+    var sh = [], toam = 0, hutz = 0, kol = 0;
+    for (i = 0; i < ops.length; i++) {
+      var o = ops[i];
+      if (i < r0 || i > r9) {
+        if (o.t === 'ch') { hutz += o.a.length + o.b.length; }
+        continue;
+      }
+      if (o.t === 'eq') {
+        toam++; kol++;
+        if (A[o.i] !== B[o.j]) {
+          /* ** ופיסוק אינו כתיב ** — **ובלשונו:**
+             «**רק שינוי כתיב של מלא וחסר**… אבל **אות
+             הציון אינה חשובה, והעדר פסיק**». */
+          var pa = mila(A[o.i]).join(' ');
+          var pb = mila(B[o.j]).join(' ');
+          /* ** \u05d5\u05de\u05dc\u05d0 \u05d5\u05d7\u05e1\u05e8 \u05e9\u05d4\u05ea\u05e0\u05d5\u05e2\u05d4 \u05d1\u05d5 \u05e0\u05d1\u05d3\u05dc\u05ea \u2014 \u05e2\u05d9\u05e7\u05e8\u05d9, \u05d5\u05e4\u05e8\u05d9\u05d8 970\u05d3 ** */
+          var mn = pa === pb ? '\u05e4\u05d9\u05e1\u05d5\u05e7'
+                 : (NA && NB && tnuotNivdalot(A[o.i], B[o.j],
+                                               NA[o.i], NB[o.j])
+                    ? '\u05e2\u05d9\u05e7\u05e8\u05d9'
+                    : '\u05db\u05ea\u05d9\u05d1');
+          sh.push({ m: mn, a: A[o.i], b: B[o.j] });
+        }
+      } else {
+        kol += Math.max(o.a.length, o.b.length);
+        sh.push(shinui(o.a, o.b));
+      }
+    }
+    /* ** ה+ז · והמסלול נמסר, ולציור ** — ופריט 549 */
+    return { toam: toam, shinui: sh, hutz: hutz,
+             ops: ops, A: A, B: B, r0: r0, r9: r9,
+             /* ** וההיסט, ולסימון שורת הלומד ** */
+             ofa: ofa, ofb: ofb,
+             yachas: toam / Math.max(1, kol) };
+  }
+
+  /* ** ומין השינוי — ובמבחן חיובי, וכלל 2 ** */
+  /* ══ ** וכינוי השייכות בשתי צורותיו — ופריט 970ג ** ══
+     **ובלשונו:** *«פריָן / פריהֶן — הוא דווקא חילוק כתיב ולא
+     עיקרי, אלו שתי צורות לכתוב 'הפרי שלהן'.»*
+
+     **והכלל, ובראיה חיובית:** ה"א אחת נוספת **לפני האות
+     האחרונה, והיא מ"ם או נו"ן** — «־ָם / ־הֶם» · «־ָן / ־הֶן».
+     **ועל הגרעין**, ולפיכך «אבותם / אבותיהם» בכלל.
+     **ושלושה גדרים:** הקצרה בת שלוש לפחות בגרעינה («כן /
+     כהן» בחוץ) · «כהן» בסוף הארוכה בחוץ («לכן / לכהן») ·
+     **וו"ו בסוף בחוץ** — «ובאו / ובאוהו» אינו כתיב. */
+  function kinuiShayachut(x, y) {
+    var a = gar(mila(x).join('')), b = gar(mila(y).join(''));
+    if (a.length > b.length) { var t = a; a = b; b = t; }
+    if (a.length < 3 || b.length !== a.length + 1) { return false; }
+    var s = a.charAt(a.length - 1);
+    if (s !== 'מ' && s !== 'נ') { return false; }
+    if (/כהנ$/.test(b)) { return false; }
+    return b === a.slice(0, -1) + 'ה' + s;
+  }
+
+  function shinui(a, b) {
+    var ga = a.map(function (x) { return gar(mila(x)[0] || x); });
+    var gb = b.map(function (x) { return gar(mila(x)[0] || x); });
+    var m = '\u05e2\u05d9\u05e7\u05e8\u05d9';
+    if (ga.join(' ') === gb.join(' ')) {
+      m = '\u05db\u05ea\u05d9\u05d1';
+    } else if (ga.length &&
+               ga.slice().sort().join(' ') ===
+               gb.slice().sort().join(' ')) {
+      m = '\u05e1\u05d3\u05e8';
+    } else if (a.length === 1 && b.length === 1 &&
+               kinuiShayachut(a[0], b[0])) {
+      m = '\u05db\u05ea\u05d9\u05d1';   /* ופריט 970ג */
+    }
+    return { m: m, a: chaber(a), b: chaber(b) };   /* ופריט 970ב */
+  }
+  /* ══ ** האיתור — ומנוע «איתור מקורות» של אוצריא ** ══
+     **ובלשונו:** *«אין צריך לייצר רשימה, אלא להשתמש בכל
+     מה שמוגדר באוצריא עצמה ב'איתור' — כל מראה מקום
+     מזוהה»*. **ו-`library.resolveRef` הוא אותו מנוע
+     `find_ref` ממש** *(API_REFERENCE §resolveRef)*. */
+  var refTimer = null;
+
+  function onRef() {
+    var q = document.getElementById('ref').value.trim();
+    if (refTimer) clearTimeout(refTimer);
+    if (q.length < 2) { hideHits(); return; }
+    refTimer = setTimeout(function () {
+      call('library.resolveRef', { ref: q, limit: 12 })
+        .then(function (r) {
+          if (!r || !r.success) {
+            showHits([], 'אין מענה מן המארח — ' +
+                     'התוסף רץ מחוץ לאוצריא?');
+            return;
+          }
+          var v = r.data || [];
+          for (var i = 0; i < v.length; i++) {
+            v[i].yesh = !!S.idx.sfarim[String(v[i].id)];
+          }
+          showHits(v, v.length ? '' :
+                   'אין התאמה ל\u00ab' + esc(q) + '\u00bb.');
+        });
+    }, 260);
+  }
+
+  function showHits(v, msg) {
+    var el = document.getElementById('hits');
+    if (msg) {
+      el.innerHTML = '<div class="hit"><span class="no">' +
+        msg + '</span></div>';
+      el.className = 'hits';
+      return;
+    }
+    var h = [];
+    for (var i = 0; i < v.length; i++) {
+      var x = v[i];
+      h.push('<div class="hit" data-id="' + esc(x.id) +
+        '" data-ix="' + (x.index == null ? '' : x.index) +
+        '"><span class="r">' +
+        esc(x.reference || x.title) + '</span>' +
+        (x.yesh ? '<span class="yes">יש מקבילות</span>' : '') +
+        '<div class="p">' + esc(x.bookPath || '') +
+        (x.yesh ? '' : ' \u00b7 אין במאגר הזה') +
+        '</div></div>');
+    }
+    el.innerHTML = h.join('');
+    el.className = 'hits';
+  }
+
+  function hideHits() {
+    document.getElementById('hits').className = 'hits hide';
+  }
+
+  /* ══ הדפסת טווח — מאותו מנוע איתור, ומראי מקום בלבד ══ */
+  function refNorm(s) {
+    return String(s || '').replace(/[\s"'׳״]/g, '').toLowerCase();
+  }
+  function resolvePrintRef(q) {
+    return call('library.resolveRef', { ref: q, limit: 12 })
+      .then(function (r) {
+        if (!r || !r.success) throw new Error('אין מענה ממנוע האיתור.');
+        var all = (r.data || []).filter(function (x) {
+          return x && x.index != null && S.byBook && S.byBook[String(x.id)];
+        });
+        var wanted = refNorm(q);
+        var exact = all.filter(function (x) {
+          return refNorm(x.reference) === wanted;
+        });
+        if (exact.length === 1) return exact[0];
+        if (all.length === 1) return all[0];
+        if (!all.length) throw new Error('מראה המקום אינו מצוי במאגר המקבילות.');
+        throw new Error('מראה המקום אינו יחיד; נא לדייקו באיתור.');
+      });
+  }
+  function printLineRef(book, line, ix, start, end) {
+    if (ix === Number(start.index)) return start.reference;
+    if (ix === Number(end.index)) return end.reference;
+    return (book.sefer || '—') + ' · שורה ' + (ix + 1);
+  }
+  function closePrintDialog() {
+    document.getElementById('print-dialog').hidden = true;
+    document.getElementById('print-status').textContent = '';
+  }
+  function openPrintDialog() {
+    var d = document.getElementById('print-dialog');
+    d.hidden = false;
+    document.getElementById('print-status').textContent = '';
+    var hasCurrent = S.line != null && S.book != null &&
+      (S.rows[S.line] || []).length > 0;
+    var scope = document.querySelector('input[name="print-scope"][value="current"]');
+    scope.checked = hasCurrent;
+    document.querySelector('input[name="print-scope"][value="range"]').checked = !hasCurrent;
+    document.getElementById('print-range-fields').hidden = hasCurrent;
+    document.getElementById(hasCurrent ? 'print-go' : 'print-start').focus();
+  }
+  function formatPrintCitation(t, style) {
+    var s = String(t || '').trim().replace(/^\s*\((.*)\)\s*$/, '$1');
+    return style === 'closed' ? '(' + s + ')' : s;
+  }
+  function makePrintSheet(start, end, style, currentOnly) {
+    var bookId = String(currentOnly ? S.book : start.id), book = S.idx.sfarim[bookId] || {};
+    var rows = S.byBook[bookId] || {}, shown = [], inRange = [], matches = 0;
+    if (currentOnly) {
+      var current = S.rows[S.line] || [];
+      var currentVisible = visibleMatchesFor(bookId, S.line, current);
+      if (!currentVisible.length) throw new Error('אין מקבילות מוצגות למקור שנבחר.');
+      var typedRef = document.getElementById('ref').value.trim();
+      var currentLabel = (book.sefer || '—') + (typedRef ? ' · ' + typedRef : ' · שורה ' + (Number(S.lidx[S.line]) + 1));
+      shown.push({ line: S.line, ix: Number(S.lidx[S.line]), label: currentLabel, matches: currentVisible });
+      inRange.push(S.line);
+      matches = currentVisible.length;
+    } else {
+      var lo = Number(start.index), hi = Number(end.index);
+      var keys = Object.keys(rows).sort(function (a, b) {
+        return Number(S.lidx[a]) - Number(S.lidx[b]);
+      });
+      for (var i = 0; i < keys.length; i++) {
+        var line = keys[i], ix = Number(S.lidx[line]);
+        if (isNaN(ix) || ix < lo || ix > hi) continue;
+        inRange.push(line);
+        var visible = visibleMatchesFor(bookId, line, rows[line]);
+        if (!visible.length) continue;
+        matches += visible.length;
+        shown.push({ line: line, ix: ix, matches: visible });
+      }
+      if (!inRange.length) throw new Error('אין מקטעי מקור במאגר בטווח שנבחר.');
+    }
+    var precision = PRECISIONS[S.precision].label;
+    var filter = S.hideWrong ? 'מוסתרות מקבילות שסומנו שגויות' : 'ללא הסתרת מקבילות שסומנו שגויות';
+    var h = ['<h1>כתובה ומסורה — טבלת מקבילות</h1>',
+      '<div class="print-meta">' + (currentOnly ? 'מקור: ' + esc(shown[0].label) : 'טווח: ' + esc(start.reference) + ' — ' + esc(end.reference)) +
+      '<br>דיוק: ' + esc(precision) + ' · ' + esc(filter) +
+      '<br>שורות מקור בטווח: ' + inRange.length + ' · שורות מוצגות: ' + shown.length +
+      ' · מקבילות מוצגות: ' + matches + '</div>',
+      '<table><thead><tr><th>המקור הראשי</th><th>מראי המקבילות</th><th>מספר המקבילות</th></tr></thead><tbody>'];
+    for (var j = 0; j < shown.length; j++) {
+      var row = shown[j], list = [];
+      for (var k = 0; k < row.matches.length; k++) {
+        var m = row.matches[k], other = sef(m);
+        list.push('<li>' + esc(other.sefer || '—') +
+          (m.tziun ? ' · ' + esc(formatPrintCitation(m.tziun, style)) : '') + '</li>');
+      }
+      h.push('<tr><td>' + esc(row.label || printLineRef(book, row.line, row.ix, start, end)) +
+        '</td><td><ul>' + list.join('') + '</ul></td><td>' + row.matches.length + '</td></tr>');
+    }
+    h.push('</tbody></table>');
+    var sheet = document.getElementById('print-sheet');
+    sheet.innerHTML = h.join('');
+    sheet.hidden = false;
+    sheet.setAttribute('aria-hidden', 'false');
+    closePrintDialog();
+    setTimeout(function () { window.print(); }, 30);
+  }
+  function requestPrint() {
+    var scope = document.querySelector('input[name="print-scope"]:checked').value;
+    var citationStyle = document.querySelector('input[name="print-citation"]:checked').value;
+    if (scope === 'current') {
+      try { makePrintSheet(null, null, citationStyle, true); }
+      catch (e) { document.getElementById('print-status').textContent = e.message || 'לא ניתן להפיק טבלה.'; }
+      return;
+    }
+    var startText = document.getElementById('print-start').value.trim();
+    var endText = document.getElementById('print-end').value.trim();
+    var status = document.getElementById('print-status');
+    if (!startText || !endText) {
+      status.textContent = 'יש למלא תחילה וסוף לטווח.';
+      return;
+    }
+    status.textContent = 'בודק את הטווח באיתור…';
+    Promise.all([resolvePrintRef(startText), resolvePrintRef(endText)])
+      .then(function (refs) {
+        var start = refs[0], end = refs[1];
+        if (String(start.id) !== String(end.id)) {
+          throw new Error('תחילת הטווח וסופו צריכים להיות באותו ספר.');
+        }
+        if (Number(start.index) > Number(end.index)) {
+          throw new Error('סוף הטווח קודם לתחילתו.');
+        }
+        makePrintSheet(start, end, citationStyle, false);
+      })
+      .catch(function (e) { status.textContent = e.message || 'לא ניתן להפיק טבלה.'; });
+  }
+  window.addEventListener('afterprint', function () {
+    var sheet = document.getElementById('print-sheet');
+    sheet.hidden = true;
+    sheet.setAttribute('aria-hidden', 'true');
+  });
+
+  /* ══ ** האירועים ** ══ */
+  document.getElementById('pis').addEventListener(
+    'change', function () {
+      var b = document.getElementById('bottom');
+      b.classList.toggle('im-pis', this.checked);
+      /* ** וגם הציור, ופריט 774 ** */
+      var nb = document.getElementById('nusach-b');
+      if (nb) { nb.classList.toggle('im-pis', this.checked); }
+      try {
+        localStorage.setItem('km.pisuk',
+                             this.checked ? '1' : '');
+      } catch (e) { /* ואין */ }
+    });
+  try {
+    if (localStorage.getItem('km.pisuk')) {
+      document.getElementById('pis').checked = true;
+    }
+  } catch (e) { /* ואין */ }
+  try {
+    var _precision = Number(localStorage.getItem(PRECISION_KEY));
+    if (_precision >= 0 && _precision < PRECISIONS.length) S.precision = _precision;
+    S.hideWrong = localStorage.getItem(HIDE_WRONG_KEY) === '1';
+  } catch (e) { /* נשארת ברירת המחדל */ }
+  document.getElementById('precision-range').value = String(S.precision);
+  document.getElementById('hide-wrong').checked = S.hideWrong;
+  drawPrecisionUi(0, 0);
+  document.getElementById('precision-range').addEventListener('input', function () {
+    S.precision = Math.max(0, Math.min(PRECISIONS.length - 1, Number(this.value)));
+    try { localStorage.setItem(PRECISION_KEY, String(S.precision)); } catch (e) { }
+    if (S.line != null) drawMarei();
+    else drawPrecisionUi(0, 0);
+  });
+  document.getElementById('hide-wrong').addEventListener('change', function () {
+    S.hideWrong = !!this.checked;
+    try { localStorage.setItem(HIDE_WRONG_KEY, S.hideWrong ? '1' : ''); } catch (e) { }
+    if (S.line != null) drawMarei();
+  });
+  /* ══ ** ה · והגרירה ** ══
+     **נשמרת ב-`localStorage`, שלא ישוב הלומד ויגרור
+     בכל פתיחה.** */
+  function gorer(el, ofki) {
+    var mafteach = ofki ? 'km.bth' : 'km.srcw';
+    function hachel(e) {
+      e.preventDefault();
+      el.classList.add('gorer');
+      var guf = document.getElementById('shell') ||
+                document.body;
+      function bit(ev) {
+        var r = guf.getBoundingClientRect();
+        var v;
+        if (ofki) {
+          v = Math.min(78, Math.max(10,
+            (r.bottom - ev.clientY) / r.height * 100));
+          setVar('--bth', v.toFixed(1) + 'vh');
+        } else {
+          /* ** והמקור בימין, ולפיכך מן הימין נמדד ** */
+          var bd = document.getElementById('body-row')
+                   .getBoundingClientRect();
+          v = Math.min(85, Math.max(15,
+            (bd.right - ev.clientX) / bd.width * 100));
+          setVar('--srcw', v.toFixed(1) + '%');
+        }
+        try { localStorage.setItem(mafteach,
+          ofki ? v.toFixed(1) + 'vh' : v.toFixed(1) + '%');
+        } catch (x) { /* ואין */ }
+      }
+      function sof() {
+        el.classList.remove('gorer');
+        window.removeEventListener('pointermove', bit);
+        window.removeEventListener('pointerup', sof);
+      }
+      window.addEventListener('pointermove', bit);
+      window.addEventListener('pointerup', sof);
+    }
+    el.addEventListener('pointerdown', hachel);
+    el.addEventListener('dblclick', function () {
+      setVar(ofki ? '--bth' : '--srcw', ofki ? '34vh' : '46%');
+      try { localStorage.removeItem(mafteach); }
+      catch (x) { /* ואין */ }
+    });
+  }
+  try {
+    /* ** ומה שכווץ בחטיבות, ופריט 665 ** */
+    try {
+      var _ht = localStorage.getItem('km.hat');
+      if (_ht) { S.hat = JSON.parse(_ht) || {}; }
+    } catch (e) { S.hat = {}; }
+    var w = localStorage.getItem('km.srcw');
+    if (w) setVar('--srcw', w);
+    var hh = localStorage.getItem('km.bth');
+    if (hh) setVar('--bth', hh);
+  } catch (x) { /* ואין */ }
+
+  document.getElementById('ref').addEventListener('input', onRef);
+  document.getElementById('print-range').addEventListener('click', openPrintDialog);
+  document.querySelectorAll('input[name="print-scope"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var current = this.value === 'current';
+      document.getElementById('print-range-fields').hidden = current;
+      document.getElementById('print-status').textContent = '';
+    });
+  });
+  document.getElementById('print-cancel').addEventListener('click', closePrintDialog);
+  document.getElementById('print-go').addEventListener('click', requestPrint);
+  document.getElementById('print-dialog').addEventListener('click', function (e) {
+    if (e.target === this) closePrintDialog();
+  });
+  document.getElementById('print-end').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') requestPrint();
+  });
+  document.getElementById('hits').addEventListener(
+    'click', function (e) {
+      var t = e.target.closest('.hit');
+      if (!t || !t.dataset.id) return;
+      hideHits();
+      var b = String(t.dataset.id);
+      if (!S.idx.sfarim[b]) {
+        note('אין מקבילות בספר הזה. ונקוב במראה מקום אחר.');
+        return;
+      }
+      /* ** א · ומראה מקום שנפתר למקטע — ומצמצם ** —
+         **ו-`isSourceLine` מבחין**: true = שורת מקור
+         מדויקת · false = כותרת שבתוכן. **ובשניהם יש
+         `index`, ובשניהם המיקוד במקומו** — **ומראה מקום
+         שנפתר לספר בלבד אין לו `index`, והוא הכללי
+         שבאות ג.** */
+      var ix = parseInt(t.dataset.ix, 10);
+      if (isNaN(ix)) { loadBook(b); return; }
+      loadBook(b, { ix: ix });
+    });
+  /* ══ ** המפריד הנגרר ** ══ — ופריט 546.
+
+     **ובהוראת הבעלים, וסעיף ה:** *«מפריד נגרר בין
+     הימנית לשמאלית, וכן של חלונית ההבדלים»*.
+
+     **והסימן היה בעיצוב ולא היתה גרירה** —
+     `cursor: col-resize` ואין מאזין. **ונמדד בעין.**
+
+     **והקשה כפולה משיבה לקדמותו**, וכמקובל. */
+  function gorerSplit() {
+    var bd = document.getElementById('body-row');
+    var sv = document.getElementById('split-v');
+    var sh = document.getElementById('split-h');
+    var src = bd && bd.querySelector('.pane.src');
+
+    function oz(el, move, reset) {
+      if (!el) return;
+      el.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        el.classList.add('gorer');
+        el.setPointerCapture(ev.pointerId);
+        function mv(e2) { move(e2); }
+        function up(e2) {
+          el.classList.remove('gorer');
+          try { el.releasePointerCapture(e2.pointerId); } catch (x) { }
+          el.removeEventListener('pointermove', mv);
+          el.removeEventListener('pointerup', up);
+        }
+        el.addEventListener('pointermove', mv);
+        el.addEventListener('pointerup', up);
+      });
+      el.addEventListener('dblclick', reset);
+    }
+
+    /* ** והמקור בימין, והרוחב נמדד מקצה ימין ** */
+    oz(sv, function (e) {
+      if (!src || !bd) return;
+      var r = bd.getBoundingClientRect();
+      var w = r.right - e.clientX;
+      if (w < 180 || w > r.width - 260) return;
+      src.style.flex = '0 0 ' + Math.round(w) + 'px';
+      try { localStorage.setItem('km.srcpx',
+        String(Math.round(w))); } catch (x) { /* ואין */ }
+    }, function () {
+      if (src) src.style.flex = '';
+      try { localStorage.removeItem('km.srcpx'); }
+      catch (x) { /* ואין */ }
+    });
+
+    /* ** וחלונית ההבדלים, והגובה מן התחתית ** */
+    oz(sh, function (e) {
+      var h = window.innerHeight - e.clientY;
+      if (h < 90 || h > window.innerHeight - 200) return;
+      document.documentElement.style.setProperty(
+        '--bth', Math.round(h) + 'px');
+      try { localStorage.setItem('km.bthpx',
+        String(Math.round(h))); } catch (x) { /* ואין */ }
+    }, function () {
+      document.documentElement.style.removeProperty('--bth');
+      try { localStorage.removeItem('km.bthpx'); }
+      catch (x) { /* ואין */ }
+    });
+  }
+  gorerSplit();
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.itur')) hideHits();
+    if (!e.target.closest('.hist')) {
+      var hp = document.getElementById('hist-pop');
+      if (hp) hp.hidden = true;
+      var hm = document.getElementById('hist-menu');
+      if (hm) hm.setAttribute('aria-expanded', 'false');
+    }
+  });
+  /* ** ומסירת המיקוד ** */
+  document.getElementById('mokad').addEventListener(
+    'click', function (e) {
+      if (e.target.tagName !== 'BUTTON') return;
+      S.mokad = null;
+      drawSrc();
+      rememberStep();
+    });
+  document.getElementById('cur').addEventListener(
+    'click', goCurrent);
+  document.getElementById('nav-list').addEventListener(
+    'click', function (e) {
+      var t = e.target.closest('.nav-item');
+      if (t) loadBook(t.dataset.b);
+    });
+  document.getElementById('src-body').addEventListener(
+    'click', function (e) {
+      var t = e.target.closest('.line');
+      if (t) pickLine(t.dataset.l);
+    });
+  document.getElementById('par-body').addEventListener(
+    'click', function (e) {
+      var openButton = e.target.closest('.par-open');
+      if (openButton) {
+        e.stopPropagation();
+        openMatchInOtzaria(parseInt(openButton.dataset.openMatch, 10), openButton);
+        return;
+      }
+      var jb = e.target.closest('.judg button');
+      if (jb) {
+        e.stopPropagation();
+        castVote(parseInt(jb.dataset.i, 10), jb.dataset.vote);
+        return;
+      }
+      /* ** והכותרת קודמת, ופריט 665 ** */
+      var hh = e.target.closest('.hat-sep');
+      if (hh) { togHat(hh.dataset.h); return; }
+      /* ** והרצף שנתקפל — ופריט 756 ** */
+      var rz = e.target.closest('.tag.rtz');
+      if (rz) {
+        e.stopPropagation();
+        var kk = (rz.dataset.k || '').split(',');
+        var pt = rz.classList.toggle('patuach');
+        for (var z = 1; z < kk.length; z++) {
+          var el = document.querySelector(
+            '.marea[data-m="' + kk[z] + '"]');
+          if (el) { el.classList.toggle('galui', pt); }
+        }
+        return;
+      }
+      var t = e.target.closest('.marea');
+      if (!t) return;
+      openPar(t.dataset.m);
+    });
+  document.getElementById('par-body').addEventListener(
+    'keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var hh = e.target.closest && e.target.closest('.hat-sep');
+      if (!hh) return;
+      e.preventDefault();
+      togHat(hh.dataset.h);
+    });
+  document.getElementById('back').addEventListener(
+    'click', function () {
+      goParHistory(S.parHistAt - 1);
+    });
+  document.getElementById('par-hist-menu').addEventListener(
+    'click', function () {
+      var p = document.getElementById('par-hist-pop');
+      var open = p.hidden;
+      p.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) drawParHistory();
+    });
+  document.getElementById('par-hist-pop').addEventListener(
+    'click', function (e) {
+      var b = e.target.closest('.hist-item');
+      if (b && !b.disabled) goParHistory(parseInt(b.dataset.phi, 10));
+    });
+  document.getElementById('hist-back').addEventListener(
+    'click', previousStep);
+  document.getElementById('hist-menu').addEventListener(
+    'click', function () {
+      var p = document.getElementById('hist-pop');
+      var open = p.hidden;
+      p.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) drawHistory();
+    });
+  document.getElementById('hist-pop').addEventListener(
+    'click', function (e) {
+      var b = e.target.closest('.hist-item');
+      if (b && !b.disabled) goHistory(parseInt(b.dataset.hi, 10));
+    });
+  document.getElementById('q').addEventListener(
+    'input', function (e) { S.q = e.target.value.trim(); drawNav(); });
+
+  /* ══ ** ה · והמקטע בלבד, ושורה לפניו ואחריו ** ══
+     — ופריט 549.
+
+     **ובלשונו:** *«בחלונית הצגת המקבילות — להציג רק את
+     הקטע שבו ההקבלה, ושורה לפניו ואחריו, ולא כל האורך
+     של הפיסקה»*.
+
+     **וגבול ההקבלה הוא העוגן שכבר נמדד** — `r0` ו-`r9`
+     שב-`hashveh` — **ו«שורה לפניו ואחריו» נמדדת בתיבות,
+     שאין `getSectionText` מוסר שבירת שורה.**
+
+     **ז · והמקבילות בכחול, והשונות בבורדו** — *«להציג
+     את המילים המקבילות בכחול, ואת השונות בבורדו»*. */
+  var HEKSHER = 14;
+
+  function tzuraNusach(r, tzad, mk) {
+    var ops = r && r.ops ? r.ops : [];
+    /* ** ושורת הלומד — ומחלקה נוספת, ופריט 680 ** */
+    var _m0 = (mk && mk.w0 >= 0) ? mk.w0 : -1;
+    var _m9 = (mk && mk.w9 >= 0) ? mk.w9 : -1;
+    if (!ops.length) return '';
+    var r0 = (r.r0 == null) ? 0 : r.r0;
+    var r9 = (r.r9 == null) ? ops.length - 1 : r.r9;
+    /* ** וההקשר נמדד בתיבות, ולא בפעולות ** — ופריט 549,
+       **ונמדד בבדיקה: פעולת שינוי אחת נשאה שלושים תיבות**,
+       **ומדידה לפי פעולה החזירה את כולן.** */
+    var flat = [], a0 = -1, a9 = -1, i, q;
+    for (i = 0; i < ops.length; i++) {
+      var o = ops[i], w, kl;
+      if (o.t === 'eq') {
+        w = [tzad === 'a' ? r.A[o.i] : r.B[o.j]];
+        /* ══ ** והפיסוק אינו הבדל — ופריט 774 ** ══
+           **ובשאלתו, 24 בספטמבר 2026:** *«למה צובע את
+           'יתנחם' כשאין בו הבדל?»*
+
+           **ונמדד: תהלים קלה יד «ועל עבדיו יתנחם:»
+           ודברים לב לו «ועל עבדיו יתנחם כי יראה»** —
+           **והתיבה שוה, וסוף הפסוק שבתהלים דבוק בה.**
+           **ו-`A[i] !== B[j]` בגלל הנקודתיים לבדן.**
+
+           **ו-`hashveh` כבר מבחינה, ומחזירה `m: 'פיסוק'`** —
+           **והציור לא הבחין.** **וכלל 23ב: שני מקומות
+           קוראים אותו נתון, ואחד מהם יודע.**
+
+           **ובלשונו, ובפריט 549:** *«אות הציון אינה
+           חשובה, והעדר פסיק»*. */
+        if (r.A[o.i] === r.B[o.j]) {
+          kl = 'tov';
+        } else {
+          kl = (mila(r.A[o.i]).join(' ') === mila(r.B[o.j]).join(' '))
+            ? 'shoneh ps' : 'shoneh';
+        }
+      } else {
+        w = (tzad === 'a' ? o.a : o.b) || [];
+        kl = 'shoneh';
+      }
+      var bif = (i >= r0 && i <= r9);
+      for (q = 0; q < w.length; q++) {
+        if (bif) {
+          if (a0 < 0) a0 = flat.length;
+          a9 = flat.length;
+        }
+        var _kl = bif ? kl : 'heksher';
+        if (_m0 >= 0 && flat.length >= _m0
+            && flat.length <= _m9) {
+          _kl += ' shurati';
+        }
+        flat.push({ w: w[q], kl: _kl });
+      }
+    }
+    if (!flat.length) return '';
+    if (a0 < 0) { a0 = 0; a9 = flat.length - 1; }
+    var s = Math.max(0, a0 - HEKSHER);
+    var e = Math.min(flat.length - 1, a9 + HEKSHER);
+    var h = [], cur = null, buf = [];
+    if (s > 0) h.push('<span class="katze">…</span> ');
+    for (var k = s; k <= e; k++) {
+      if (flat[k].kl !== cur) {
+        if (buf.length) {
+          h.push('<span class="' + cur + '">' +
+                 esc(chaber(buf)) + '</span>' + revach(buf));
+        }
+        cur = flat[k].kl; buf = [];
+      }
+      buf.push(flat[k].w);
+    }
+    if (buf.length) {
+      h.push('<span class="' + cur + '">' +
+             esc(chaber(buf)) + '</span>' + revach(buf));
+    }
+    if (e < flat.length - 1) {
+      h.push('<span class="katze">…</span>');
+    }
+    return h.join('');
+  }
+
+  /* ══ ** ב · ואירועי אילן הספרים ובוחר הלשוניות ** ══ */
+  document.getElementById('nav-list').addEventListener(
+    'click', function (e) {
+      var k = e.target.closest('.kat');
+      if (k) {
+        var bd = document.querySelector(
+          '.kat-body[data-kb="' + k.dataset.k + '"]');
+        if (bd) {
+          bd.hidden = !bd.hidden;
+          k.classList.toggle('open', !bd.hidden);
+          /* ** והחץ שבעיגול מסתובב עמו ** */
+          var tw = k.querySelector('.nv-tw');
+          if (tw) { tw.classList.toggle('open', !bd.hidden); }
+        }
+      }
+    });
+  document.getElementById('tabs').addEventListener(
+    'change', function () {
+      var v = this.value;
+      if (v === '') return;
+      baharTab(parseInt(v, 10));
+    });
+  document.getElementById('tabs-r').addEventListener(
+    'click', milaTabs);
+
+  /* ══ ** ד · והגרירה נשמרת, וכותב אחד לה ** ══
+     — ופריט 549. **ושתי גרירות רצו על אותו מפריד**,
+     **האחת קובעת `--srcw` והשנייה `style.flex`** —
+     **והאחרונה גוברת, וההשבה של הראשונה לא נראתה.** */
+  try {
+    var _w = localStorage.getItem('km.srcpx');
+    var _src = document.querySelector('.pane.src');
+    if (_w && _src) _src.style.flex = '0 0 ' + _w + 'px';
+    var _hh = localStorage.getItem('km.bthpx');
+    if (_hh) {
+      document.documentElement.style.setProperty(
+        '--bth', _hh + 'px');
+    }
+  } catch (x) { /* ואין */ }
+
+  /* ══ ** הפתיחה ** ══ */
+  call('app.getTheme').then(function (r) {
+    if (r && r.success) applyTheme(r.data);
+    else {
+      document.getElementById('cur').disabled = true;
+      /* ** ובלשונו: «'איתור בספריית אוצריא' — ולא
+         'איתור זמין רק בספריית אוצריא', שהוא ארוך
+         ומסורבל» ** */
+      document.getElementById('ref').placeholder =
+        'איתור בספריית אוצריא';
+    }
+  });
+  function tenTonim() {
+    if (window.KM_DATA) {
+      return Promise.resolve(window.KM_DATA);
+    }
+    if (typeof fetch !== 'function') {
+      return Promise.reject(new Error('אין נתונים'));
+    }
+    return fetch('data/entries.json').then(function (x) {
+      if (!x.ok) throw new Error(String(x.status));
+      return x.json();
+    });
+  }
+
+  /* ══ ** הפרישה — ושכנגד הדחיסה שבכלי 499 ** ══
+     **נמדדה שם: 76% מן החבילה היו ארבע מחרוזות עברית
+     שחוזרות בכל רשומה** — **`tziun` ובתוכו שם הספר
+     שכבר מוצג משדה נפרד, `min` בשני ערכים, `mahut`
+     בשלושה, ו-`kesher` שרובו ריק.**
+
+     **ואינו שינוי בתוכן אלא בצורת האריזה** — **והשדות
+     שבים לשמותיהם כאן, ושאר הקוד אינו יודע מזה.** */
+  var MAHUT = { 1: 'מהדורה', 2: 'נוסח התפילה' };
+
+  function poresh(shurot) {
+    for (var b in shurot) {
+      var rows = shurot[b];
+      for (var l in rows) {
+        var v = rows[l];
+        for (var i = 0; i < v.length; i++) {
+          var x = v[i];
+          x.tziun = x.z || '';
+          x.min = x.g ? 'מקבילה גמורה' : 'מקבילה קרובה';
+          x.mahut = MAHUT[x.h] || 'מקבילה';
+          x.kesher = x.c || '';
+          x.ikari = x.k || 0;
+          x.lashoni = x.s || 0;
+          /* ══ ** וחילוף הצלעות ** ══ — ופריט 685.
+
+             **ופריט 567 הכריעו «מין בפני עצמו»** —
+             **ו-`x` מסמנו ו-`w` נושא את התיבות
+             שהתחלפו** — **והאורז כתבו מיומו, והמצג לא
+             קראו כלל.**
+
+             **ונמדד במפקד השדות: 19 בדגימה, ומאה
+             בחבילה** — **וכלל 23ב, ושדה שנארז ואין מי
+             שקוראו.** */
+          x.hilluf = x.x ? (x.w || ' ') : '';
+          /* ** וחילוף הגוף ** — ופריט 690, ועל גבי 685.
+
+             **ובלשון חלון המקבילות: «ועננו ← וענני»** —
+             **ו-`u` מסמנו, ו-`w` נושא את התיבות, וכדרך
+             `x`.** **ו-408 רשומות נמסרו כמקבילה סתם,
+             ולשון החילוף שבידן לא נראתה.** */
+          x.guf = x.u ? (x.w || ' ') : '';
+          /* ** ומדד הכיסוי, ופריט 680 ** */
+          x.kisui = (x.p == null) ? 100 : x.p;
+          /* ** ושם החטיבה, ופריט 665 ** */
+          x.sug = x.m ? 'במובאה' :
+                  (x.l ? 'בלשון' : 'בענין');
+          /* ══ ** ותעודה היסטורית — ופריט 797 ** ══
+             **ובלשונו, 24 בספטמבר 2026:** *«בית שני
+             בסוף, ורצוי שיהיה **מובחן מאחרים**, כי הוא
+             **תעודה היסטורית בעלמא, ולא ספרי קודש ולא
+             ממסירת התורה**.»* */
+          x.teuda = x.t ? 1 : 0;
+          /* ** וחותם מסורת הש"ס — ופריט 873 **
+             **ובלשונו:** *«כל הקבלה שהיא לקוחה מ'מסורת
+             הש"ס' — הרי יש לה חותם עדות נאמן, שגדולי
+             ישראל ערכוה»*. */
+          x.masoret = x.y ? 1 : 0;
+        }
+      }
+    }
+    return shurot;
+  }
+
+  /* ══ 1321 · העיגון לספרייה העדכנית ══
+     המטען נבנה על מסד 31; `data/ogen.js` (kelim/ogen.py) נותן לכל מקום שזז
+     את מקומו במסד העדכני — בשניים משלושה עדים — ומה «מקום משוער».
+     הדגל: מפתח האחסון `bla_ogen` (כלל 23) — וכאילו לא נטען. */
+  var BLA_OGEN = false;
+  try { BLA_OGEN = localStorage.getItem('km.bla_ogen') === '1'; } catch (e) { /* בלא אחסון */ }
+  function hachelOgen(d) {
+    var og = window.KM_OGEN;
+    if (!og || BLA_OGEN) return;
+    var m = og.m || {}, safek = {};
+    (og.safek || []).forEach(function (k) { safek[k] = 1; });
+    var lidx = d.lidx || {}, sh = d.shurot || {};
+    S.meshMakor = {};
+    for (var b in sh) {
+      for (var l in sh[b]) {
+        var k = b + ':' + lidx[l];
+        if (safek[k]) S.meshMakor[l] = 1;
+        if (k in m && m[k] != null) lidx[l] = m[k];
+        var v = sh[b][l];
+        for (var i = 0; i < v.length; i++) {
+          var kk = v[i].b + ':' + v[i].ix;
+          if (safek[kk]) v[i].mesh = 1;
+          if (kk in m && m[kk] != null) v[i].ix = m[kk];
+        }
+      }
+    }
+  }
+
+  /* ══ 1321 · הגשר מאוצריא ══
+     שלוש דרכים מביאות את הלומד מן הספר אל השורה כאן:
+       · הלחצן בסרגל הקורא (`km-patuach`) והפריט בתפריט ההקשר (`km-shura`) —
+         דקלרטיביים; הלחיצה פותחת את הדף ומוסרת את הספר ומספר השורה.
+       · דף הרקע (`plugin.openSelf` עם `param: {km:'shura', …}`) — מן השורה
+         המסומנת או מן הלחצן המפוצל.
+     הספר מזוהה לפי כותרו; המזהה המספרי רק כשאין כותר (לקח 1179). מספר השורה
+     הוא של הספרייה העדכנית, ו-S.lidx כבר עוגן אליה. */
+  function lechMakom(koter, id, ix) {
+    var sf = S.idx && S.idx.sfarim;
+    if (!sf) return;
+    var b = null;
+    if (koter) {
+      for (var k in sf) { if (sf[k].sefer === koter) { b = k; break; } }
+    } else if (id != null && sf[String(id)]) {
+      b = String(id);
+    }
+    if (!b) {
+      note('בספר הפתוח באוצריא לא נמצאו מקבילות' +
+           (koter ? ' (‘' + esc(koter) + '’ אינו בכלל הספרים שנבדקו).' : '.'));
+      return;
+    }
+    loadBook(b, ix != null ? { ix: Number(ix) } : null);
+  }
+  function chaberGesher() {
+    if (typeof Otzaria === 'undefined' || typeof Otzaria.on !== 'function') return;
+    Otzaria.on('plugin.page_opened', function (d) {
+      var p = d && d.param;
+      if (p && p.km === 'shura') lechMakom(p.koter, p.b, p.ix);
+    });
+    Otzaria.on('reader.toolbar_item_clicked', function (d) {
+      if (d && d.itemId === 'km-patuach') {
+        lechMakom(d.currentBook || d.currentBookId, d.currentId, d.currentIndex);
+      }
+    });
+    Otzaria.on('reader.context_menu_item_clicked', function (d) {
+      if (d && d.itemId === 'km-shura') {
+        lechMakom(d.currentBook || d.currentBookId, null, d.currentIndex);
+      }
+    });
+    // המתג: נשמר באחסון התוסף, ודף הרקע אינו נעור כשהוא כבוי
+    var sw = document.getElementById('simun');
+    if (sw) {
+      call('storage.get', { key: 'simun' }).then(function (r) {
+        sw.checked = !(r && r.success && r.data === false);
+      });
+      sw.addEventListener('change', function () {
+        call('storage.set', { key: 'simun', value: !!sw.checked });
+      });
+    }
+  }
+
+  tenTonim()
+    .then(function (d) {
+      S.idx = d;
+      hachelOgen(d);
+      S.byBook = poresh(d.shurot || {});
+      S.lidx = d.lidx || {};
+      var ns = 0;
+      for (var k in d.sfarim) { ns += d.sfarim[k].makbilot; }
+      document.getElementById('stat').textContent =
+        d.n.toLocaleString('he') + ' ספרים · ' +
+        ns.toLocaleString('he') + ' מראי מקום';
+      drawNav();
+      loadVotes();
+      drawHistory();
+    })
+    .then(function () { milaTabs(); })
+    .then(function () { chaberGesher(); })
+    .catch(function (e) {
+      document.getElementById('nav-list').innerHTML =
+        '<div class="err">לא נטען: ' + esc(e.message) + '</div>';
+    });
+})();
+</script>
+</body>
+</html>

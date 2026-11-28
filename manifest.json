@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "org.bshlomecha.ketuva-umesura",
+  "name": "כתובה ומסורה",
+  "version": "0.14.4",
+  "description": "מסורות כתובות מקבילות — מקור אחד שנמסר בשני מקומות, זה מול זה, ובמציאת השינויים העיקריים והלשוניים.",
+  "author": "Bshlomecha",
+  "entrypoint": "index.html",
+  "icon": "icon/icon.png",
+  "minAppVersion": "0.9.97",
+  "sdkVersion": "1.x",
+  "stability": "experimental",
+  "permissions": [
+    "library.books.read",
+    "library.content.read",
+    "reader.open",
+    "plugin.storage.read",
+    "plugin.storage.write",
+    "app.startup_contributions",
+    "reader.toolbar",
+    "reader.context_menu",
+    "app.run_on_startup",
+    "reader.highlight",
+    "navigation.write",
+    "events.subscribe:reader.current_book_changed",
+    "events.subscribe:reader.current_ref_changed",
+    "events.subscribe:reader.selection_changed"
+  ],
+  "network": {
+    "enabled": false,
+    "allowlist": []
+  },
+  "contributes": {
+    "toolTab": {
+      "title": "כתובה ומסורה",
+      "order": 491,
+      "allowOrderBeforeBuiltIns": false,
+      "defaultPinned": true,
+      "iconName": "books_stacked_low_24_regular"
+    },
+    "publishedDataTypes": [],
+    "background": {
+      "entrypoint": "background.html"
+    },
+    "startup": {
+      "toolbarItems": [
+        {
+          "id": "km-patuach",
+          "type": "button",
+          "title": "כתובה ומסורה — מקבילות למקום זה",
+          "icon": "books_stacked_low_24_regular",
+          "contexts": ["reader-text"],
+          "openPlugin": true,
+          "param": "km-patuach"
+        }
+      ],
+      "contextMenuItems": [
+        {
+          "id": "km-shura",
+          "title": "מקבילות לשורה זו — כתובה ומסורה",
+          "icon": "books_stacked_low_24_regular",
+          "contexts": ["reader-selection"],
+          "openPlugin": true,
+          "param": "km-shura"
+        }
+      ],
+      "activationEvents": [
+        { "topic": "reader.current_book_changed",
+          "when": { "storage": { "key": "simun", "notEquals": false } } },
+        { "topic": "reader.selection_changed",
+          "when": { "storage": { "key": "simun", "notEquals": false } } },
+        { "topic": "reader.current_ref_changed",
+          "when": { "storage": { "key": "simun", "notEquals": false } } }
+      ],
+      "keepAlive": false
+    }
+  }
+}

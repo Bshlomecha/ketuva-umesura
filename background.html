@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>כתובה ומסורה — הגשר</title>
+<!-- ══ 1321 · דף הרקע של «כתובה ומסורה» ══
+     אינו מציג דבר. נעור כשהלומד מחליף ספר או מסמן שורה (activationEvents,
+     בהרשאת `app.run_on_startup`, ובמתג `simun` שבתוסף), ועושה שלושה דברים:
+       א · מסמן בשוליים כל שורה שיש לה הצעת מקבילות (`markerMode: line-marker`).
+       ב · מוסיף לסרגל לחצן מפוצל: החץ פותח את מראי המקומות של השורה הנבחרת,
+           ובחירה באחד פותחת את המקבילה לצד הספר.
+       ג · בלחיצה ימנית על שורה מסומנת — «הצג בחלון התוסף».
+     אינו טוען את entries.js, אלא את המפתח הקל (data/mafteach.js, נגזר בקוד).
+     הספר מזוהה לפי כותרו; המזהה המספרי נשאל רק כשאין כותר כלל (לקח 1179).
+
+     ══ העיגון העצמי (אושר בידי הראשי, 29.10) ══
+     הספרייה מתעדכנת, ושורות זזות. לכל מקום יש טביעה (data/tviot.js — גיבוב
+     של השורה המנורמלת, ולא לשונה). לפי דרישה בלבד, ובלא טיימר:
+       · בסימון — הטביעה נבדקת מאותה קריאה שכבר נעשית; לא תאמה — אין מסמנים.
+       · בסימון שורה בידי הלומד — טביעתה נחפשת בטבלת הספר (בזיכרון), והשורה
+         שזזה נמצאת בלא שום קריאה נוספת.
+       · בפתיחת מקבילה — טביעתה נבדקת במקומה; לא תאמה — חיפוש ±50. נמצאה
+         במקום אחד בלבד — לשם; אחרת — המקום שבבנייה («מקום משוער»).
+     הגנה: אם רוב הטביעות בספר אינן תואמות, הנרמול אצלנו שונה מן התוכנה —
+     חוזרים לעיגון שבבנייה, ואין שוברים דבר. הדגל: מפתח האחסון `bla_tviot`. -->
+<script src="data/mafteach.js"></script>
+<script src="data/tviot.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  'use strict';
+
+  var M = window.KM_MAFTEACH || { sfarim: {}, shemot: {} };
+  var TZEVA = '#A87830';          // --gold שבתוסף
+  var CHALON = 120;               // בספר גדול: שורות לכל צד של מקום הקריאה
+  var SAF_GADOL = 300;            // מעל זה — סימון לפי חלון, ולא הספר כולו
+  var TOOLBAR_ID = 'km-makbilot';
+  var MENU_ID = 'km-simun';
+
+  // מקום שעוגן בעד יחיד או בלא עד — «מקום משוער» (הכרעת הבעלים, 1321-05)
+  var SAFEK = {};
+  (M.safek || []).forEach(function (k) { SAFEK[k] = 1; });
+
+  var lefiKoter = {};
+  Object.keys(M.sfarim).forEach(function (b) { lefiKoter[M.sfarim[b].t] = b; });
+
+  var matzav = { b: null, koter: null, sumnu: {}, ix: null, yeladim: [],
+                 nivdak: 0, lo_taam: 0, lo_amin: false, zaz: {}, zazLefiChadash: {} };
+
+  // ── העיגון העצמי: נרמול וגיבוב — זהים ל-nrml ו-tviaa שב-kelim/tviot.py ──
+  var T = window.KM_TVIOT || { s: {}, tvach: 50 };
+  var TVACH = T.tvach || 50;
+  var SAF_HAGANA = 10;            // מן הבדיקה העשירית בספר — שופטים את הנרמול
+  var bla_tviot = false;          // מפתח האחסון bla_tviot (כלל 23)
+  var tvCache = {};               // b -> {lefiMakom: {ix: fp}, lefiTviaa: {fp: [ix]}}
+
+  function kmNrml(t) {
+    return String(t || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[֑-ׇ]/g, '')
+      .replace(/[^א-ת ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function kmTviaa(t) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < t.length; i++) {
+      h ^= t.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(36);
+  }
+  function tvSefer(b) {
+    if (!tvCache[b]) {
+      var lm = {}, lt = {};
+      (T.s[b] || []).forEach(function (r) {
+        if (!r[1]) return;
+        lm[r[0]] = r[1];
+        (lt[r[1]] = lt[r[1]] || []).push(r[0]);
+      });
+      tvCache[b] = { lefiMakom: lm, lefiTviaa: lt };
+    }
+    return tvCache[b];
+  }
+  function bodkim() { return !bla_tviot && !matzav.lo_amin; }
+  function tviaaShel(koter, ix) {
+    return shaket(call('reader.getSectionTextMap', {
+      bookId: koter, sectionIndex: ix, layer: 'source', limit: 1
+    })).then(function (d) {
+      return d && typeof d.sourceText === 'string' ? kmTviaa(kmNrml(d.sourceText)) : null;
+    });
+  }
+  // הגנה: רוב הטביעות בספר אינן תואמות — הנרמול שונה; חוזרים לעיגון שבבנייה
+  function shofetHagana() {
+    if (matzav.nivdak >= SAF_HAGANA && matzav.lo_taam * 2 > matzav.nivdak) {
+      matzav.lo_amin = true;
+    }
+  }
+
+  function call(m, a) {
+    return window.Otzaria.call(m, a || {}).then(function (r) {
+      return r && r.data !== undefined ? r.data : r;
+    });
+  }
+  function shaket(p) { return p.catch(function () { return null; }); }
+
+  function zahe(koter, id) {
+    if (koter) return lefiKoter[koter] || null;
+    if (id != null && M.sfarim[String(id)]) return String(id);
+    return null;
+  }
+
+  function shuraOf(b, ix) {
+    var s = M.sfarim[b] && M.sfarim[b].s;
+    if (!s) return null;
+    var lo = 0, hi = s.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (s[mid][0] === ix) return s[mid];
+      if (s[mid][0] < ix) lo = mid + 1; else hi = mid - 1;
+    }
+    return null;
+  }
+
+  // ── א · הסימון בשוליים ──
+  var SHACHEN = 3;                // בסימון: שורות לכל צד, כשהטביעה אינה במקומה
+
+  function mapat(koter, ix) {
+    return shaket(call('reader.getSectionTextMap', {
+      bookId: koter, sectionIndex: ix, layer: 'source',
+      includeWords: true, limit: 1
+    }));
+  }
+  // הסימון: קו זהוב דק מתחת לתיבה הראשונה בלבד (הכרעת הבעלים, 29.10).
+  // 'line-marker' צובע באוצריא את התיבות עצמן — ולא זה המבוקש; סמל בשוליים
+  // עוד אינו אפשרי לתוסף (בקשה למתחזקים). אלפא 0x99 בצבע הקו — «זהב עדין».
+  var KAV = '#A8783099';
+  function hadgesh(b, koter, ix, ixBapoal, w) {
+    return shaket(call('reader.setHighlight', {
+      highlightId: 'km-' + b + '-' + ix,
+      bookId: koter, sectionIndex: ixBapoal, range: w.sourceRange,
+      style: { backgroundColor: TZEVA, underline: true, underlineColor: KAV,
+               markerMode: 'underline', priority: 1 },
+      metadata: { source: 'import', tags: ['כתובה ומסורה'] }
+    }));
+  }
+
+  // ── ג · «כאן וכאן»: כשמקבילה נפתחת לצד הספר — רקע זהב חלש לשתי השורות ──
+  var ZUG = 'km-zug-';
+  // עוגן לשורה כולה: מן התיבה הראשונה עד האחרונה. אם חסר בו נתון — התיבה הראשונה.
+  function ogenShura(d) {
+    var ws = (d && d.words) || [];
+    if (!ws.length || !ws[0].sourceRange) return null;
+    var a = ws[0].sourceRange, z = ws[ws.length - 1].sourceRange || a;
+    if (ws.length === 1 || typeof d.sourceText !== 'string' ||
+        a.start.utf16 == null || z.end.utf16 == null) return a;
+    return {
+      type: 'text-range-v1', schemaVersion: 1, layer: 'source',
+      sourceTextHash: a.sourceTextHash, start: a.start, end: z.end,
+      exactText: d.sourceText.slice(a.start.utf16, z.end.utf16),
+      beforeText: a.beforeText, afterText: z.afterText,
+      occurrenceIndexInSection: 0, occurrenceCountInSection: 1
+    };
+  }
+  function hadgeshZug(tag, koter, ix) {
+    return shaket(call('reader.getSectionTextMap', {
+      bookId: koter, sectionIndex: ix, layer: 'source', includeWords: true, limit: 2000
+    })).then(function (d) {
+      var r = ogenShura(d);
+      if (!r) return null;
+      var arg = {
+        highlightId: ZUG + tag, bookId: koter, sectionIndex: ix, range: r,
+        style: { backgroundColor: TZEVA, opacity: 0.16, markerMode: 'text-background',
+                 borderRadius: 3, priority: 2 },
+        metadata: { source: 'import', tags: ['כתובה ומסורה'] }
+      };
+      return shaket(call('reader.setHighlight', arg)).then(function (ok) {
+        // העוגן המורכב נדחה — התיבה הראשונה לבדה
+        if (ok || r === d.words[0].sourceRange) return ok;
+        arg.range = d.words[0].sourceRange;
+        return shaket(call('reader.setHighlight', arg));
+      });
+    });
+  }
+  function nakeZug() {
+    shaket(call('reader.clearHighlight', { highlightId: ZUG + 'makor' }));
+    shaket(call('reader.clearHighlight', { highlightId: ZUG + 'makbila' }));
+  }
+
+  function samen(b, koter, ix) {
+    return mapat(koter, ix).then(function (d) {
+      var w = d && d.words && d.words[0];
+      if (!w || !w.sourceRange) return null;
+      // העיגון העצמי: הטביעה מאותה קריאה, בלא קריאה נוספת
+      var tsafui = bodkim() ? tvSefer(b).lefiMakom[ix] : null;
+      if (!tsafui || typeof d.sourceText !== 'string' ||
+          kmTviaa(kmNrml(d.sourceText)) === tsafui) {
+        if (tsafui && typeof d.sourceText === 'string') matzav.nivdak++;
+        return hadgesh(b, koter, ix, ix, w);
+      }
+      matzav.nivdak++;
+      // אינה במקומה: שלוש שורות לכל צד. במקום אחד בלבד — השורה זזה, ושם מסמנים
+      var mua = [];
+      for (var k = 1; k <= SHACHEN; k++) { mua.push(ix - k, ix + k); }
+      mua = mua.filter(function (x) { return x >= 0; });
+      var nimtzeu = [];
+      return mua.reduce(function (p, x) {
+        return p.then(function () {
+          return mapat(koter, x).then(function (dx) {
+            if (dx && typeof dx.sourceText === 'string' &&
+                kmTviaa(kmNrml(dx.sourceText)) === tsafui) nimtzeu.push([x, dx]);
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        if (nimtzeu.length === 1) {
+          var wx = nimtzeu[0][1].words && nimtzeu[0][1].words[0];
+          matzav.zaz[ix] = nimtzeu[0][0];
+          matzav.zazLefiChadash[nimtzeu[0][0]] = ix;
+          return wx && wx.sourceRange ? hadgesh(b, koter, ix, nimtzeu[0][0], wx) : 'lo-taam';
+        }
+        // לא נמצאה בסביבה — עדות לנרמול שונה; רוב כזה בספר — חוזרים לעיגון שבבנייה
+        matzav.lo_taam++;
+        shofetHagana();
+        return matzav.lo_amin ? hadgesh(b, koter, ix, ix, w) : 'lo-taam';
+      });
+    }).then(function (r) {
+      // נכשל — יוצא מן הרשימה, וגלילה הבאה תנסה שוב
+      if (!r && matzav.b === b) delete matzav.sumnu[ix];
+      return r;
+    });
+  }
+
+  function samenSefer(b, koter, merkaz) {
+    var s = M.sfarim[b].s, tor = [];
+    for (var i = 0; i < s.length; i++) {
+      var ix = s[i][0];
+      if (matzav.sumnu[ix]) continue;
+      if (s.length > SAF_GADOL && merkaz != null &&
+          Math.abs(ix - merkaz) > CHALON) continue;
+      // נרשם מיד, כדי שאירוע גלילה שבא באמצע לא ישלח אותה שורה שוב
+      matzav.sumnu[ix] = 1;
+      tor.push(ix);
+    }
+    // בזה אחר זה, כדי שלא לעמוס על המארח
+    return tor.reduce(function (p, ix) {
+      return p.then(function () { return samen(b, koter, ix); });
+    }, Promise.resolve());
+  }
+
+  function sefer(koter, id, merkaz) {
+    var b = zahe(koter, id);
+    if (b !== matzav.b) {
+      if (matzav.koter) {
+        shaket(call('reader.clearAllHighlights', { bookId: matzav.koter }));
+      }
+      matzav = { b: b, koter: b ? M.sfarim[b].t : null, sumnu: {},
+                 ix: null, yeladim: [], nivdak: 0, lo_taam: 0, lo_amin: false,
+                 zaz: {}, zazLefiChadash: {} };
+      hasirSargel();
+    }
+    if (!b) return Promise.resolve();
+    sargelAmud(merkaz);
+    return samenSefer(b, matzav.koter, merkaz);
+  }
+
+  // ── ב · הלחצן המפוצל בסרגל ──
+  function hasirSargel() {
+    shaket(call('reader.removeToolbarItem', { id: TOOLBAR_ID }));
+  }
+
+  // השורה שהלומד סימן — ולאיזו שורה במפתח היא שייכת. בלא בדיקה: לפי מספרה;
+  // בבדיקה: טביעתה (קריאה אחת) מול טבלת הספר — במקומה, או במקום יחיד אחר
+  function shuraLefiSimun(ix) {
+    var b = matzav.b;
+    if (!b) return Promise.resolve(null);
+    if (!bodkim() || !(T.s[b] || []).length) return Promise.resolve(shuraOf(b, ix));
+    // שורה שהסימון כבר מצא שזזה לכאן — בלא קריאה
+    if (matzav.zazLefiChadash[ix] != null) {
+      return Promise.resolve(shuraOf(b, matzav.zazLefiChadash[ix]));
+    }
+    return tviaaShel(matzav.koter, ix).then(function (fp) {
+      if (!fp) return shuraOf(b, ix);
+      var tv = tvSefer(b);
+      if (tv.lefiMakom[ix] === fp) return shuraOf(b, ix);
+      var ixs = (tv.lefiTviaa[fp] || []).filter(function (x) { return shuraOf(b, x); });
+      return ixs.length === 1 ? shuraOf(b, ixs[0]) : null;
+    });
+  }
+
+  function sargel(ix) {
+    return shuraLefiSimun(ix).then(function (r) { sargelShura(ix, r); });
+  }
+
+  // ד · תחילת לשון המקבילה — נשאבת מאוצריא בשעת הסימון (ואינה בחבילה),
+  // בשכבה המוצגת, כדי ששמות הקודש יבואו כבחירת הלומד. חמש תיבות ו«…».
+  var TEVOT_REISHA = 5;
+  function reisha(koter, ix) {
+    if (!koter) return Promise.resolve('');
+    return shaket(call('reader.getSectionTextMap', {
+      bookId: koter, sectionIndex: ix, layer: 'rendered', limit: 1
+    })).then(function (d) {
+      var t = String((d && (d.renderedText || d.sourceText)) || '')
+        .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      var w = t.split(' ').filter(Boolean);
+      return w.length ? w.slice(0, TEVOT_REISHA).join(' ') + (w.length > TEVOT_REISHA ? '…' : '') : '';
+    });
+  }
+
+  // ── ב' · הלחצן לפי מקום הקריאה, בלא סימון שורה (הערת הבעלים, 30.10) ──
+  // «הלומד לא יודע שעליו לצבוע» — ולכן הלחצן מופיע מאליו כשיש בעמוד שלפניו
+  // שורות שיש להן מקבילות. בלא קריאה נוספת למארח: הכל מן המפתח.
+  var AMUD_LIFNEI = 3, AMUD_ACHAREI = 30;
+  function sargelAmud(merkaz) {
+    if (!matzav.b || merkaz == null) return;
+    var s = M.sfarim[matzav.b].s, shurot = [];
+    for (var i = 0; i < s.length; i++) {
+      var ix = s[i][0];
+      var bapoal = matzav.zaz[ix] != null ? matzav.zaz[ix] : ix;
+      if (bapoal >= merkaz - AMUD_LIFNEI && bapoal <= merkaz + AMUD_ACHAREI) shurot.push(s[i]);
+    }
+    if (!shurot.length) { hasirSargel(); matzav.ix = null; matzav.yeladim = []; return; }
+    matzav.mode = 'amud';
+    matzav.ix = shurot[0][0];
+    var yel = [];
+    shurot.forEach(function (r) {
+      r[2].forEach(function (y) { if (yel.length < 20) yel.push({ y: y, src: r[0] }); });
+    });
+    matzav.yeladim = yel;
+    var yeladim = yel.map(function (e, i) {
+      var y = e.y, shem = M.shemot[String(y[0])] || '';
+      var kot = ((y[2] ? shem + ' ' + y[2] : shem) || 'מקבילה').trim();
+      if (SAFEK[y[0] + ':' + y[1]]) kot += ' (מקום משוער)';
+      return { id: 'km-y-' + i, title: kot.slice(0, 120) };
+    });
+    var n = shurot.length;
+    var koteret = (n === 1 ? 'נמצאו מקבילות לשורה אחת בעמוד זה'
+                           : 'נמצאו מקבילות ל-' + n + ' שורות בעמוד זה') +
+      ' · פתיחת תוסף המקבילות';
+    return shaket(call('reader.addToolbarItem', {
+      id: TOOLBAR_ID, type: 'split', title: koteret,
+      icon: 'books_stacked_low_24_regular', contexts: ['reader-text'],
+      param: 'km-chalon', children: yeladim
+    }));
+  }
+
+  function sargelShura(ix, r) {
+    if (!r) { hasirSargel(); matzav.ix = null; return; }
+    matzav.mode = 'shura';
+    matzav.ix = r[0];
+    matzav.yeladim = r[2].map(function (y) { return { y: y, src: r[0] }; });
+    var tor = r[2].reduce(function (p, y) {
+      return p.then(function (acc) {
+        return reisha(M.shemot[String(y[0])], y[1]).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([]));
+    return tor.then(function (reishot) {
+      if (matzav.ix !== r[0]) return;                 // הלומד כבר עבר לשורה אחרת
+      var yeladim = r[2].map(function (y, i) {
+        var shem = M.shemot[String(y[0])] || '';
+        var tziun = y[2] ? (shem + ' ' + y[2]) : shem;
+        var kot = (tziun || 'מקבילה').trim();
+        if (reishot[i]) kot += ' — ' + reishot[i];
+        if (SAFEK[y[0] + ':' + y[1]]) kot += ' (מקום משוער)';
+        return { id: 'km-y-' + i, title: kot.slice(0, 120) };
+      });
+      // ה · הכותרת (בריחוף): כמה נמצאו, ומה הלחיצה עושה
+      var koteret = (r[1] === 1 ? 'נמצאת מקבילה' : 'נמצאות ' + r[1] + ' מקבילות') +
+        ' · פתיחת תוסף המקבילות';
+      return shaket(call('reader.addToolbarItem', {
+        id: TOOLBAR_ID, type: 'split', title: koteret,
+        icon: 'books_stacked_low_24_regular', contexts: ['reader-text'],
+        param: 'km-chalon', children: yeladim
+      }));
+    });
+  }
+
+  function patachChalon(ix) {
+    return shaket(call('plugin.openSelf', {
+      param: { km: 'shura', koter: matzav.koter, b: matzav.b, ix: ix }
+    }));
+  }
+
+  Otzaria.on('reader.toolbar_item_clicked', function (d) {
+    if (!d) return;
+    if (d.itemId === TOOLBAR_ID) { patachChalon(matzav.ix); return; }
+    var m = /^km-y-(\d+)$/.exec(d.itemId || '');
+    if (!m) return;
+    var e = matzav.yeladim[+m[1]];
+    if (!e) return;
+    var y = e.y;
+    var shem = M.shemot[String(y[0])];
+    var ixMakor = matzav.zaz[e.src] != null ? matzav.zaz[e.src] : e.src;
+    mekomMeumat(String(y[0]), shem, y[1]).then(function (ix) {
+      var arg = { id: y[0], index: ix, openInSidePane: true };
+      if (shem) arg.bookId = shem;
+      return shaket(call('reader.openBook', arg)).then(function (ok) {
+        if (!ok) return;
+        // ג · כאן וכאן: שורת המקור ושורת המקבילה, ברקע זהב חלש
+        nakeZug();
+        hadgeshZug('makor', matzav.koter, ixMakor);
+        if (shem) hadgeshZug('makbila', shem, ix);
+      });
+    });
+  });
+
+  // פתיחת מקבילה: הטביעה במקומה — לשם; לא — חיפוש ±TVACH, בזה אחר זה.
+  // נמצאה במקום אחד בלבד — לשם; בכמה או בשום מקום — המקום שבבנייה (משוער).
+  function mekomMeumat(b, koter, ix) {
+    var tsafui = (!bla_tviot && koter) ? tvSefer(b).lefiMakom[ix] : null;
+    if (!tsafui) return Promise.resolve(ix);
+    return tviaaShel(koter, ix).then(function (fp) {
+      if (!fp || fp === tsafui) return ix;
+      var mua = [];
+      for (var d = 1; d <= TVACH; d++) { mua.push(ix - d, ix + d); }
+      mua = mua.filter(function (x) { return x >= 0; });
+      var nimtzeu = [];
+      return mua.reduce(function (p, x) {
+        return p.then(function () {
+          if (nimtzeu.length > 1) return;            // כבר אינו יחיד
+          return tviaaShel(koter, x).then(function (f) {
+            if (f === tsafui) nimtzeu.push(x);
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        return nimtzeu.length === 1 ? nimtzeu[0] : ix;
+      });
+    });
+  }
+
+  // ── ג · לחיצה ימנית על שורה מסומנת ──
+  Otzaria.on('km.simun.nilchats', function (d) {
+    var h = (d && d.selection && d.selection.clickedHighlights) || [];
+    for (var i = 0; i < h.length; i++) {
+      // מזהה ההדגשה נושא את המקום שבמפתח, גם כשהשורה זזה
+      var m = /^km-(\d+)-(\d+)$/.exec(h[i].highlightId || '');
+      if (m) { patachChalon(+m[2]); return; }
+    }
+  });
+
+  // ── האירועים ──
+  // המטען של האירוע הוא {book, index} בלבד; הזהות המלאה — ממצב הקורא
+  Otzaria.on('reader.current_book_changed', function (d) {
+    d = d || {};
+    shaket(call('reader.getCurrentState')).then(function (s) {
+      if (s) sefer(s.currentBook || s.currentBookId, s.currentId, s.currentIndex);
+      else sefer(d.book, null, d.index);
+    });
+  });
+  Otzaria.on('reader.current_ref_changed', function (d) {
+    d = d || {};
+    if (!matzav.b) {
+      // המנוע נעור מן הגלילה (activationEvents) ועוד אינו יודע את הספר
+      if (d.currentBook) sefer(d.currentBook, null, d.currentIndex);
+      return;
+    }
+    if (M.sfarim[matzav.b].s.length > SAF_GADOL) {
+      samenSefer(matzav.b, matzav.koter, d.currentIndex);
+    }
+    sargelAmud(d.currentIndex);
+  });
+  Otzaria.on('reader.selection_changed', function (d) {
+    d = d || {};
+    var b = zahe(d.currentBook || d.currentBookId, d.id);
+    if (b !== matzav.b) sefer(d.currentBook || d.currentBookId, d.id, d.currentIndex);
+    sargel(d.currentIndex);
+  });
+
+  Otzaria.on('plugin.boot', function (p) {
+    if (!p || !p.app || p.app.runMode !== 'background') return;
+    Promise.all([call('storage.get', { key: 'simun' }),
+                 shaket(call('storage.get', { key: 'bla_tviot' }))]).then(function (vv) {
+      var v = vv[0];
+      bla_tviot = vv[1] === true;
+      if (v === false) { call('plugin.backgroundDone'); return; }
+      shaket(call('reader.addContextMenuItem', {
+        id: MENU_ID, title: 'מקבילות לשורה זו — הצג בחלון התוסף',
+        icon: 'books_stacked_low_24_regular', contexts: ['reader-highlight'],
+        onClickEvent: 'km.simun.nilchats'
+      }));
+      return shaket(call('reader.getCurrentState')).then(function (s) {
+        if (s) sefer(s.currentBook || s.currentBookId, s.currentId, s.currentIndex);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
